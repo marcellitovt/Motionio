@@ -1,0 +1,347 @@
+{
+  "template": "sample4-blueprint",
+  "id": "03_dev_sprint_workflows",
+  "title": "5 AI Coding Workflows That 3x Shipping Speed",
+  "enabled": true,
+  "outputFilename": "dev-sprint-workflows.mp4",
+  "shirtColor": "#ef4444",
+  "accentColor": "#ef4444",
+  "bgmVolume": 0.14,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "cream",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Five AI coding workflows that cut rework in half and double daily pull requests.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "pop", "atProgress": 0.4 }
+      ],
+      "block": {
+        "kind": "checklist-hook",
+        "sceneId": "01-hook",
+        "eyebrow": "AI ENGINEERING",
+        "title": "One workflow",
+        "highlightTitle": "every PR.",
+        "highlightColor": "#ef4444",
+        "items": [
+          {
+            "index": 1,
+            "title": "Spec before prompts",
+            "bars": [
+              { "heightPct": 85, "color": "#ef4444" },
+              { "heightPct": 28, "color": "#16a34a" },
+              { "heightPct": 85, "color": "#ef4444" },
+              { "heightPct": 28, "color": "#16a34a" }
+            ]
+          },
+          {
+            "index": 2,
+            "title": "Test-driven agent loop",
+            "bars": [
+              { "heightPct": 55, "color": "#f97316", "shape": "ramp" },
+              { "heightPct": 72, "color": "#f97316", "shape": "ramp" },
+              { "heightPct": 90, "color": "#f97316", "shape": "ramp" }
+            ]
+          },
+          {
+            "index": 3,
+            "title": "Isolated git worktrees",
+            "bars": [
+              { "heightPct": 78, "color": "#ec4899" },
+              { "heightPct": 78, "color": "#ec4899" },
+              { "heightPct": 78, "color": "#ec4899" }
+            ]
+          },
+          {
+            "index": 4,
+            "title": "Visual browser diff",
+            "bars": [
+              { "heightPct": 90, "color": "#eab308" },
+              { "heightPct": 40, "color": "#16a34a" },
+              { "heightPct": 90, "color": "#eab308" }
+            ]
+          },
+          {
+            "index": 5,
+            "title": "Automated diff audit",
+            "bars": [
+              { "heightPct": 82, "color": "#2563eb" },
+              { "heightPct": 82, "color": "#2563eb" },
+              { "heightPct": 45, "color": "#16a34a" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-step-spec",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "One: write a crisp five minute markdown spec before letting any AI agent touch code.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.58 }
+      ],
+      "block": {
+        "kind": "interval-sprint",
+        "sceneId": "02-step-spec",
+        "stepTag": "1 OF 5",
+        "title": "Spec",
+        "highlightTitle": "First",
+        "accentColor": "#ef4444",
+        "pills": [
+          { "label": "5 MIN PLAN", "color": "#ef4444" },
+          { "label": "REVIEW EDGE CASES", "color": "#16a34a" }
+        ],
+        "counterPrefix": "BLOCK",
+        "bars": [
+          { "heightPct": 92, "color": "#ef4444" },
+          { "heightPct": 34, "color": "#16a34a" },
+          { "heightPct": 92, "color": "#ef4444" },
+          { "heightPct": 34, "color": "#16a34a" },
+          { "heightPct": 92, "color": "#ef4444" },
+          { "heightPct": 34, "color": "#16a34a" }
+        ],
+        "slopeDeg": 0,
+        "proofHeader": "CUTS REWORK BY",
+        "proofMetric": "3X FEWER BUGS",
+        "proofSource": "Structured Context Study"
+      }
+    },
+    {
+      "id": "03-step-tdd",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Two: climb harder tasks test first, letting the agent iterate against real failing assertions.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.58 }
+      ],
+      "block": {
+        "kind": "interval-sprint",
+        "sceneId": "03-step-tdd",
+        "stepTag": "2 OF 5",
+        "title": "Test-driven",
+        "highlightTitle": "loops",
+        "accentColor": "#f97316",
+        "pills": [
+          { "label": "WRITE TEST", "color": "#f97316" },
+          { "label": "AUTO VERIFY", "color": "#16a34a" }
+        ],
+        "counterPrefix": "PASS",
+        "bars": [
+          { "heightPct": 78, "color": "#f97316", "shape": "ramp" },
+          { "heightPct": 42, "color": "#16a34a" },
+          { "heightPct": 84, "color": "#f97316", "shape": "ramp" },
+          { "heightPct": 42, "color": "#16a34a" },
+          { "heightPct": 92, "color": "#f97316", "shape": "ramp" },
+          { "heightPct": 42, "color": "#16a34a" }
+        ],
+        "slopeDeg": -7,
+        "proofHeader": "FIRST-RUN CI PASS",
+        "proofMetric": "+64% GREEN BUILD",
+        "proofSource": "Automated Test Feedback Loop"
+      }
+    },
+    {
+      "id": "04-step-worktree",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Three: fan independent tickets into parallel git worktrees so agents never stomp shared files.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.58 }
+      ],
+      "block": {
+        "kind": "interval-sprint",
+        "sceneId": "04-step-worktree",
+        "stepTag": "3 OF 5",
+        "title": "Parallel",
+        "highlightTitle": "worktrees",
+        "accentColor": "#e11d48",
+        "pills": [
+          { "label": "3 WORKTREES", "color": "#e11d48" },
+          { "label": "ZERO CONFLICTS", "color": "#16a34a" }
+        ],
+        "counterPrefix": "BRANCH",
+        "bars": [
+          { "heightPct": 88, "color": "#e11d48" },
+          { "heightPct": 30, "color": "#cbd5e1" },
+          { "heightPct": 88, "color": "#e11d48" },
+          { "heightPct": 30, "color": "#cbd5e1" },
+          { "heightPct": 88, "color": "#e11d48" }
+        ],
+        "slopeDeg": 0,
+        "proofHeader": "PARALLEL VELOCITY",
+        "proofMetric": "3X PR OUTPUT",
+        "proofSource": "Multi-Agent Workspace Isolation"
+      }
+    },
+    {
+      "id": "05-step-visual",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Four: render key frames or screenshots automatically so layout bugs never ship past localhost.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.58 }
+      ],
+      "block": {
+        "kind": "interval-sprint",
+        "sceneId": "05-step-visual",
+        "stepTag": "4 OF 5",
+        "title": "Visual",
+        "highlightTitle": "diffs",
+        "accentColor": "#eab308",
+        "pills": [
+          { "label": "SCREENSHOT CHECK", "color": "#d97706" },
+          { "label": "FIX PIXELS", "color": "#16a34a" }
+        ],
+        "counterPrefix": "FRAME",
+        "bars": [
+          { "heightPct": 90, "color": "#f59e0b" },
+          { "heightPct": 36, "color": "#16a34a" },
+          { "heightPct": 90, "color": "#f59e0b" },
+          { "heightPct": 36, "color": "#16a34a" }
+        ],
+        "slopeDeg": 0,
+        "proofHeader": "UI POLISH GATE",
+        "proofMetric": "ZERO OVERLAPS",
+        "proofSource": "Multimodal Render Inspection"
+      }
+    },
+    {
+      "id": "06-step-audit",
+      "theme": "cream",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Five: run a clean diff scan and docs sync before opening your final pull request.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.58 }
+      ],
+      "block": {
+        "kind": "interval-sprint",
+        "sceneId": "06-step-audit",
+        "stepTag": "5 OF 5",
+        "title": "Clean",
+        "highlightTitle": "diff audit",
+        "accentColor": "#2563eb",
+        "pills": [
+          { "label": "TYPECHECK + LINT", "color": "#2563eb" },
+          { "label": "SYNC DOCS", "color": "#16a34a" }
+        ],
+        "counterPrefix": "GATE",
+        "bars": [
+          { "heightPct": 86, "color": "#2563eb" },
+          { "heightPct": 86, "color": "#2563eb" },
+          { "heightPct": 86, "color": "#2563eb" },
+          { "heightPct": 38, "color": "#16a34a" }
+        ],
+        "slopeDeg": 0,
+        "proofHeader": "READY TO MERGE",
+        "proofMetric": "CLEAN DIFFS",
+        "proofSource": "Pre-Merge Verification Rule"
+      }
+    },
+    {
+      "id": "07-outro",
+      "theme": "cream",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Pick one workflow this week and comment PLAN to grab the full sprint cheat sheet.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.48 },
+        { "type": "chime", "atProgress": 0.7 }
+      ],
+      "block": {
+        "kind": "checklist-outro",
+        "sceneId": "07-outro",
+        "eyebrow": "THIS SPRINT",
+        "title": "Pick",
+        "highlightTitle": "one.",
+        "highlightIndex": 4,
+        "items": [
+          {
+            "index": 1,
+            "title": "Spec before prompts",
+            "bars": [
+              { "heightPct": 85, "color": "#ef4444" },
+              { "heightPct": 30, "color": "#16a34a" },
+              { "heightPct": 85, "color": "#ef4444" }
+            ]
+          },
+          {
+            "index": 2,
+            "title": "Test-driven agent loop",
+            "bars": [
+              { "heightPct": 60, "color": "#f97316", "shape": "ramp" },
+              { "heightPct": 80, "color": "#f97316", "shape": "ramp" },
+              { "heightPct": 92, "color": "#f97316", "shape": "ramp" }
+            ]
+          },
+          {
+            "index": 3,
+            "title": "Isolated git worktrees",
+            "bars": [
+              { "heightPct": 80, "color": "#ec4899" },
+              { "heightPct": 80, "color": "#ec4899" },
+              { "heightPct": 80, "color": "#ec4899" }
+            ]
+          },
+          {
+            "index": 4,
+            "title": "Visual browser diff",
+            "bars": [
+              { "heightPct": 90, "color": "#eab308" },
+              { "heightPct": 40, "color": "#16a34a" },
+              { "heightPct": 90, "color": "#eab308" }
+            ]
+          },
+          {
+            "index": 5,
+            "title": "Automated diff audit",
+            "bars": [
+              { "heightPct": 82, "color": "#2563eb" },
+              { "heightPct": 82, "color": "#2563eb" }
+            ]
+          }
+        ],
+        "commentTop": "COMMENT",
+        "commentKeyword": "PLAN",
+        "sheetHeader": "THE PLAYBOOK · 4-WEEK CADENCE",
+        "sheetTitle": "Ship cleaner PRs, faster",
+        "sheetRows": [
+          {
+            "day": "MON",
+            "cells": [
+              { "label": "Spec", "color": "#ef4444" },
+              { "label": "Plan", "color": "#eab308", "textColor": "#0e1828" },
+              { "label": "Tests", "color": "#2563eb" }
+            ]
+          },
+          {
+            "day": "WED",
+            "cells": [
+              { "label": "Worktrees", "color": "#e11d48" },
+              { "label": "Build", "color": "#f97316" },
+              { "label": "Checks", "color": "#16a34a" }
+            ]
+          },
+          {
+            "day": "FRI",
+            "cells": [
+              { "label": "Visual QA", "color": "#eab308", "textColor": "#0e1828" },
+              { "label": "Diff Audit", "color": "#2563eb" },
+              { "label": "Ship", "color": "#16a34a" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -12,7 +12,10 @@ import {
   resolveScenesFromData,
   WIDTH,
 } from './data/scriptLoader';
-import { resolveRuntimeManifestAndTiming } from './data/templateDefaults';
+import {
+  FallbackTemplateKind,
+  resolveRuntimeManifestAndTiming,
+} from './data/templateDefaults';
 import { VideoCompositionProps, VideoCompositionPropsSchema } from './data/types';
 import {
   LocalAgentVideo,
@@ -20,6 +23,8 @@ import {
   Sample1TemplateVideo,
   Sample2AiReposVideo,
   Sample2TemplateVideo,
+  Sample3TemplateVideo,
+  Sample4TemplateVideo,
 } from './Video';
 
 interface ReelEntry {
@@ -33,27 +38,41 @@ const REELS: ReelEntry[] = [
   { id: 'LocalAgentReel', component: LocalAgentVideo },
 ];
 
+interface TemplateEntry {
+  id: string;
+  kind: FallbackTemplateKind;
+  defaultJobId: string;
+  component: React.FC<TemplateRuntimeProps>;
+}
+
+const TEMPLATES: TemplateEntry[] = [
+  {
+    id: 'Sample2Template',
+    kind: 'sample2-listicle',
+    defaultJobId: 'sample2-template-preview',
+    component: Sample2TemplateVideo,
+  },
+  {
+    id: 'Sample1Template',
+    kind: 'sample1-story',
+    defaultJobId: 'sample1-template-preview',
+    component: Sample1TemplateVideo,
+  },
+  {
+    id: 'Sample3Template',
+    kind: 'sample3-hud',
+    defaultJobId: 'sample3-template-preview',
+    component: Sample3TemplateVideo,
+  },
+  {
+    id: 'Sample4Template',
+    kind: 'sample4-blueprint',
+    defaultJobId: 'sample4-template-preview',
+    component: Sample4TemplateVideo,
+  },
+];
+
 export const RemotionRoot: React.FC = () => {
-  const sample2Preview = resolveScenesFromData(
-    ...(() => {
-      const rt = resolveRuntimeManifestAndTiming(
-        { jobId: 'sample2-template-preview', accentColor: '#ff4f28', bgmVolume: 0.14, showWatermark: false },
-        'sample2-listicle'
-      );
-      return [rt.manifest, rt.timing, FPS] as const;
-    })()
-  );
-
-  const sample1Preview = resolveScenesFromData(
-    ...(() => {
-      const rt = resolveRuntimeManifestAndTiming(
-        { jobId: 'sample1-template-preview', accentColor: '#ff4f28', bgmVolume: 0.14, showWatermark: false },
-        'sample1-story'
-      );
-      return [rt.manifest, rt.timing, FPS] as const;
-    })()
-  );
-
   return (
     <>
       {REELS.map(({ id, component }) => {
@@ -86,57 +105,44 @@ export const RemotionRoot: React.FC = () => {
         );
       })}
 
-      <Composition
-        id="Sample2Template"
-        component={Sample2TemplateVideo}
-        durationInFrames={sample2Preview.totalFrames}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-        schema={TemplateRuntimePropsSchema}
-        defaultProps={{
-          jobId: 'sample2-template-preview',
+      {TEMPLATES.map(({ id, kind, defaultJobId, component }) => {
+        const baseDefaults: TemplateRuntimeProps = {
+          jobId: defaultJobId,
           accentColor: '#ff4f28',
           bgmVolume: 0.14,
           showWatermark: false,
-        }}
-        calculateMetadata={async ({ props }: { props: TemplateRuntimeProps }) => {
-          const runtime = resolveRuntimeManifestAndTiming(props, 'sample2-listicle');
-          const resolved = resolveScenesFromData(runtime.manifest, runtime.timing, runtime.manifest.fps);
-          return {
-            durationInFrames: resolved.totalFrames,
-            fps: resolved.fps,
-            width: resolved.width,
-            height: resolved.height,
-          };
-        }}
-      />
+        };
+        const rt = resolveRuntimeManifestAndTiming(baseDefaults, kind);
+        const preview = resolveScenesFromData(rt.manifest, rt.timing, rt.manifest.fps);
 
-      <Composition
-        id="Sample1Template"
-        component={Sample1TemplateVideo}
-        durationInFrames={sample1Preview.totalFrames}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-        schema={TemplateRuntimePropsSchema}
-        defaultProps={{
-          jobId: 'sample1-template-preview',
-          accentColor: '#ff4f28',
-          bgmVolume: 0.14,
-          showWatermark: false,
-        }}
-        calculateMetadata={async ({ props }: { props: TemplateRuntimeProps }) => {
-          const runtime = resolveRuntimeManifestAndTiming(props, 'sample1-story');
-          const resolved = resolveScenesFromData(runtime.manifest, runtime.timing, runtime.manifest.fps);
-          return {
-            durationInFrames: resolved.totalFrames,
-            fps: resolved.fps,
-            width: resolved.width,
-            height: resolved.height,
-          };
-        }}
-      />
+        return (
+          <Composition
+            key={id}
+            id={id}
+            component={component}
+            durationInFrames={preview.totalFrames}
+            fps={preview.fps}
+            width={preview.width}
+            height={preview.height}
+            schema={TemplateRuntimePropsSchema}
+            defaultProps={baseDefaults}
+            calculateMetadata={async ({ props }: { props: TemplateRuntimeProps }) => {
+              const runtime = resolveRuntimeManifestAndTiming(props, kind);
+              const resolved = resolveScenesFromData(
+                runtime.manifest,
+                runtime.timing,
+                runtime.manifest.fps
+              );
+              return {
+                durationInFrames: resolved.totalFrames,
+                fps: resolved.fps,
+                width: resolved.width,
+                height: resolved.height,
+              };
+            }}
+          />
+        );
+      })}
     </>
   );
 };

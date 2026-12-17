@@ -4,11 +4,11 @@
 
 Programmatic vertical (`1080x1920 @ 30fps`) kinetic UI motion-graphics reels built with **Remotion v4** and rendered on **Google Colab** (with optional **Wan2GP** voiceover, sound effects, and media overrides synced via Google Drive).
 
-Includes three coded `1080x1920 @ 30fps` reels plus two data-driven batch templates (`Sample2Template` and `Sample1Template`):
+Includes three coded `1080x1920 @ 30fps` reels plus four data-driven batch templates (`Sample2Template`, `Sample1Template`, `Sample3Template`, and `Sample4Template`):
 - **`Sample2AiReposReel`** *(Sample-2 neo-brutalist listicle)* — *"9 AI GitHub Repos That Replace $7,000+/yr of Paid Tools"* (`ComfyUI`, `Wan2GP`, `Kokoro-82M`, `OpenCode`, `Ollama`, `Open WebUI`, `Remotion`, `Faster-Whisper`, `n8n`)
 - **`MotionioWorkflowReel`** *(Sample-1 teardown)* — *"Code Reels Instead of Keyframes"* (showcasing this exact Remotion + Kokoro + Whisper + Colab pipeline)
 - **`LocalAgentReel`** *(Sample-1 teardown)* — *"The $0 Local AI Coding Agent (`OpenCode + Ollama`)"*
-- **`Sample2Template` / `Sample1Template`** — Parameterized Remotion templates driven directly by `queue/*.json` or Google Drive `MyDrive/Motionio/queue/*.json` (no new `.tsx` required)
+- **Data-Driven Queue Templates** — Drive `Sample1Template`, `Sample2Template`, `Sample3Template` (Dark Tactical HUD), and `Sample4Template` (Blueprint Stick-Runner) directly from `queue/*.json` or `MyDrive/Motionio/queue/*.json` without writing new `.tsx` files (ships with 3 enabled queued reels: `01_ai_coding_agents`, `02_local_ai_video_hud`, `03_dev_sprint_workflows`)
 
 ---
 
@@ -82,6 +82,39 @@ Cell 1 mounts Google Drive and creates two folders under `DRIVE_WORK_DIR` (`/con
 
 > **Per-job overrides:** Files inside `MyDrive/Motionio/assets/<jobId>/` override shared `MyDrive/Motionio/assets/` for that queued video.
 
+### 2. Cell 1 Parameters Reference (`colab/motionio_colab.ipynb`)
+
+| Parameter | Default / Options | What It Does |
+| :--- | :--- | :--- |
+| **`GITHUB_REPO_URL`** | `https://github.com/marcellitovt/Motionio.git` | HTTPS repo URL cloned into `/content/Motionio` in Cell 2 (or fetched/reset on re-runs). Uses `GITHUB_TOKEN` from Colab Secrets if present for private repos. |
+| **`BRANCH`** | `main` | Git branch checked out and synced to `origin/<BRANCH>` in Cell 2. |
+| **`RUN_MODE`** | `single` · `compositions_batch` · `json_queue` · `all` | Controls single vs. batch execution (`single` renders `COMPOSITION_ID` only; `compositions_batch` renders `BATCH_COMPOSITIONS`; `json_queue` runs repo + Drive `.json` jobs; `all` combines both). |
+| **`COMPOSITION_ID`** | `Sample2AiReposReel` · `MotionioWorkflowReel` · `LocalAgentReel` | Coded Remotion composition to render when `RUN_MODE = "single"`. Ignored in batch modes. |
+| **`BATCH_COMPOSITIONS`** | `Sample2AiReposReel,MotionioWorkflowReel` | Comma-separated coded composition IDs rendered when `RUN_MODE` is `"compositions_batch"` or `"all"`. |
+| **`FORCE_RERENDER`** | `False` *(unchecked)* | Batch resume switch. When `False`, jobs whose `.mp4` already exists in `DRIVE_WORK_DIR/renders/` are skipped automatically; check (`True`) to re-render existing outputs. |
+| **`DRIVE_WORK_DIR`** | `/content/drive/MyDrive/Motionio` | Root Google Drive folder mounted in Cell 1; auto-creates `assets/`, `queue/`, and `renders/`. |
+| **`TTS_FALLBACK`** | `auto` · `kokoro` · `piper` · `edge` · `gtts` · `skip` | Voiceover engine when no Drive audio override exists. `auto` cascades `kokoro-onnx` ➔ `piper-tts` ➔ `edge-tts` ➔ `gTTS`; `skip` renders without voiceover using baseline scene durations. |
+| **`VOICE_ID`** | `am_adam` | Voice preset forwarded to Kokoro (`am_adam`, etc.) or `edge-tts` (any voice ID containing `Neural`, e.g., `en-US-AndrewMultilingualNeural`). |
+| **`CHROME_MODE`** | `headless-shell` · `chrome-for-testing` | Browser binary for Remotion. Keep `headless-shell` on Colab T4 to avoid headless Linux Viz `2x5` tile corruption. |
+| **`GL_BACKEND`** | `default` · `swangle` · `angle-egl` · `vulkan` | Chromium GPU/GL backend. Keep `default` with `headless-shell`; Cell 4 probes non-default GL backends when using `chrome-for-testing`. |
+| **`OUTPUT_FILENAME`** | `auto` | Output filename when `RUN_MODE = "single"` (`auto` or blank resolves to `<COMPOSITION_ID>.mp4`). Ignored in batch modes. |
+| **`CONCURRENCY`** | `2` | Maximum Remotion render tabs; Cell 4 clamps this to `os.cpu_count()` (`2` cores on standard T4 VMs). |
+
+### 3. Automatic Voiceover & Whisper Sync
+If no `voiceover.*` override exists in Drive, [`scripts/prepare_audio_and_sync.py`](scripts/prepare_audio_and_sync.py) cascades across Python 3.13-compatible TTS engines (`--tts-engine auto`):
+
+1. **`kokoro-onnx`** (`Kokoro-82M`, `am_adam` default voice)
+2. **`piper-tts`** (`en_US-ryan-medium`)
+3. **`edge-tts`** (`en-US-AndrewMultilingualNeural`)
+4. **`gTTS`** (`1.18x` tempo fallback)
+
+It then resamples the generated track to 16 kHz PCM via `ffmpeg` (bypassing PyAV `av.open` version mismatches on Colab) and extracts word timestamps with `faster-whisper` into `public/audio/timing.json`.
+
+### 4. Why `headless-shell` + `--disable-shared-memory-capture`
+On headless Linux containers (like Colab T4 VMs), `--chrome-mode=chrome-for-testing` (`--headless=new`) can exhibit Viz compositor tile repetition (`2x5` strips) when rendering CSS `perspective(...)` transforms. Using `headless-shell` with `--disable-shared-memory-capture`, `--hardware-acceleration=if-possible`, and concurrency clamped to `os.cpu_count()` (`2` on T4) eliminates frame corruption and renders ~1,650 frames (`1080x1920 @ 30fps`) in roughly 8 minutes.
+
+> **Private GitHub repos:** Add a `GITHUB_TOKEN` Personal Access Token under Colab's **Secrets** sidebar and enable **Notebook access** before running Cell 2.
+
 ---
 
 ## Multi-Content Batch Queue
@@ -103,21 +136,6 @@ Run the queue pre-sync locally with:
 ```bash
 python scripts/prepare_queue.py --mode json_queue --include-disabled --tts-engine skip --skip-whisper
 ```
-
-### 2. Automatic Voiceover & Whisper Sync
-If no `voiceover.*` override exists in Drive, [`scripts/prepare_audio_and_sync.py`](scripts/prepare_audio_and_sync.py) cascades across Python 3.13-compatible TTS engines (`--tts-engine auto`):
-
-1. **`kokoro-onnx`** (`Kokoro-82M`, `am_adam` default voice)
-2. **`piper-tts`** (`en_US-ryan-medium`)
-3. **`edge-tts`** (`en-US-AndrewMultilingualNeural`)
-4. **`gTTS`** (`1.18x` tempo fallback)
-
-It then resamples the generated track to 16 kHz PCM via `ffmpeg` (bypassing PyAV `av.open` version mismatches on Colab) and extracts word timestamps with `faster-whisper` into `public/audio/timing.json`.
-
-### 3. Why `headless-shell` + `--disable-shared-memory-capture`
-On headless Linux containers (like Colab T4 VMs), `--chrome-mode=chrome-for-testing` (`--headless=new`) can exhibit Viz compositor tile repetition (`2x5` strips) when rendering CSS `perspective(...)` transforms. Using `headless-shell` with `--disable-shared-memory-capture`, `--hardware-acceleration=if-possible`, and concurrency clamped to `os.cpu_count()` (`2` on T4) eliminates frame corruption and renders ~1,650 frames (`1080x1920 @ 30fps`) in roughly 8 minutes.
-
-> **Private GitHub repos:** Add a `GITHUB_TOKEN` Personal Access Token under Colab's **Secrets** sidebar and enable **Notebook access** before running Cell 2.
 
 ---
 

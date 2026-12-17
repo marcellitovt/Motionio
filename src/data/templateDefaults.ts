@@ -8,6 +8,8 @@ import {
   RawManifestSchema,
   Sample1Block,
   Sample2JobData,
+  Sample3HudData,
+  Sample4BlueprintData,
   TemplateRuntimeProps,
 } from './queueTypes';
 import { SceneSpecSchema, TimingManifest, TimingManifestSchema } from './types';
@@ -75,6 +77,133 @@ export const DEFAULT_SAMPLE1_BLOCKS: Record<string, Sample1Block> = {
   },
 };
 
+export const DEFAULT_SAMPLE3_DATA: Sample3HudData = {
+  badgeTag: 'TACTICAL',
+  brandTitle: 'MOTIONIO PIPELINE GUIDE',
+  accentColor: '#b8ff28',
+  blocks: {
+    '01-hero': {
+      kind: 'hero-route',
+      sceneId: '01-hero',
+      eyebrow: 'T4 GPU',
+      title: 'AI VIDEO GUIDE',
+      calloutTitle: '3 RULES',
+      calloutSub: '| REMOTION + KOKORO + WHISPER · $0 CLOUD CREDITS',
+    },
+    '02-meter': {
+      kind: 'meter-segments',
+      sceneId: '02-meter',
+      title: '1. VRAM BUDGET',
+      eyebrow: '| COLAB T4 ALLOCATION',
+      minLabel: '0 GB',
+      maxLabel: '15 GB MAX',
+      segments: ['KOKORO', 'WHISPER', 'CHROME', 'NVENC'],
+      metricPrefix: '1080P REEL',
+      metricHighlight: '$0 CLOUD',
+    },
+  },
+};
+
+export const DEFAULT_SAMPLE4_DATA: Sample4BlueprintData = {
+  shirtColor: '#ef4444',
+  blocks: {
+    '01-hook': {
+      kind: 'checklist-hook',
+      sceneId: '01-hook',
+      eyebrow: 'AI ENGINEERING',
+      title: 'One workflow',
+      highlightTitle: 'per sprint.',
+      highlightColor: '#ef4444',
+      items: [
+        {
+          index: 1,
+          title: 'Spec before code',
+          bars: [
+            { heightPct: 85, color: '#ef4444' },
+            { heightPct: 30, color: '#16a34a' },
+            { heightPct: 85, color: '#ef4444' },
+          ],
+        },
+        {
+          index: 2,
+          title: 'Test-first loop',
+          bars: [
+            { heightPct: 60, color: '#f97316', shape: 'ramp' },
+            { heightPct: 75, color: '#f97316', shape: 'ramp' },
+            { heightPct: 90, color: '#f97316', shape: 'ramp' },
+          ],
+        },
+      ],
+    },
+    '02-step': {
+      kind: 'interval-sprint',
+      sceneId: '02-step',
+      stepTag: '1 OF 2',
+      title: 'Spec before',
+      highlightTitle: 'code',
+      accentColor: '#ef4444',
+      pills: [
+        { label: '5 MIN PLAN', color: '#ef4444' },
+        { label: 'ZERO DRIFT', color: '#16a34a' },
+      ],
+      counterPrefix: 'STEP',
+      bars: [
+        { heightPct: 88, color: '#ef4444' },
+        { heightPct: 32, color: '#16a34a' },
+        { heightPct: 88, color: '#ef4444' },
+        { heightPct: 32, color: '#16a34a' },
+      ],
+      slopeDeg: 0,
+      proofHeader: 'REDUCES REWORK',
+      proofMetric: '3X FEWER RETRIES',
+      proofSource: 'Agent Sprint Benchmark',
+    },
+  },
+};
+
+function buildPreviewTiming(scenesInput: Array<{ id: string; defaultDurationSec: number; spokenText: string }>): {
+  manifest: RawManifest;
+  timing: TimingManifest;
+} {
+  let cursor = 0;
+  const scenesMap: TimingManifest['scenes'] = {};
+  const specs = scenesInput.map((sc) =>
+    SceneSpecSchema.parse({
+      id: sc.id,
+      theme: 'dark',
+      defaultDurationSec: sc.defaultDurationSec,
+      spokenText: sc.spokenText,
+      captionGroups: [],
+      sfx: [],
+    })
+  );
+  for (const sc of specs) {
+    scenesMap[sc.id] = {
+      startSec: Number(cursor.toFixed(3)),
+      durationSec: sc.defaultDurationSec,
+      words: [],
+    };
+    cursor += sc.defaultDurationSec;
+  }
+  return {
+    manifest: {
+      title: 'Template Preview',
+      fps: 30,
+      width: 1080,
+      height: 1920,
+      scenes: specs,
+    },
+    timing: {
+      hasVoiceover: false,
+      voiceoverFile: WORKFLOW_TIMING_PARSED.voiceoverFile,
+      bgmFile: WORKFLOW_TIMING_PARSED.bgmFile,
+      customAssets: [],
+      totalDurationSec: Number(cursor.toFixed(3)),
+      scenes: scenesMap,
+    },
+  };
+}
+
 export function getFallbackSample2Props(): {
   manifest: RawManifest;
   timing: TimingManifest;
@@ -125,7 +254,51 @@ export function getFallbackSample1Props(): {
   };
 }
 
-export type FallbackTemplateKind = 'sample2-listicle' | 'sample1-story';
+export function getFallbackSample3Props(): {
+  manifest: RawManifest;
+  timing: TimingManifest;
+  sample3Data: Sample3HudData;
+} {
+  const base = buildPreviewTiming([
+    {
+      id: '01-hero',
+      defaultDurationSec: 4.0,
+      spokenText: 'Three architecture rules for zero dollar AI reels on Colab T4.',
+    },
+    {
+      id: '02-meter',
+      defaultDurationSec: 4.0,
+      spokenText: 'Keep every stage under fifteen gigabytes of T4 VRAM.',
+    },
+  ]);
+  return { ...base, sample3Data: DEFAULT_SAMPLE3_DATA };
+}
+
+export function getFallbackSample4Props(): {
+  manifest: RawManifest;
+  timing: TimingManifest;
+  sample4Data: Sample4BlueprintData;
+} {
+  const base = buildPreviewTiming([
+    {
+      id: '01-hook',
+      defaultDurationSec: 4.0,
+      spokenText: 'Two high leverage coding workflows that cut rework.',
+    },
+    {
+      id: '02-step',
+      defaultDurationSec: 4.0,
+      spokenText: 'Number one: write a tight spec before letting agents edit files.',
+    },
+  ]);
+  return { ...base, sample4Data: DEFAULT_SAMPLE4_DATA };
+}
+
+export type FallbackTemplateKind =
+  | 'sample2-listicle'
+  | 'sample1-story'
+  | 'sample3-hud'
+  | 'sample4-blueprint';
 
 export function resolveRuntimeManifestAndTiming(
   props: TemplateRuntimeProps,
@@ -135,15 +308,29 @@ export function resolveRuntimeManifestAndTiming(
   timing: TimingManifest;
   sample2Data: Sample2JobData;
   sample1Blocks: Record<string, Sample1Block>;
+  sample3Data: Sample3HudData;
+  sample4Data: Sample4BlueprintData;
 } {
   const s2Fallback = getFallbackSample2Props();
   const s1Fallback = getFallbackSample1Props();
-  const manifest = props.manifest ?? (kind === 'sample2-listicle' ? s2Fallback.manifest : s1Fallback.manifest);
-  const timing = props.timing ?? (kind === 'sample2-listicle' ? s2Fallback.timing : s1Fallback.timing);
+  const s3Fallback = getFallbackSample3Props();
+  const s4Fallback = getFallbackSample4Props();
+
+  const defaultByKind =
+    kind === 'sample2-listicle'
+      ? s2Fallback
+      : kind === 'sample1-story'
+        ? s1Fallback
+        : kind === 'sample3-hud'
+          ? s3Fallback
+          : s4Fallback;
+
   return {
-    manifest,
-    timing,
+    manifest: props.manifest ?? defaultByKind.manifest,
+    timing: props.timing ?? defaultByKind.timing,
     sample2Data: props.sample2Data ?? s2Fallback.sample2Data,
     sample1Blocks: props.sample1Blocks ?? s1Fallback.sample1Blocks,
+    sample3Data: props.sample3Data ?? s3Fallback.sample3Data,
+    sample4Data: props.sample4Data ?? s4Fallback.sample4Data,
   };
 }

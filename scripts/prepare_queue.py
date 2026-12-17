@@ -116,12 +116,19 @@ def build_sample2_manifest_and_data(job: dict, job_id: str) -> tuple[dict, dict]
     return manifest, sample2_data
 
 
-def build_sample1_manifest_and_blocks(job: dict, job_id: str) -> tuple[dict, dict]:
+TEMPLATE_COMPOSITIONS: dict[str, str] = {
+    "sample2-listicle": "Sample2Template",
+    "sample1-story": "Sample1Template",
+    "sample3-hud": "Sample3Template",
+    "sample4-blueprint": "Sample4Template",
+}
+
+
+def extract_scenes_and_blocks(job: dict, job_id: str) -> tuple[dict, dict]:
     manifest_scenes: list[dict] = []
     blocks: dict[str, dict] = {}
     for sc in job["scenes"]:
-        sc_copy = {k: v for k, v in sc.items() if k != "block"}
-        manifest_scenes.append(sc_copy)
+        manifest_scenes.append({k: v for k, v in sc.items() if k != "block"})
         if "block" in sc:
             blocks[sc["id"]] = sc["block"]
 
@@ -133,6 +140,33 @@ def build_sample1_manifest_and_blocks(job: dict, job_id: str) -> tuple[dict, dic
         "scenes": manifest_scenes,
     }
     return manifest, blocks
+
+
+def build_template_payload(template: str, job: dict, job_id: str) -> tuple[dict, dict]:
+    if template == "sample2-listicle":
+        manifest, sample2_data = build_sample2_manifest_and_data(job, job_id)
+        return manifest, {"sample2Data": sample2_data}
+
+    manifest, blocks = extract_scenes_and_blocks(job, job_id)
+    if template == "sample1-story":
+        return manifest, {"sample1Blocks": blocks}
+    if template == "sample3-hud":
+        return manifest, {
+            "sample3Data": {
+                "badgeTag": job.get("badgeTag", "GUIDE"),
+                "brandTitle": job.get("brandTitle", "MOTIONIO TACTICAL GUIDE"),
+                "accentColor": job.get("accentColor", "#b8ff28"),
+                "blocks": blocks,
+            }
+        }
+    if template == "sample4-blueprint":
+        return manifest, {
+            "sample4Data": {
+                "shirtColor": job.get("shirtColor", "#ef4444"),
+                "blocks": blocks,
+            }
+        }
+    raise ValueError(f"Unsupported template: {template}")
 
 
 def collect_json_jobs(drive_queue_dir: Path | None) -> list[tuple[str, Path, str, dict]]:
@@ -242,11 +276,8 @@ def main() -> None:
             enabled = data.get("enabled", True) is not False
             if job_id in only_filter:
                 enabled = True
-            if template == "sample2-listicle":
-                composition_id = "Sample2Template"
-            elif template == "sample1-story":
-                composition_id = "Sample1Template"
-            else:
+            composition_id = TEMPLATE_COMPOSITIONS.get(str(template))
+            if not composition_id:
                 discovered.append(
                     {
                         "jobId": job_id,
@@ -344,12 +375,9 @@ def main() -> None:
                 entry["hasVoiceover"] = timing.get("hasVoiceover")
             else:
                 raw_data = item["rawData"]
-                if item["template"] == "sample2-listicle":
-                    manifest, sample2_data = build_sample2_manifest_and_data(raw_data, job_id)
-                    extra_props = {"sample2Data": sample2_data}
-                else:
-                    manifest, sample1_blocks = build_sample1_manifest_and_blocks(raw_data, job_id)
-                    extra_props = {"sample1Blocks": sample1_blocks}
+                manifest, extra_props = build_template_payload(
+                    str(item["template"]), raw_data, job_id
+                )
 
                 manifest_out = QUEUE_MANIFESTS_DIR / f"{job_id}.json"
                 manifest_out.write_text(json.dumps(manifest, indent=2), encoding="utf-8")

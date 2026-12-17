@@ -27,6 +27,8 @@ import { Sample2HookScene } from './scenes/sample2/Sample2HookScene';
 import { Sample2OutroScene } from './scenes/sample2/Sample2OutroScene';
 import { Sample2RepoScene } from './scenes/sample2/Sample2RepoScene';
 import { Sample1TemplateScene } from './scenes/templates/Sample1TemplateScenes';
+import { Sample3TemplateScene } from './scenes/templates/Sample3TemplateScenes';
+import { Sample4TemplateScene } from './scenes/templates/Sample4TemplateScenes';
 import { WfScene01Hook } from './scenes/workflow/WfScene01Hook';
 import { WfScene02KeyframePain } from './scenes/workflow/WfScene02KeyframePain';
 import { WfScene03ReactReveal } from './scenes/workflow/WfScene03ReactReveal';
@@ -292,6 +294,76 @@ export const Sample1TemplateVideo: React.FC<TemplateRuntimeProps> = (props) => {
             timing={scene.timing}
             durationInFrames={scene.durationInFrames}
             accentColor={props.accentColor}
+            block={block}
+          />
+        );
+      }}
+    />
+  );
+};
+
+export const Sample3TemplateVideo: React.FC<TemplateRuntimeProps> = (props) => {
+  const runtime = resolveRuntimeManifestAndTiming(props, 'sample3-hud');
+  const { scenes, timing } = resolveScenesFromData(
+    runtime.manifest,
+    runtime.timing,
+    runtime.manifest.fps
+  );
+  const s3 = runtime.sample3Data;
+
+  return (
+    <TimelineVideo
+      scenes={scenes}
+      timing={timing}
+      bgmVolume={props.bgmVolume ?? 0.14}
+      renderScene={(scene) => {
+        const block = s3.blocks[scene.spec.id] ?? {
+          kind: 'hero-route' as const,
+          sceneId: scene.spec.id,
+          eyebrow: 'HUD',
+          title: runtime.manifest.title,
+          calloutTitle: scene.spec.id,
+          calloutSub: scene.spec.spokenText,
+        };
+        return (
+          <Sample3TemplateScene
+            spec={scene.spec}
+            timing={scene.timing}
+            durationInFrames={scene.durationInFrames}
+            badgeTag={s3.badgeTag}
+            brandTitle={s3.brandTitle}
+            hudAccent={s3.accentColor}
+            block={block}
+          />
+        );
+      }}
+    />
+  );
+};
+
+export const Sample4TemplateVideo: React.FC<TemplateRuntimeProps> = (props) => {
+  const runtime = resolveRuntimeManifestAndTiming(props, 'sample4-blueprint');
+  const { scenes, timing } = resolveScenesFromData(
+    runtime.manifest,
+    runtime.timing,
+    runtime.manifest.fps
+  );
+  const s4 = runtime.sample4Data;
+
+  return (
+    <TimelineVideo
+      scenes={scenes}
+      timing={timing}
+      bgmVolume={props.bgmVolume ?? 0.14}
+      renderScene={(scene) => {
+        const fallbackHook = Object.values(s4.blocks)[0];
+        const block = s4.blocks[scene.spec.id] ?? fallbackHook;
+        return (
+          <Sample4TemplateScene
+            spec={scene.spec}
+            timing={scene.timing}
+            durationInFrames={scene.durationInFrames}
+            shirtColor={s4.shirtColor}
             block={block}
           />
         );

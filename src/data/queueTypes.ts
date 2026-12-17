@@ -224,12 +224,184 @@ export const Sample1JobDataSchema = z.object({
 });
 export type Sample1JobData = z.infer<typeof Sample1JobDataSchema>;
 
+export const Sample3HeroRouteBlockSchema = z.object({
+  kind: z.literal('hero-route'),
+  sceneId: z.string(),
+  eyebrow: z.string(),
+  title: z.string(),
+  calloutTitle: z.string(),
+  calloutSub: z.string(),
+  waypoints: z.array(z.tuple([z.number(), z.number()])).optional(),
+});
+
+export const Sample3MeterSegmentsBlockSchema = z.object({
+  kind: z.literal('meter-segments'),
+  sceneId: z.string(),
+  title: z.string(),
+  eyebrow: z.string(),
+  minLabel: z.string(),
+  maxLabel: z.string(),
+  segments: z.array(z.string()).min(2),
+  metricPrefix: z.string(),
+  metricHighlight: z.string(),
+});
+
+export const Sample3NodeTraceBlockSchema = z.object({
+  kind: z.literal('node-trace'),
+  sceneId: z.string(),
+  title: z.string(),
+  subTitle: z.string(),
+  nodes: z.array(z.string()).min(2),
+  ruleTitle: z.string(),
+  ruleSub: z.string(),
+});
+
+export const Sample3RadarCardBlockSchema = z.object({
+  kind: z.literal('radar-card'),
+  sceneId: z.string(),
+  eyebrow: z.string(),
+  title: z.string(),
+  accentTitle: z.string(),
+  descLines: z.array(z.string()),
+  pulseLabel: z.string(),
+});
+
+export const Sample3SplitLoadoutBlockSchema = z.object({
+  kind: z.literal('split-loadout'),
+  sceneId: z.string(),
+  eyebrow: z.string(),
+  title: z.string(),
+  accentTitle: z.string(),
+  leftIcon: z.string(),
+  leftLabel: z.string(),
+  rightIcon: z.string(),
+  rightLabel: z.string(),
+  footerLine: z.string(),
+});
+
+export const Sample3CtaOutroBlockSchema = z.object({
+  kind: z.literal('cta-outro'),
+  sceneId: z.string(),
+  questionTop: z.string(),
+  questionHighlight: z.string(),
+  row1Icon: z.string(),
+  row1Title: z.string(),
+  row1Highlight: z.string(),
+  row2Icon: z.string(),
+  row2Title: z.string(),
+  row2Sub: z.string(),
+});
+
+export const Sample3BlockSchema = z.discriminatedUnion('kind', [
+  Sample3HeroRouteBlockSchema,
+  Sample3MeterSegmentsBlockSchema,
+  Sample3NodeTraceBlockSchema,
+  Sample3RadarCardBlockSchema,
+  Sample3SplitLoadoutBlockSchema,
+  Sample3CtaOutroBlockSchema,
+]);
+export type Sample3Block = z.infer<typeof Sample3BlockSchema>;
+
+export const Sample3HudDataSchema = z.object({
+  badgeTag: z.string().default('GUIDE'),
+  brandTitle: z.string().default('MOTIONIO TACTICAL GUIDE'),
+  accentColor: z.string().default('#b8ff28'),
+  blocks: z.record(z.string(), Sample3BlockSchema),
+});
+export type Sample3HudData = z.infer<typeof Sample3HudDataSchema>;
+
+export const Sample4BarItemSchema = z.object({
+  heightPct: z.number().min(5).max(100),
+  color: z.string(),
+  shape: z.enum(['block', 'ramp']).optional(),
+});
+
+export const Sample4ChecklistItemSchema = z.object({
+  index: z.number(),
+  title: z.string(),
+  bars: z.array(Sample4BarItemSchema).min(2),
+});
+
+export const Sample4ChecklistHookBlockSchema = z.object({
+  kind: z.literal('checklist-hook'),
+  sceneId: z.string(),
+  eyebrow: z.string(),
+  title: z.string(),
+  highlightTitle: z.string(),
+  highlightColor: z.string().optional(),
+  items: z.array(Sample4ChecklistItemSchema).min(2),
+});
+
+export const Sample4IntervalSprintBlockSchema = z.object({
+  kind: z.literal('interval-sprint'),
+  sceneId: z.string(),
+  stepTag: z.string(),
+  title: z.string(),
+  highlightTitle: z.string(),
+  accentColor: z.string(),
+  pills: z
+    .array(
+      z.object({
+        label: z.string(),
+        color: z.string(),
+      })
+    )
+    .min(1),
+  counterPrefix: z.string().default('STEP'),
+  bars: z.array(Sample4BarItemSchema).min(2),
+  slopeDeg: z.number().default(0),
+  proofHeader: z.string(),
+  proofMetric: z.string(),
+  proofSource: z.string(),
+});
+
+export const Sample4ChecklistOutroBlockSchema = z.object({
+  kind: z.literal('checklist-outro'),
+  sceneId: z.string(),
+  eyebrow: z.string(),
+  title: z.string(),
+  highlightTitle: z.string(),
+  highlightIndex: z.number().default(4),
+  items: z.array(Sample4ChecklistItemSchema).min(2),
+  commentTop: z.string().default('COMMENT'),
+  commentKeyword: z.string().default('WORKFLOW'),
+  sheetHeader: z.string(),
+  sheetTitle: z.string(),
+  sheetRows: z.array(
+    z.object({
+      day: z.string(),
+      cells: z.array(
+        z.object({
+          label: z.string(),
+          color: z.string(),
+          textColor: z.string().optional(),
+        })
+      ),
+    })
+  ),
+});
+
+export const Sample4BlockSchema = z.discriminatedUnion('kind', [
+  Sample4ChecklistHookBlockSchema,
+  Sample4IntervalSprintBlockSchema,
+  Sample4ChecklistOutroBlockSchema,
+]);
+export type Sample4Block = z.infer<typeof Sample4BlockSchema>;
+
+export const Sample4BlueprintDataSchema = z.object({
+  shirtColor: z.string().default('#ef4444'),
+  blocks: z.record(z.string(), Sample4BlockSchema),
+});
+export type Sample4BlueprintData = z.infer<typeof Sample4BlueprintDataSchema>;
+
 export const TemplateRuntimePropsSchema = z.object({
   jobId: z.string().default('template-preview'),
   manifest: RawManifestSchema.optional(),
   timing: TimingManifestSchema.optional(),
   sample2Data: Sample2JobDataSchema.optional(),
   sample1Blocks: z.record(z.string(), Sample1BlockSchema).optional(),
+  sample3Data: Sample3HudDataSchema.optional(),
+  sample4Data: Sample4BlueprintDataSchema.optional(),
   accentColor: z.string().default('#ff4f28'),
   bgmVolume: z.number().min(0).max(1).default(0.14),
   showWatermark: z.boolean().default(false),

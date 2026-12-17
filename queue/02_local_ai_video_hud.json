@@ -1,0 +1,151 @@
+{
+  "template": "sample3-hud",
+  "id": "02_local_ai_video_hud",
+  "title": "Colab T4 AI Video Guide",
+  "enabled": true,
+  "outputFilename": "local-ai-video-hud.mp4",
+  "badgeTag": "T4 GUIDE",
+  "brandTitle": "MOTIONIO GPU WORKFLOW",
+  "accentColor": "#b8ff28",
+  "bgmVolume": 0.14,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hero",
+      "theme": "dark",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Stop paying SaaS video editors per export. Here are three architecture rules for zero dollar AI reels on Colab T4.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.05 },
+        { "type": "pop", "atProgress": 0.45 }
+      ],
+      "block": {
+        "kind": "hero-route",
+        "sceneId": "01-hero",
+        "eyebrow": "T4 GPU",
+        "title": "AI VIDEO PIPELINE",
+        "calloutTitle": "3 RULES",
+        "calloutSub": "| REMOTION + KOKORO + WHISPER · 1080P AT $0 CLOUD TAX",
+        "waypoints": [
+          [40, 230],
+          [210, 170],
+          [360, 250],
+          [520, 130],
+          [690, 190],
+          [840, 85]
+        ]
+      }
+    },
+    {
+      "id": "02-vram-budget",
+      "theme": "dark",
+      "defaultDurationSec": 4.8,
+      "spokenText": "First rule: fit speech, Whisper word alignment, Chrome capture, and NVENC encoding inside fifteen gigabytes total VRAM.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "type", "atProgress": 0.18 },
+        { "type": "stamp", "atProgress": 0.65 }
+      ],
+      "block": {
+        "kind": "meter-segments",
+        "sceneId": "02-vram-budget",
+        "title": "1. T4 VRAM BUDGET",
+        "eyebrow": "| HARDWARE ENVELOPE SPEC",
+        "minLabel": "0 GB USED",
+        "maxLabel": "CUT-OFF 15 GB",
+        "segments": ["KOKORO", "WHISPER", "CHROME", "NVENC"],
+        "metricPrefix": "1080P 30FPS",
+        "metricHighlight": "UNDER 15 GB"
+      }
+    },
+    {
+      "id": "03-pipeline-nodes",
+      "theme": "dark",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Second rule: chain four deterministic stages from JSON script to Kokoro audio, Whisper sync, and hardware H264 encode.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.08 },
+        { "type": "click", "atProgress": 0.52 }
+      ],
+      "block": {
+        "kind": "node-trace",
+        "sceneId": "03-pipeline-nodes",
+        "title": "2. 4 CORE STAGES",
+        "subTitle": "= SYNCED PIPELINE",
+        "nodes": ["JSON", "KOKORO", "WHISPER", "NVENC"],
+        "ruleTitle": "ALL 4 STAGES AUTOMATED",
+        "ruleSub": "ZERO MANUAL KEYFRAMES OR CREDIT LIMITS"
+      }
+    },
+    {
+      "id": "04-bundle-reuse",
+      "theme": "dark",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Third rule: compile Webpack once cleanly with Remotion bundle, then feed multiple queue JSONs sequentially.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.2 }
+      ],
+      "block": {
+        "kind": "radar-card",
+        "sceneId": "04-bundle-reuse",
+        "eyebrow": "| BATCH FUN FACT",
+        "title": "1 BUNDLE",
+        "accentTitle": "= N VIDEOS QUEUED",
+        "descLines": [
+          "REMOTION WEBPACK COMPILES ONCE",
+          "EACH JSON PASSES --PROPS AT RUNTIME"
+        ],
+        "pulseLabel": "SINGLE BUNDLE · RESUME SAFE"
+      }
+    },
+    {
+      "id": "05-loadout",
+      "theme": "dark",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Run headless-shell with concurrency clamped to two cores and copy every MP4 straight into Google Drive.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.3 }
+      ],
+      "block": {
+        "kind": "split-loadout",
+        "sceneId": "05-loadout",
+        "eyebrow": "| COLAB CONFIG TIP",
+        "title": "HEADLESS SHELL",
+        "accentTitle": "+ DRIVE RESUME",
+        "leftIcon": "cpu",
+        "leftLabel": "2 CORES + T4 NVENC",
+        "rightIcon": "hard-drive",
+        "rightLabel": "DRIVE MP4 ARCHIVE",
+        "footerLine": "SKIP ALREADY-RENDERED MP4S AUTOMATICALLY"
+      }
+    },
+    {
+      "id": "06-cta",
+      "theme": "dark",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Will you code your reels or keep paying monthly render credits? Clone Motionio from the link in bio.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.35 }
+      ],
+      "block": {
+        "kind": "cta-outro",
+        "sceneId": "06-cta",
+        "questionTop": "CODE REELS",
+        "questionHighlight": "OR PAY SAAS?",
+        "row1Icon": "code",
+        "row1Title": "MOTIONIO REPO",
+        "row1Highlight": "OPEN COLAB IN BIO",
+        "row2Icon": "rocket",
+        "row2Title": "START BATCH QUEUE",
+        "row2Sub": "Drop queue JSON into MyDrive/Motionio"
+      }
+    }
+  ]
+}

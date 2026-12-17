@@ -1,0 +1,820 @@
+{
+  "hasVoiceover": false,
+  "voiceoverFile": "audio/Sample2AiReposReel/voiceover.wav",
+  "bgmFile": "audio/bgm_default.wav",
+  "customAssets": [],
+  "totalDurationSec": 50.4,
+  "scenes": {
+    "01-hook": {
+      "startSec": 0.0,
+      "durationSec": 4.4,
+      "words": [
+        {
+          "word": "Nine",
+          "startSec": 0.18,
+          "endSec": 0.39
+        },
+        {
+          "word": "open-source",
+          "startSec": 0.427,
+          "endSec": 0.637
+        },
+        {
+          "word": "AI",
+          "startSec": 0.674,
+          "endSec": 0.884
+        },
+        {
+          "word": "GitHub",
+          "startSec": 0.921,
+          "endSec": 1.13
+        },
+        {
+          "word": "repos",
+          "startSec": 1.167,
+          "endSec": 1.377
+        },
+        {
+          "word": "that",
+          "startSec": 1.414,
+          "endSec": 1.624
+        },
+        {
+          "word": "replace",
+          "startSec": 1.661,
+          "endSec": 1.871
+        },
+        {
+          "word": "over",
+          "startSec": 1.908,
+          "endSec": 2.118
+        },
+        {
+          "word": "seven",
+          "startSec": 2.155,
+          "endSec": 2.365
+        },
+        {
+          "word": "thousand",
+          "startSec": 2.402,
+          "endSec": 2.612
+        },
+        {
+          "word": "dollars",
+          "startSec": 2.649,
+          "endSec": 2.859
+        },
+        {
+          "word": "a",
+          "startSec": 2.896,
+          "endSec": 3.105
+        },
+        {
+          "word": "year",
+          "startSec": 3.143,
+          "endSec": 3.352
+        },
+        {
+          "word": "of",
+          "startSec": 3.389,
+          "endSec": 3.599
+        },
+        {
+          "word": "paid",
+          "startSec": 3.636,
+          "endSec": 3.846
+        },
+        {
+          "word": "tools.",
+          "startSec": 3.883,
+          "endSec": 4.093
+        }
+      ]
+    },
+    "02-repo-01": {
+      "startSec": 4.4,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Number",
+          "startSec": 0.18,
+          "endSec": 0.432
+        },
+        {
+          "word": "one,",
+          "startSec": 0.476,
+          "endSec": 0.728
+        },
+        {
+          "word": "ComfyUI",
+          "startSec": 0.773,
+          "endSec": 1.025
+        },
+        {
+          "word": "replaces",
+          "startSec": 1.069,
+          "endSec": 1.321
+        },
+        {
+          "word": "Midjourney",
+          "startSec": 1.366,
+          "endSec": 1.618
+        },
+        {
+          "word": "with",
+          "startSec": 1.662,
+          "endSec": 1.914
+        },
+        {
+          "word": "visual",
+          "startSec": 1.959,
+          "endSec": 2.211
+        },
+        {
+          "word": "node-based",
+          "startSec": 2.255,
+          "endSec": 2.507
+        },
+        {
+          "word": "diffusion",
+          "startSec": 2.551,
+          "endSec": 2.803
+        },
+        {
+          "word": "workflows",
+          "startSec": 2.848,
+          "endSec": 3.1
+        },
+        {
+          "word": "on",
+          "startSec": 3.144,
+          "endSec": 3.396
+        },
+        {
+          "word": "your",
+          "startSec": 3.441,
+          "endSec": 3.693
+        },
+        {
+          "word": "own",
+          "startSec": 3.737,
+          "endSec": 3.989
+        },
+        {
+          "word": "GPU.",
+          "startSec": 4.034,
+          "endSec": 4.286
+        }
+      ]
+    },
+    "03-repo-02": {
+      "startSec": 9.0,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Number",
+          "startSec": 0.18,
+          "endSec": 0.432
+        },
+        {
+          "word": "two,",
+          "startSec": 0.476,
+          "endSec": 0.728
+        },
+        {
+          "word": "Wan2GP",
+          "startSec": 0.773,
+          "endSec": 1.025
+        },
+        {
+          "word": "replaces",
+          "startSec": 1.069,
+          "endSec": 1.321
+        },
+        {
+          "word": "Runway",
+          "startSec": 1.366,
+          "endSec": 1.618
+        },
+        {
+          "word": "and",
+          "startSec": 1.662,
+          "endSec": 1.914
+        },
+        {
+          "word": "runs",
+          "startSec": 1.959,
+          "endSec": 2.211
+        },
+        {
+          "word": "cinema",
+          "startSec": 2.255,
+          "endSec": 2.507
+        },
+        {
+          "word": "AI",
+          "startSec": 2.551,
+          "endSec": 2.803
+        },
+        {
+          "word": "video",
+          "startSec": 2.848,
+          "endSec": 3.1
+        },
+        {
+          "word": "generation",
+          "startSec": 3.144,
+          "endSec": 3.396
+        },
+        {
+          "word": "inside",
+          "startSec": 3.441,
+          "endSec": 3.693
+        },
+        {
+          "word": "low-VRAM",
+          "startSec": 3.737,
+          "endSec": 3.989
+        },
+        {
+          "word": "GPUs.",
+          "startSec": 4.034,
+          "endSec": 4.286
+        }
+      ]
+    },
+    "04-repo-03": {
+      "startSec": 13.6,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Number",
+          "startSec": 0.18,
+          "endSec": 0.474
+        },
+        {
+          "word": "three,",
+          "startSec": 0.526,
+          "endSec": 0.82
+        },
+        {
+          "word": "Kokoro-82M",
+          "startSec": 0.872,
+          "endSec": 1.166
+        },
+        {
+          "word": "replaces",
+          "startSec": 1.217,
+          "endSec": 1.511
+        },
+        {
+          "word": "ElevenLabs",
+          "startSec": 1.563,
+          "endSec": 1.857
+        },
+        {
+          "word": "with",
+          "startSec": 1.909,
+          "endSec": 2.203
+        },
+        {
+          "word": "crisp,",
+          "startSec": 2.255,
+          "endSec": 2.549
+        },
+        {
+          "word": "studio-grade",
+          "startSec": 2.601,
+          "endSec": 2.895
+        },
+        {
+          "word": "neural",
+          "startSec": 2.947,
+          "endSec": 3.241
+        },
+        {
+          "word": "voices",
+          "startSec": 3.292,
+          "endSec": 3.586
+        },
+        {
+          "word": "running",
+          "startSec": 3.638,
+          "endSec": 3.932
+        },
+        {
+          "word": "locally.",
+          "startSec": 3.984,
+          "endSec": 4.278
+        }
+      ]
+    },
+    "05-repo-04": {
+      "startSec": 18.2,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Number",
+          "startSec": 0.18,
+          "endSec": 0.474
+        },
+        {
+          "word": "four,",
+          "startSec": 0.526,
+          "endSec": 0.82
+        },
+        {
+          "word": "OpenCode",
+          "startSec": 0.872,
+          "endSec": 1.166
+        },
+        {
+          "word": "replaces",
+          "startSec": 1.217,
+          "endSec": 1.511
+        },
+        {
+          "word": "paid",
+          "startSec": 1.563,
+          "endSec": 1.857
+        },
+        {
+          "word": "AI",
+          "startSec": 1.909,
+          "endSec": 2.203
+        },
+        {
+          "word": "coding",
+          "startSec": 2.255,
+          "endSec": 2.549
+        },
+        {
+          "word": "subscriptions",
+          "startSec": 2.601,
+          "endSec": 2.895
+        },
+        {
+          "word": "right",
+          "startSec": 2.947,
+          "endSec": 3.241
+        },
+        {
+          "word": "inside",
+          "startSec": 3.292,
+          "endSec": 3.586
+        },
+        {
+          "word": "your",
+          "startSec": 3.638,
+          "endSec": 3.932
+        },
+        {
+          "word": "terminal.",
+          "startSec": 3.984,
+          "endSec": 4.278
+        }
+      ]
+    },
+    "06-repo-05": {
+      "startSec": 22.8,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Number",
+          "startSec": 0.18,
+          "endSec": 0.432
+        },
+        {
+          "word": "five,",
+          "startSec": 0.476,
+          "endSec": 0.728
+        },
+        {
+          "word": "Ollama",
+          "startSec": 0.773,
+          "endSec": 1.025
+        },
+        {
+          "word": "replaces",
+          "startSec": 1.069,
+          "endSec": 1.321
+        },
+        {
+          "word": "ChatGPT",
+          "startSec": 1.366,
+          "endSec": 1.618
+        },
+        {
+          "word": "Pro",
+          "startSec": 1.662,
+          "endSec": 1.914
+        },
+        {
+          "word": "by",
+          "startSec": 1.959,
+          "endSec": 2.211
+        },
+        {
+          "word": "running",
+          "startSec": 2.255,
+          "endSec": 2.507
+        },
+        {
+          "word": "Qwen,",
+          "startSec": 2.551,
+          "endSec": 2.803
+        },
+        {
+          "word": "DeepSeek,",
+          "startSec": 2.848,
+          "endSec": 3.1
+        },
+        {
+          "word": "and",
+          "startSec": 3.144,
+          "endSec": 3.396
+        },
+        {
+          "word": "Llama",
+          "startSec": 3.441,
+          "endSec": 3.693
+        },
+        {
+          "word": "completely",
+          "startSec": 3.737,
+          "endSec": 3.989
+        },
+        {
+          "word": "offline.",
+          "startSec": 4.034,
+          "endSec": 4.286
+        }
+      ]
+    },
+    "07-repo-06": {
+      "startSec": 27.4,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Number",
+          "startSec": 0.18,
+          "endSec": 0.432
+        },
+        {
+          "word": "six,",
+          "startSec": 0.476,
+          "endSec": 0.728
+        },
+        {
+          "word": "Open",
+          "startSec": 0.773,
+          "endSec": 1.025
+        },
+        {
+          "word": "WebUI",
+          "startSec": 1.069,
+          "endSec": 1.321
+        },
+        {
+          "word": "replaces",
+          "startSec": 1.366,
+          "endSec": 1.618
+        },
+        {
+          "word": "ChatGPT",
+          "startSec": 1.662,
+          "endSec": 1.914
+        },
+        {
+          "word": "Team",
+          "startSec": 1.959,
+          "endSec": 2.211
+        },
+        {
+          "word": "with",
+          "startSec": 2.255,
+          "endSec": 2.507
+        },
+        {
+          "word": "your",
+          "startSec": 2.551,
+          "endSec": 2.803
+        },
+        {
+          "word": "own",
+          "startSec": 2.848,
+          "endSec": 3.1
+        },
+        {
+          "word": "private",
+          "startSec": 3.144,
+          "endSec": 3.396
+        },
+        {
+          "word": "self-hosted",
+          "startSec": 3.441,
+          "endSec": 3.693
+        },
+        {
+          "word": "AI",
+          "startSec": 3.737,
+          "endSec": 3.989
+        },
+        {
+          "word": "workspace.",
+          "startSec": 4.034,
+          "endSec": 4.286
+        }
+      ]
+    },
+    "08-repo-07": {
+      "startSec": 32.0,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Number",
+          "startSec": 0.18,
+          "endSec": 0.451
+        },
+        {
+          "word": "seven,",
+          "startSec": 0.499,
+          "endSec": 0.771
+        },
+        {
+          "word": "Remotion",
+          "startSec": 0.818,
+          "endSec": 1.09
+        },
+        {
+          "word": "replaces",
+          "startSec": 1.138,
+          "endSec": 1.409
+        },
+        {
+          "word": "After",
+          "startSec": 1.457,
+          "endSec": 1.728
+        },
+        {
+          "word": "Effects",
+          "startSec": 1.776,
+          "endSec": 2.047
+        },
+        {
+          "word": "by",
+          "startSec": 2.095,
+          "endSec": 2.367
+        },
+        {
+          "word": "coding",
+          "startSec": 2.415,
+          "endSec": 2.686
+        },
+        {
+          "word": "deterministic",
+          "startSec": 2.734,
+          "endSec": 3.005
+        },
+        {
+          "word": "motion",
+          "startSec": 3.053,
+          "endSec": 3.324
+        },
+        {
+          "word": "graphics",
+          "startSec": 3.372,
+          "endSec": 3.644
+        },
+        {
+          "word": "in",
+          "startSec": 3.692,
+          "endSec": 3.963
+        },
+        {
+          "word": "React.",
+          "startSec": 4.011,
+          "endSec": 4.282
+        }
+      ]
+    },
+    "09-repo-08": {
+      "startSec": 36.6,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Number",
+          "startSec": 0.18,
+          "endSec": 0.501
+        },
+        {
+          "word": "eight,",
+          "startSec": 0.557,
+          "endSec": 0.878
+        },
+        {
+          "word": "Faster-Whisper",
+          "startSec": 0.935,
+          "endSec": 1.255
+        },
+        {
+          "word": "replaces",
+          "startSec": 1.312,
+          "endSec": 1.632
+        },
+        {
+          "word": "Descript",
+          "startSec": 1.689,
+          "endSec": 2.01
+        },
+        {
+          "word": "with",
+          "startSec": 2.066,
+          "endSec": 2.387
+        },
+        {
+          "word": "four-times",
+          "startSec": 2.444,
+          "endSec": 2.764
+        },
+        {
+          "word": "faster",
+          "startSec": 2.821,
+          "endSec": 3.142
+        },
+        {
+          "word": "word-level",
+          "startSec": 3.198,
+          "endSec": 3.519
+        },
+        {
+          "word": "AI",
+          "startSec": 3.575,
+          "endSec": 3.896
+        },
+        {
+          "word": "captions.",
+          "startSec": 3.953,
+          "endSec": 4.273
+        }
+      ]
+    },
+    "10-repo-09": {
+      "startSec": 41.2,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Number",
+          "startSec": 0.18,
+          "endSec": 0.451
+        },
+        {
+          "word": "nine,",
+          "startSec": 0.499,
+          "endSec": 0.771
+        },
+        {
+          "word": "n8n",
+          "startSec": 0.818,
+          "endSec": 1.09
+        },
+        {
+          "word": "replaces",
+          "startSec": 1.138,
+          "endSec": 1.409
+        },
+        {
+          "word": "Zapier",
+          "startSec": 1.457,
+          "endSec": 1.728
+        },
+        {
+          "word": "with",
+          "startSec": 1.776,
+          "endSec": 2.047
+        },
+        {
+          "word": "visual",
+          "startSec": 2.095,
+          "endSec": 2.367
+        },
+        {
+          "word": "AI",
+          "startSec": 2.415,
+          "endSec": 2.686
+        },
+        {
+          "word": "agents",
+          "startSec": 2.734,
+          "endSec": 3.005
+        },
+        {
+          "word": "and",
+          "startSec": 3.053,
+          "endSec": 3.324
+        },
+        {
+          "word": "zero",
+          "startSec": 3.372,
+          "endSec": 3.644
+        },
+        {
+          "word": "per-task",
+          "startSec": 3.692,
+          "endSec": 3.963
+        },
+        {
+          "word": "taxes.",
+          "startSec": 4.011,
+          "endSec": 4.282
+        }
+      ]
+    },
+    "11-outro": {
+      "startSec": 45.8,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Save",
+          "startSec": 0.18,
+          "endSec": 0.4
+        },
+        {
+          "word": "this",
+          "startSec": 0.439,
+          "endSec": 0.66
+        },
+        {
+          "word": "list,",
+          "startSec": 0.699,
+          "endSec": 0.919
+        },
+        {
+          "word": "all",
+          "startSec": 0.958,
+          "endSec": 1.179
+        },
+        {
+          "word": "nine",
+          "startSec": 1.217,
+          "endSec": 1.438
+        },
+        {
+          "word": "open-source",
+          "startSec": 1.477,
+          "endSec": 1.697
+        },
+        {
+          "word": "repos",
+          "startSec": 1.736,
+          "endSec": 1.957
+        },
+        {
+          "word": "and",
+          "startSec": 1.996,
+          "endSec": 2.216
+        },
+        {
+          "word": "links",
+          "startSec": 2.255,
+          "endSec": 2.475
+        },
+        {
+          "word": "are",
+          "startSec": 2.514,
+          "endSec": 2.735
+        },
+        {
+          "word": "right",
+          "startSec": 2.774,
+          "endSec": 2.994
+        },
+        {
+          "word": "in",
+          "startSec": 3.033,
+          "endSec": 3.254
+        },
+        {
+          "word": "the",
+          "startSec": 3.292,
+          "endSec": 3.513
+        },
+        {
+          "word": "bio",
+          "startSec": 3.552,
+          "endSec": 3.772
+        },
+        {
+          "word": "and",
+          "startSec": 3.811,
+          "endSec": 4.032
+        },
+        {
+          "word": "GitHub.",
+          "startSec": 4.071,
+          "endSec": 4.291
+        }
+      ]
+    }
+  }
+}

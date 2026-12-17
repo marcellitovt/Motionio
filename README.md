@@ -4,9 +4,10 @@
 
 Programmatic vertical (`1080x1920 @ 30fps`) kinetic UI motion-graphics reels built with **Remotion v4** and rendered on **Google Colab** (with optional **Wan2GP** voiceover, sound effects, and media overrides synced via Google Drive).
 
-Includes two complete Sample-1-style 12-scene reels:
-- **`MotionioWorkflowReel`** — *"Code Reels Instead of Keyframes"* (showcasing this exact Remotion + Kokoro + Whisper + Colab GPU workflow)
-- **`LocalAgentReel`** — *"The $0 Local AI Coding Agent (`OpenCode + Ollama`)"*
+Includes three complete `1080x1920 @ 30fps` reels:
+- **`Sample2AiReposReel`** *(Sample-2 neo-brutalist listicle)* — *"9 AI GitHub Repos That Replace $7,000+/yr of Paid Tools"* (`ComfyUI`, `Wan2GP`, `Kokoro-82M`, `OpenCode`, `Ollama`, `Open WebUI`, `Remotion`, `Faster-Whisper`, `n8n`)
+- **`MotionioWorkflowReel`** *(Sample-1 teardown)* — *"Code Reels Instead of Keyframes"* (showcasing this exact Remotion + Kokoro + Whisper + Colab pipeline)
+- **`LocalAgentReel`** *(Sample-1 teardown)* — *"The $0 Local AI Coding Agent (`OpenCode + Ollama`)"*
 
 ---
 

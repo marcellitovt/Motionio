@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Html5Audio, Sequence, Series, staticFile } from 'remotion';
 import { SceneProps } from './components/SceneShell';
+import { SAMPLE2_REPOS } from './data/sample2Repos';
 import { CompositionId, resolveScenes } from './data/scriptLoader';
 import { SfxType, VideoCompositionProps } from './data/types';
 import { Scene01Hook } from './scenes/Scene01Hook';
@@ -15,6 +16,9 @@ import { Scene09Models } from './scenes/Scene09Models';
 import { Scene10OfflineProof } from './scenes/Scene10OfflineProof';
 import { Scene11Quickstart } from './scenes/Scene11Quickstart';
 import { Scene12Outro } from './scenes/Scene12Outro';
+import { Sample2HookScene } from './scenes/sample2/Sample2HookScene';
+import { Sample2OutroScene } from './scenes/sample2/Sample2OutroScene';
+import { Sample2RepoScene } from './scenes/sample2/Sample2RepoScene';
 import { WfScene01Hook } from './scenes/workflow/WfScene01Hook';
 import { WfScene02KeyframePain } from './scenes/workflow/WfScene02KeyframePain';
 import { WfScene03ReactReveal } from './scenes/workflow/WfScene03ReactReveal';
@@ -56,6 +60,19 @@ const WORKFLOW_SCENES: Record<string, React.FC<SceneProps>> = {
   '10-cost-contrast': WfScene10CostContrast,
   '11-two-commands': WfScene11TwoCommands,
   '12-cta-outro': WfScene12Outro,
+};
+
+const SAMPLE2_REPO_SCENES: Record<string, React.FC<SceneProps>> = Object.fromEntries(
+  SAMPLE2_REPOS.map((repo, idx) => [
+    repo.sceneId,
+    (props: SceneProps) => <Sample2RepoScene {...props} repoIndex={idx} />,
+  ])
+);
+
+const SAMPLE2_SCENES: Record<string, React.FC<SceneProps>> = {
+  '01-hook': Sample2HookScene,
+  ...SAMPLE2_REPO_SCENES,
+  '11-outro': Sample2OutroScene,
 };
 
 const SFX_FILES: Record<SfxType, string> = {
@@ -130,6 +147,14 @@ const ReelVideo: React.FC<ReelVideoProps> = ({
     </AbsoluteFill>
   );
 };
+
+export const Sample2AiReposVideo: React.FC<VideoCompositionProps> = (props) => (
+  <ReelVideo
+    {...props}
+    compositionId="Sample2AiReposReel"
+    sceneComponents={SAMPLE2_SCENES}
+  />
+);
 
 export const LocalAgentVideo: React.FC<VideoCompositionProps> = (props) => (
   <ReelVideo

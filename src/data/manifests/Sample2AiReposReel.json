@@ -1,0 +1,141 @@
+{
+  "title": "9 AI GitHub Repos That Replace $7,000/yr of Paid Tools",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "cream",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Nine open-source AI GitHub repos that replace over seven thousand dollars a year of paid tools.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.6 },
+        { "type": "pop", "atProgress": 0.28, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.55, "volume": 0.72 },
+        { "type": "stamp", "atProgress": 0.75, "volume": 0.72 }
+      ]
+    },
+    {
+      "id": "02-repo-01",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Number one, ComfyUI replaces Midjourney with visual node-based diffusion workflows on your own GPU.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.05, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.22, "volume": 0.7 },
+        { "type": "click", "atProgress": 0.62, "volume": 0.72 }
+      ]
+    },
+    {
+      "id": "03-repo-02",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Number two, Wan2GP replaces Runway and runs cinema AI video generation inside low-VRAM GPUs.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.05, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.22, "volume": 0.7 },
+        { "type": "click", "atProgress": 0.62, "volume": 0.72 }
+      ]
+    },
+    {
+      "id": "04-repo-03",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Number three, Kokoro-82M replaces ElevenLabs with crisp, studio-grade neural voices running locally.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.05, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.22, "volume": 0.7 },
+        { "type": "click", "atProgress": 0.62, "volume": 0.72 }
+      ]
+    },
+    {
+      "id": "05-repo-04",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Number four, OpenCode replaces paid AI coding subscriptions right inside your terminal.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.05, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.22, "volume": 0.7 },
+        { "type": "click", "atProgress": 0.62, "volume": 0.72 }
+      ]
+    },
+    {
+      "id": "06-repo-05",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Number five, Ollama replaces ChatGPT Pro by running Qwen, DeepSeek, and Llama completely offline.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.05, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.22, "volume": 0.7 },
+        { "type": "click", "atProgress": 0.62, "volume": 0.72 }
+      ]
+    },
+    {
+      "id": "07-repo-06",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Number six, Open WebUI replaces ChatGPT Team with your own private self-hosted AI workspace.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.05, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.22, "volume": 0.7 },
+        { "type": "click", "atProgress": 0.62, "volume": 0.72 }
+      ]
+    },
+    {
+      "id": "08-repo-07",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Number seven, Remotion replaces After Effects by coding deterministic motion graphics in React.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.05, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.22, "volume": 0.7 },
+        { "type": "click", "atProgress": 0.62, "volume": 0.72 }
+      ]
+    },
+    {
+      "id": "09-repo-08",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Number eight, Faster-Whisper replaces Descript with four-times faster word-level AI captions.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.05, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.22, "volume": 0.7 },
+        { "type": "click", "atProgress": 0.62, "volume": 0.72 }
+      ]
+    },
+    {
+      "id": "10-repo-09",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Number nine, n8n replaces Zapier with visual AI agents and zero per-task taxes.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.05, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.22, "volume": 0.7 },
+        { "type": "click", "atProgress": 0.62, "volume": 0.72 }
+      ]
+    },
+    {
+      "id": "11-outro",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Save this list, all nine open-source repos and links are right in the bio and GitHub.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.03, "volume": 0.6 },
+        { "type": "pop", "atProgress": 0.35, "volume": 0.6 },
+        { "type": "chime", "atProgress": 0.65, "volume": 0.75 }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 import localAgentManifest from './manifests/LocalAgentReel.json';
 import workflowManifest from './manifests/MotionioWorkflowReel.json';
+import sample2Manifest from './manifests/Sample2AiReposReel.json';
 import localAgentTimingRaw from '../../public/audio/LocalAgentReel/timing.json';
 import workflowTimingRaw from '../../public/audio/MotionioWorkflowReel/timing.json';
+import sample2TimingRaw from '../../public/audio/Sample2AiReposReel/timing.json';
 import {
   SceneSpec,
   SceneSpecSchema,
@@ -10,7 +12,10 @@ import {
   TimingManifestSchema,
 } from './types';
 
-export type CompositionId = 'LocalAgentReel' | 'MotionioWorkflowReel';
+export type CompositionId =
+  | 'Sample2AiReposReel'
+  | 'MotionioWorkflowReel'
+  | 'LocalAgentReel';
 
 interface RawManifest {
   title: string;
@@ -24,6 +29,10 @@ const PROJECT_REGISTRY: Record<
   CompositionId,
   { manifest: RawManifest; timing: unknown }
 > = {
+  Sample2AiReposReel: {
+    manifest: sample2Manifest,
+    timing: sample2TimingRaw,
+  },
   LocalAgentReel: {
     manifest: localAgentManifest,
     timing: localAgentTimingRaw,

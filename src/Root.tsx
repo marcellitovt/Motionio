@@ -2,7 +2,7 @@ import React from 'react';
 import { Composition } from 'remotion';
 import { CompositionId, FPS, HEIGHT, resolveScenes, WIDTH } from './data/scriptLoader';
 import { VideoCompositionProps, VideoCompositionPropsSchema } from './data/types';
-import { LocalAgentVideo, MotionioWorkflowVideo } from './Video';
+import { LocalAgentVideo, MotionioWorkflowVideo, Sample2AiReposVideo } from './Video';
 
 interface ReelEntry {
   id: CompositionId;
@@ -10,6 +10,7 @@ interface ReelEntry {
 }
 
 const REELS: ReelEntry[] = [
+  { id: 'Sample2AiReposReel', component: Sample2AiReposVideo },
   { id: 'MotionioWorkflowReel', component: MotionioWorkflowVideo },
   { id: 'LocalAgentReel', component: LocalAgentVideo },
 ];

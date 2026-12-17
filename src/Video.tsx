@@ -1,9 +1,16 @@
 import React from 'react';
 import { AbsoluteFill, Html5Audio, Sequence, Series, staticFile } from 'remotion';
 import { SceneProps } from './components/SceneShell';
+import { TemplateRuntimeProps } from './data/queueTypes';
 import { SAMPLE2_REPOS } from './data/sample2Repos';
-import { CompositionId, resolveScenes } from './data/scriptLoader';
-import { SfxType, VideoCompositionProps } from './data/types';
+import {
+  CompositionId,
+  ResolvedScene,
+  resolveScenes,
+  resolveScenesFromData,
+} from './data/scriptLoader';
+import { resolveRuntimeManifestAndTiming } from './data/templateDefaults';
+import { SfxType, TimingManifest, VideoCompositionProps } from './data/types';
 import { Scene01Hook } from './scenes/Scene01Hook';
 import { Scene02SocialProof } from './scenes/Scene02SocialProof';
 import { Scene03HeroTribute } from './scenes/Scene03HeroTribute';
@@ -19,6 +26,7 @@ import { Scene12Outro } from './scenes/Scene12Outro';
 import { Sample2HookScene } from './scenes/sample2/Sample2HookScene';
 import { Sample2OutroScene } from './scenes/sample2/Sample2OutroScene';
 import { Sample2RepoScene } from './scenes/sample2/Sample2RepoScene';
+import { Sample1TemplateScene } from './scenes/templates/Sample1TemplateScenes';
 import { WfScene01Hook } from './scenes/workflow/WfScene01Hook';
 import { WfScene02KeyframePain } from './scenes/workflow/WfScene02KeyframePain';
 import { WfScene03ReactReveal } from './scenes/workflow/WfScene03ReactReveal';
@@ -84,19 +92,19 @@ const SFX_FILES: Record<SfxType, string> = {
   chime: 'audio/sfx_chime.wav',
 };
 
-interface ReelVideoProps extends VideoCompositionProps {
-  compositionId: CompositionId;
-  sceneComponents: Record<string, React.FC<SceneProps>>;
+interface TimelineVideoProps {
+  scenes: ResolvedScene[];
+  timing: TimingManifest;
+  bgmVolume: number;
+  renderScene: (scene: ResolvedScene) => React.ReactNode;
 }
 
-const ReelVideo: React.FC<ReelVideoProps> = ({
-  compositionId,
-  sceneComponents,
-  accentColor,
+const TimelineVideo: React.FC<TimelineVideoProps> = ({
+  scenes,
+  timing,
   bgmVolume,
+  renderScene,
 }) => {
-  const { scenes, timing } = resolveScenes(compositionId);
-
   return (
     <AbsoluteFill style={{ backgroundColor: '#0b0b0e' }}>
       <Html5Audio src={staticFile(timing.bgmFile)} loop volume={bgmVolume} />
@@ -107,19 +115,14 @@ const ReelVideo: React.FC<ReelVideoProps> = ({
 
       <Series>
         {scenes.map((scene) => {
-          const Component = sceneComponents[scene.spec.id];
-          if (!Component) return null;
+          const content = renderScene(scene);
+          if (!content) return null;
           return (
             <Series.Sequence
               key={scene.spec.id}
               durationInFrames={scene.durationInFrames}
             >
-              <Component
-                spec={scene.spec}
-                timing={scene.timing}
-                durationInFrames={scene.durationInFrames}
-                accentColor={accentColor}
-              />
+              {content}
             </Series.Sequence>
           );
         })}
@@ -148,6 +151,40 @@ const ReelVideo: React.FC<ReelVideoProps> = ({
   );
 };
 
+interface ReelVideoProps extends VideoCompositionProps {
+  compositionId: CompositionId;
+  sceneComponents: Record<string, React.FC<SceneProps>>;
+}
+
+const ReelVideo: React.FC<ReelVideoProps> = ({
+  compositionId,
+  sceneComponents,
+  accentColor,
+  bgmVolume,
+}) => {
+  const { scenes, timing } = resolveScenes(compositionId);
+
+  return (
+    <TimelineVideo
+      scenes={scenes}
+      timing={timing}
+      bgmVolume={bgmVolume}
+      renderScene={(scene) => {
+        const Component = sceneComponents[scene.spec.id];
+        if (!Component) return null;
+        return (
+          <Component
+            spec={scene.spec}
+            timing={scene.timing}
+            durationInFrames={scene.durationInFrames}
+            accentColor={accentColor}
+          />
+        );
+      }}
+    />
+  );
+};
+
 export const Sample2AiReposVideo: React.FC<VideoCompositionProps> = (props) => (
   <ReelVideo
     {...props}
@@ -171,3 +208,94 @@ export const MotionioWorkflowVideo: React.FC<VideoCompositionProps> = (props) =>
     sceneComponents={WORKFLOW_SCENES}
   />
 );
+
+export const Sample2TemplateVideo: React.FC<TemplateRuntimeProps> = (props) => {
+  const runtime = resolveRuntimeManifestAndTiming(props, 'sample2-listicle');
+  const { scenes, timing } = resolveScenesFromData(
+    runtime.manifest,
+    runtime.timing,
+    runtime.manifest.fps
+  );
+  const s2 = runtime.sample2Data;
+  const itemsBySceneId = new Map(
+    s2.items.map((item, idx) => [item.sceneId, { item, idx }])
+  );
+
+  return (
+    <TimelineVideo
+      scenes={scenes}
+      timing={timing}
+      bgmVolume={props.bgmVolume ?? s2.bgmVolume ?? 0.14}
+      renderScene={(scene, ) => {
+        const baseProps: SceneProps = {
+          spec: scene.spec,
+          timing: scene.timing,
+          durationInFrames: scene.durationInFrames,
+          accentColor: props.accentColor ?? s2.accentColor ?? '#ff4f28',
+        };
+        if (scene.spec.id === '01-hook') {
+          return (
+            <Sample2HookScene
+              {...baseProps}
+              hookConfig={s2.hook}
+              items={s2.items}
+            />
+          );
+        }
+        const entry = itemsBySceneId.get(scene.spec.id);
+        if (entry) {
+          return (
+            <Sample2RepoScene
+              {...baseProps}
+              repoIndex={entry.idx}
+              repoItem={entry.item}
+              items={s2.items}
+            />
+          );
+        }
+        return (
+          <Sample2OutroScene
+            {...baseProps}
+            outroConfig={s2.outro}
+            items={s2.items}
+          />
+        );
+      }}
+    />
+  );
+};
+
+export const Sample1TemplateVideo: React.FC<TemplateRuntimeProps> = (props) => {
+  const runtime = resolveRuntimeManifestAndTiming(props, 'sample1-story');
+  const { scenes, timing } = resolveScenesFromData(
+    runtime.manifest,
+    runtime.timing,
+    runtime.manifest.fps
+  );
+  const blocks = runtime.sample1Blocks;
+
+  return (
+    <TimelineVideo
+      scenes={scenes}
+      timing={timing}
+      bgmVolume={props.bgmVolume ?? 0.14}
+      renderScene={(scene) => {
+        const block = blocks[scene.spec.id] ?? {
+          kind: 'code-card' as const,
+          sceneId: scene.spec.id,
+          windowTitle: runtime.manifest.title,
+          lines: [scene.spec.spokenText],
+        };
+        return (
+          <Sample1TemplateScene
+            spec={scene.spec}
+            timing={scene.timing}
+            durationInFrames={scene.durationInFrames}
+            accentColor={props.accentColor}
+            block={block}
+          />
+        );
+      }}
+    />
+  );
+};

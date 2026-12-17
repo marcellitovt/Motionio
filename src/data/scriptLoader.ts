@@ -54,8 +54,9 @@ export interface ResolvedScene {
   durationInFrames: number;
 }
 
-export function resolveScenes(
-  compositionId: CompositionId = 'LocalAgentReel',
+export function resolveScenesFromData(
+  manifest: RawManifest,
+  rawTiming: unknown,
   fpsOverride?: number
 ): {
   scenes: ResolvedScene[];
@@ -65,12 +66,11 @@ export function resolveScenes(
   width: number;
   height: number;
 } {
-  const entry = PROJECT_REGISTRY[compositionId];
-  const fps = fpsOverride ?? entry.manifest.fps;
-  const specs: SceneSpec[] = entry.manifest.scenes.map((scene) =>
+  const fps = fpsOverride ?? manifest.fps;
+  const specs: SceneSpec[] = manifest.scenes.map((scene) =>
     SceneSpecSchema.parse(scene)
   );
-  const timing = TimingManifestSchema.parse(entry.timing);
+  const timing = TimingManifestSchema.parse(rawTiming);
 
   let frameCursor = 0;
   const resolved: ResolvedScene[] = specs.map((spec) => {
@@ -92,10 +92,25 @@ export function resolveScenes(
 
   return {
     scenes: resolved,
-    totalFrames: frameCursor,
+    totalFrames: Math.max(30, frameCursor),
     timing,
     fps,
-    width: entry.manifest.width,
-    height: entry.manifest.height,
+    width: manifest.width,
+    height: manifest.height,
   };
+}
+
+export function resolveScenes(
+  compositionId: CompositionId = 'LocalAgentReel',
+  fpsOverride?: number
+): {
+  scenes: ResolvedScene[];
+  totalFrames: number;
+  timing: TimingManifest;
+  fps: number;
+  width: number;
+  height: number;
+} {
+  const entry = PROJECT_REGISTRY[compositionId];
+  return resolveScenesFromData(entry.manifest, entry.timing, fpsOverride);
 }

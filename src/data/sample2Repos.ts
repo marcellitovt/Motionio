@@ -20,6 +20,8 @@ export interface RepoSwapItem {
   readmeTitle: string;
   readmeDesc: string;
   ossAccent: string;
+  paidIcon?: string;
+  ossIcon?: string;
 }
 
 export const SAMPLE2_REPOS: RepoSwapItem[] = [

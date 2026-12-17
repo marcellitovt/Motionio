@@ -1,12 +1,30 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { SAMPLE2_REPOS } from '../../data/sample2Repos';
+import { RepoSwapItemData, Sample2HookConfig } from '../../data/queueTypes';
 import { SceneProps } from '../../components/SceneShell';
 import { FONTS } from '../../theme/fonts';
 import { NeoBrutalBackground } from '../../components/sample2/NeoBrutalBackground';
 import { GitHubOctoCircle, PaidToolGlyph } from '../../components/sample2/Sample2Icons';
 
-export const Sample2HookScene: React.FC<SceneProps> = ({ durationInFrames }) => {
+const DEFAULT_HOOK_CONFIG: Sample2HookConfig = {
+  badgeNumber: '9',
+  highlightedLines: ['AI GitHub', 'repos'],
+  plainMidLine: 'that replace',
+  highlightedMetric: '$7,000+/yr',
+  plainEndLine: 'of paid AI tools',
+};
+
+export interface Sample2HookSceneProps extends SceneProps {
+  hookConfig?: Sample2HookConfig;
+  items?: RepoSwapItemData[];
+}
+
+export const Sample2HookScene: React.FC<Sample2HookSceneProps> = ({
+  durationInFrames,
+  hookConfig = DEFAULT_HOOK_CONFIG,
+  items = SAMPLE2_REPOS,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -66,7 +84,7 @@ export const Sample2HookScene: React.FC<SceneProps> = ({ durationInFrames }) => 
                 lineHeight: 1,
               }}
             >
-              9
+              {hookConfig.badgeNumber}
             </div>
             <GitHubOctoCircle size={126} />
           </div>
@@ -82,36 +100,24 @@ export const Sample2HookScene: React.FC<SceneProps> = ({ durationInFrames }) => 
               transform: `translateY(${interpolate(headlinePop, [0, 1], [24, 0])}px)`,
             }}
           >
-            <span
-              style={{
-                backgroundColor: '#fadd46',
-                padding: '6px 22px',
-                borderRadius: 16,
-                fontFamily: FONTS.sans,
-                fontSize: 78,
-                fontWeight: 800,
-                color: '#111114',
-                lineHeight: 1.08,
-                letterSpacing: '-0.03em',
-              }}
-            >
-              AI GitHub
-            </span>
-            <span
-              style={{
-                backgroundColor: '#fadd46',
-                padding: '6px 22px',
-                borderRadius: 16,
-                fontFamily: FONTS.sans,
-                fontSize: 78,
-                fontWeight: 800,
-                color: '#111114',
-                lineHeight: 1.08,
-                letterSpacing: '-0.03em',
-              }}
-            >
-              repos
-            </span>
+            {hookConfig.highlightedLines.map((line, lIdx) => (
+              <span
+                key={`${line}-${lIdx}`}
+                style={{
+                  backgroundColor: '#fadd46',
+                  padding: '6px 22px',
+                  borderRadius: 16,
+                  fontFamily: FONTS.sans,
+                  fontSize: 76,
+                  fontWeight: 800,
+                  color: '#111114',
+                  lineHeight: 1.08,
+                  letterSpacing: '-0.03em',
+                }}
+              >
+                {line}
+              </span>
+            ))}
             <span
               style={{
                 fontFamily: FONTS.sans,
@@ -122,7 +128,7 @@ export const Sample2HookScene: React.FC<SceneProps> = ({ durationInFrames }) => 
                 letterSpacing: '-0.03em',
               }}
             >
-              that replace
+              {hookConfig.plainMidLine}
             </span>
             <span
               style={{
@@ -130,14 +136,14 @@ export const Sample2HookScene: React.FC<SceneProps> = ({ durationInFrames }) => 
                 padding: '8px 24px',
                 borderRadius: 16,
                 fontFamily: FONTS.sans,
-                fontSize: 82,
+                fontSize: 80,
                 fontWeight: 800,
                 color: '#111114',
                 lineHeight: 1.05,
                 letterSpacing: '-0.03em',
               }}
             >
-              $7,000+/yr
+              {hookConfig.highlightedMetric}
             </span>
             <span
               style={{
@@ -149,21 +155,32 @@ export const Sample2HookScene: React.FC<SceneProps> = ({ durationInFrames }) => 
                 letterSpacing: '-0.03em',
               }}
             >
-              of paid AI tools
+              {hookConfig.plainEndLine}
             </span>
           </div>
         </div>
 
-        {/* Bottom 3x3 Grid of Paid Apps Getting X'd */}
+        {/* Bottom Grid of Paid Apps Getting X'd */}
         <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 210px)',
-            justifyContent: 'space-between',
-            rowGap: 26,
-          }}
+          style={
+            items.length === 9
+              ? {
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(3, 210px)',
+                  justifyContent: 'space-between',
+                  rowGap: 26,
+                }
+              : {
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  justifyContent: 'center',
+                  maxWidth: items.length <= 6 ? 720 : undefined,
+                  margin: '0 auto',
+                  gap: 26,
+                }
+          }
         >
-          {SAMPLE2_REPOS.map((item, idx) => {
+          {items.map((item, idx) => {
             const tilePop = spring({
               frame: Math.max(0, frame - (10 + idx * 3)),
               fps,
@@ -182,6 +199,7 @@ export const Sample2HookScene: React.FC<SceneProps> = ({ durationInFrames }) => 
                 key={item.sceneId}
                 style={{
                   position: 'relative',
+                  width: 210,
                   height: 190,
                   borderRadius: 34,
                   backgroundColor: '#ffffff',
@@ -195,7 +213,12 @@ export const Sample2HookScene: React.FC<SceneProps> = ({ durationInFrames }) => 
                   transform: `scale(${tilePop}) rotate(${idx % 2 === 0 ? -2 : 2}deg)`,
                 }}
               >
-                <PaidToolGlyph index={item.index} size={90} />
+                <PaidToolGlyph
+                  index={item.index}
+                  size={90}
+                  iconName={item.paidIcon}
+                  accent={item.paidAccent}
+                />
 
                 {isSlashed ? (
                   <svg

@@ -1,21 +1,39 @@
 import React from 'react';
 import {
+  Activity,
   AudioLines,
+  BarChart3,
   Bot,
   Clapperboard,
+  Cloud,
   Code2,
   Cpu,
+  Database,
+  FileText,
   Film,
+  Globe,
+  HardDrive,
   Image as ImageIcon,
+  Key,
+  Layers,
+  Lock,
+  Mail,
   MessageSquare,
   Mic,
   Network,
   Play,
+  Rocket,
+  Search,
+  Server,
+  Share2,
+  Shield,
+  Sparkles,
   Terminal,
   Users,
   Video,
   Wand2,
   Workflow,
+  Zap,
 } from 'lucide-react';
 import { FONTS } from '../../theme/fonts';
 
@@ -29,10 +47,103 @@ export const GitHubOctoCircle: React.FC<{ size?: number }> = ({ size = 96 }) => 
   </svg>
 );
 
-export const PaidToolGlyph: React.FC<{ index: number; size?: number }> = ({
-  index,
-  size = 64,
-}) => {
+export const renderNamedLucideIcon = (
+  iconName: string | undefined,
+  size: number,
+  color: string,
+  strokeWidth = 2.5
+): React.ReactNode | null => {
+  if (!iconName) return null;
+  switch (iconName.toLowerCase()) {
+    case 'activity':
+      return <Activity size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'audio':
+    case 'audio-lines':
+      return <AudioLines size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'analytics':
+    case 'bar-chart':
+      return <BarChart3 size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'bot':
+      return <Bot size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'clapperboard':
+      return <Clapperboard size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'cloud':
+      return <Cloud size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'code':
+    case 'code2':
+      return <Code2 size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'cpu':
+      return <Cpu size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'database':
+      return <Database size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'file':
+    case 'file-text':
+    case 'docs':
+      return <FileText size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'film':
+      return <Film size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'globe':
+      return <Globe size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'drive':
+    case 'hard-drive':
+      return <HardDrive size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'image':
+      return <ImageIcon size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'key':
+      return <Key size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'layers':
+      return <Layers size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'lock':
+      return <Lock size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'mail':
+      return <Mail size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'message':
+    case 'chat':
+      return <MessageSquare size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'mic':
+      return <Mic size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'network':
+      return <Network size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'play':
+      return <Play size={size} color={color} fill={color} />;
+    case 'rocket':
+      return <Rocket size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'search':
+      return <Search size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'server':
+      return <Server size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'share':
+      return <Share2 size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'shield':
+      return <Shield size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'sparkles':
+      return <Sparkles size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'terminal':
+      return <Terminal size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'users':
+      return <Users size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'video':
+      return <Video size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'wand':
+      return <Wand2 size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'workflow':
+      return <Workflow size={size} color={color} strokeWidth={strokeWidth} />;
+    case 'zap':
+      return <Zap size={size} color={color} strokeWidth={strokeWidth} />;
+    default:
+      return null;
+  }
+};
+
+export const PaidToolGlyph: React.FC<{
+  index: number;
+  size?: number;
+  iconName?: string;
+  accent?: string;
+}> = ({ index, size = 64, iconName, accent }) => {
+  const customIcon = renderNamedLucideIcon(iconName, size, accent ?? '#141418', 2.5);
+  if (customIcon) return <>{customIcon}</>;
+
   switch (index) {
     case 1:
       return <ImageIcon size={size} color="#0284c7" strokeWidth={2.5} />;
@@ -78,7 +189,8 @@ export const OssToolGlyph: React.FC<{
   index: number;
   accent: string;
   size?: number;
-}> = ({ index, accent, size = 68 }) => {
+  iconName?: string;
+}> = ({ index, accent, size = 68, iconName }) => {
   const boxStyle: React.CSSProperties = {
     width: size + 36,
     height: size + 36,
@@ -90,6 +202,9 @@ export const OssToolGlyph: React.FC<{
   };
 
   const renderInner = () => {
+    const customIcon = renderNamedLucideIcon(iconName, size, accent, 2.5);
+    if (customIcon) return customIcon;
+
     switch (index) {
       case 1:
         return <Network size={size} color="#4ade80" strokeWidth={2.5} />;

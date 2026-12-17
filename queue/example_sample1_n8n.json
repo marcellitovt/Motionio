@@ -1,0 +1,315 @@
+{
+  "template": "sample1-story",
+  "id": "example_sample1_n8n",
+  "title": "The $0 Self-Hosted n8n Automation Stack",
+  "enabled": false,
+  "outputFilename": "selfhosted-n8n-stack.mp4",
+  "accentColor": "#ff4f28",
+  "bgmVolume": 0.14,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "dark",
+      "defaultDurationSec": 4.2,
+      "spokenText": "Stop paying per automation task when one Docker container runs unlimited AI workflows.",
+      "captionGroups": [
+        {
+          "startProgress": 0,
+          "endProgress": 0.5,
+          "lines": [
+            [
+              { "text": "Stop paying", "style": "normal" },
+              { "text": "per task", "style": "pillRed" }
+            ]
+          ]
+        },
+        {
+          "startProgress": 0.5,
+          "endProgress": 1,
+          "lines": [
+            [
+              { "text": "One container runs", "style": "normal" },
+              { "text": "Unlimited AI", "style": "pillGreen" }
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.05 },
+        { "type": "stamp", "atProgress": 0.65 }
+      ],
+      "block": {
+        "kind": "converter",
+        "sceneId": "01-hook",
+        "windowTitle": "automation-migrator",
+        "leftBadge": "CLOUD TAX",
+        "leftLabel": "SaaS Zaps",
+        "leftSub": "$69 - $299/mo",
+        "rightLabel": "n8n Docker",
+        "rightSub": "Unlimited runs",
+        "stampLabel": "SELF-HOSTED",
+        "stampVariant": "green"
+      }
+    },
+    {
+      "id": "02-limits",
+      "theme": "cream",
+      "defaultDurationSec": 4.0,
+      "spokenText": "Cloud plans charge extra every time a loop runs or an agent retries.",
+      "captionGroups": [
+        {
+          "startProgress": 0,
+          "endProgress": 1,
+          "lines": [
+            [
+              { "text": "Cloud automation", "style": "normal" },
+              { "text": "taxes every loop", "style": "highlight" }
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.15 },
+        { "type": "stamp", "atProgress": 0.68 }
+      ],
+      "block": {
+        "kind": "stat-grid",
+        "sceneId": "02-limits",
+        "headerTitle": "SAAS BOTTLENECK",
+        "bigNumber": "10x",
+        "bigLabel": "cheaper on your own box",
+        "cards": [
+          { "title": "Task Caps", "subtitle": "Workflows pause at quota", "badge": "THROTTLED" },
+          { "title": "Polling Delay", "subtitle": "Up to 15 min wait times", "badge": "SLOW" },
+          { "title": "Multi-Step Markup", "subtitle": "Each loop burns credits", "badge": "EXPENSIVE" },
+          { "title": "Third-Party Data", "subtitle": "Prompts leave your VPC", "badge": "EXPOSED" }
+        ],
+        "stampLabel": "TASK LIMIT HIT",
+        "stampVariant": "red"
+      }
+    },
+    {
+      "id": "03-compose",
+      "theme": "dark",
+      "defaultDurationSec": 4.0,
+      "spokenText": "Instead, boot n8n and Redis locally in a single twenty-line compose file.",
+      "captionGroups": [
+        {
+          "startProgress": 0,
+          "endProgress": 1,
+          "lines": [
+            [
+              { "text": "Boot", "style": "normal" },
+              { "text": "n8n + Redis", "style": "pillGreen" },
+              { "text": "in one compose file", "style": "normal" }
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "type", "atProgress": 0.2 }
+      ],
+      "block": {
+        "kind": "code-card",
+        "sceneId": "03-compose",
+        "windowTitle": "docker-compose.yml",
+        "statusText": "RUNNING",
+        "statusColor": "#22c55e",
+        "lines": [
+          "services:",
+          "  n8n:",
+          "    image: n8nio/n8n:latest",
+          "    ports: [\"5678:5678\"]",
+          "    environment: EXECUTIONS_MODE=queue",
+          "$ docker compose up -d"
+        ],
+        "tags": ["Webhooks", "Cron", "AI Agents", "Code Nodes"],
+        "footerBadge": "Container Healthy on :5678"
+      }
+    },
+    {
+      "id": "04-pipeline",
+      "theme": "cream",
+      "defaultDurationSec": 4.2,
+      "spokenText": "Chain webhooks, local LLM models, and Slack alerts visually in minutes.",
+      "captionGroups": [
+        {
+          "startProgress": 0,
+          "endProgress": 1,
+          "lines": [
+            [
+              { "text": "Visual", "style": "serifItalic" },
+              { "text": "AI agent chains", "style": "highlight" }
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "click", "atProgress": 0.3 },
+        { "type": "pop", "atProgress": 0.65 }
+      ],
+      "block": {
+        "kind": "node-diagram",
+        "sceneId": "04-pipeline",
+        "topPrompt": "POST /webhook/lead-intake",
+        "nodes": [
+          { "label": "Webhook", "sub": "Instant Trigger", "icon": "globe", "color": "#2563eb" },
+          { "label": "AI Agent", "sub": "Ollama / Gemini", "icon": "bot", "color": "#ff4f28" },
+          { "label": "Notify", "sub": "Slack + DB", "icon": "zap", "color": "#16a34a" }
+        ],
+        "windowTitle": "execution-log.json",
+        "statusBadge": "200 OK",
+        "tokens": [
+          { "label": "lead.received", "time": "0.02s" },
+          { "label": "llm.scored", "time": "0.41s" },
+          { "label": "postgres.upsert", "time": "0.49s" },
+          { "label": "slack.sent", "time": "0.62s" }
+        ]
+      }
+    },
+    {
+      "id": "05-speed",
+      "theme": "dark",
+      "defaultDurationSec": 3.8,
+      "spokenText": "No cloud queues waiting five minutes to fire — self-hosted webhooks trigger instantly.",
+      "captionGroups": [
+        {
+          "startProgress": 0,
+          "endProgress": 1,
+          "lines": [
+            [
+              { "text": "Zero polling lag:", "style": "normal" },
+              { "text": "14ms triggers", "style": "pillGreen" }
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "stamp", "atProgress": 0.64 }
+      ],
+      "block": {
+        "kind": "clock-reveal",
+        "sceneId": "05-speed",
+        "leftTitle": "SAAS POLLING",
+        "leftStat": "5m - 15m",
+        "leftSub": "Queued behind shared tenants",
+        "rightTitle": "LOCAL WEBHOOK",
+        "rightStat": "14 ms",
+        "rightSub": "Dedicated worker threads",
+        "stampLabel": "INSTANT RUN",
+        "stampVariant": "green"
+      }
+    },
+    {
+      "id": "06-cost",
+      "theme": "cream",
+      "defaultDurationSec": 4.4,
+      "spokenText": "That replaces a two hundred ninety-nine dollar automation bill with zero dollars forever.",
+      "captionGroups": [
+        {
+          "startProgress": 0,
+          "endProgress": 0.48,
+          "lines": [
+            [
+              { "text": "Cloud bill:", "style": "normal" },
+              { "text": "$299/mo", "style": "pillRed" }
+            ]
+          ]
+        },
+        {
+          "startProgress": 0.48,
+          "endProgress": 1,
+          "lines": [
+            [
+              { "text": "Self-hosted:", "style": "normal" },
+              { "text": "$0 forever", "style": "pillGreen" }
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.48 },
+        { "type": "stamp", "atProgress": 0.72 }
+      ],
+      "block": {
+        "kind": "cost-flip",
+        "sceneId": "06-cost",
+        "paidHeader": "AUTOMATION SAAS ENTERPRISE",
+        "paidAmount": 299,
+        "paidUnit": "/ month",
+        "paidRows": ["100k task cap", "Team seat add-ons", "Paid SSO gate"],
+        "zeroLabel": "Self-hosted n8n on your hardware",
+        "perks": [
+          "Unlimited steps & agent loops",
+          "Private credentials inside your VPC",
+          "400+ built-in integrations"
+        ],
+        "stampLabel": "ZERO TASK TAX"
+      }
+    },
+    {
+      "id": "07-commands",
+      "theme": "cream",
+      "defaultDurationSec": 3.8,
+      "spokenText": "Two commands are all it takes to launch your private automation engine.",
+      "captionGroups": [
+        {
+          "startProgress": 0,
+          "endProgress": 1,
+          "lines": [
+            [
+              { "text": "Launch in", "style": "normal" },
+              { "text": "two commands", "style": "pillDark" }
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "click", "atProgress": 0.22 },
+        { "type": "click", "atProgress": 0.54 }
+      ],
+      "block": {
+        "kind": "two-commands",
+        "sceneId": "07-commands",
+        "step1Command": "docker volume create n8n_data",
+        "step2Command": "docker run -p 5678:5678 n8nio/n8n",
+        "footerText": "Open http://localhost:5678"
+      }
+    },
+    {
+      "id": "08-outro",
+      "theme": "dark",
+      "defaultDurationSec": 4.0,
+      "spokenText": "Star n8n on GitHub and check the description for the docker compose template.",
+      "captionGroups": [
+        {
+          "startProgress": 0,
+          "endProgress": 1,
+          "lines": [
+            [
+              { "text": "Star the repo ·", "style": "normal" },
+              { "text": "n8n-io/n8n", "style": "pillGreen" }
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "click", "atProgress": 0.44 },
+        { "type": "chime", "atProgress": 0.65 }
+      ],
+      "block": {
+        "kind": "github-outro",
+        "sceneId": "08-outro",
+        "repoFullName": "n8n-io / n8n",
+        "repoDesc": "Fair-code workflow & AI agent automation platform",
+        "starsBefore": "67.2k",
+        "starsAfter": "67.3k",
+        "ctaUrl": "github.com/n8n-io/n8n",
+        "ctaLabel": "Star & Self-Host"
+      }
+    }
+  ]
+}

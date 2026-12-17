@@ -1,12 +1,31 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { SAMPLE2_REPOS } from '../../data/sample2Repos';
+import { RepoSwapItemData, Sample2OutroConfig } from '../../data/queueTypes';
 import { SceneProps } from '../../components/SceneShell';
 import { FONTS } from '../../theme/fonts';
 import { NeoBrutalBackground } from '../../components/sample2/NeoBrutalBackground';
 import { OssToolGlyph } from '../../components/sample2/Sample2Icons';
 
-export const Sample2OutroScene: React.FC<SceneProps> = () => {
+const DEFAULT_OUTRO_CONFIG: Sample2OutroConfig = {
+  headerTitle: 'Save & Star',
+  badgeText: '100% FREE',
+  barLeft: 'marcellitovt / Motionio',
+  barRight: 'GitHub',
+  bannerText: '9 AI REPOS',
+  subPrefix: '+ zero subs · ',
+  subHighlight: 'links in bio',
+};
+
+export interface Sample2OutroSceneProps extends SceneProps {
+  outroConfig?: Sample2OutroConfig;
+  items?: RepoSwapItemData[];
+}
+
+export const Sample2OutroScene: React.FC<Sample2OutroSceneProps> = ({
+  outroConfig = DEFAULT_OUTRO_CONFIG,
+  items = SAMPLE2_REPOS,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -49,7 +68,7 @@ export const Sample2OutroScene: React.FC<SceneProps> = () => {
               letterSpacing: '-0.03em',
             }}
           >
-            Save & Star
+            {outroConfig.headerTitle}
           </div>
 
           <div
@@ -65,7 +84,7 @@ export const Sample2OutroScene: React.FC<SceneProps> = () => {
               transform: 'rotate(-8deg)',
             }}
           >
-            100% FREE
+            {outroConfig.badgeText}
           </div>
         </div>
 
@@ -101,7 +120,7 @@ export const Sample2OutroScene: React.FC<SceneProps> = () => {
                 color: '#111114',
               }}
             >
-              marcellitovt / Motionio
+              {outroConfig.barLeft}
             </span>
           </div>
           <span
@@ -112,7 +131,7 @@ export const Sample2OutroScene: React.FC<SceneProps> = () => {
               color: '#2563eb',
             }}
           >
-            GitHub
+            {outroConfig.barRight}
           </span>
         </div>
 
@@ -127,14 +146,14 @@ export const Sample2OutroScene: React.FC<SceneProps> = () => {
             padding: '38px 24px',
             textAlign: 'center',
             fontFamily: FONTS.sans,
-            fontSize: 98,
+            fontSize: 94,
             fontWeight: 800,
             color: '#111114',
             letterSpacing: '-0.03em',
             transform: `rotate(-2deg) scale(${interpolate(bannerPop, [0, 1], [0.84, 1])})`,
           }}
         >
-          9 AI REPOS
+          {outroConfig.bannerText}
         </div>
 
         <div
@@ -145,7 +164,7 @@ export const Sample2OutroScene: React.FC<SceneProps> = () => {
             color: '#111114',
           }}
         >
-          + zero subs ·{' '}
+          {outroConfig.subPrefix}
           <span
             style={{
               backgroundColor: '#fadd46',
@@ -153,21 +172,33 @@ export const Sample2OutroScene: React.FC<SceneProps> = () => {
               borderRadius: 12,
             }}
           >
-            links in bio
+            {outroConfig.subHighlight}
           </span>
         </div>
 
-        {/* Bottom 3x3 Grid of All 9 Open Source Tools */}
+        {/* Bottom Grid of Open Source Tools */}
         <div
-          style={{
-            width: '100%',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 210px)',
-            justifyContent: 'space-between',
-            rowGap: 26,
-          }}
+          style={
+            items.length === 9
+              ? {
+                  width: '100%',
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(3, 210px)',
+                  justifyContent: 'space-between',
+                  rowGap: 26,
+                }
+              : {
+                  width: '100%',
+                  maxWidth: items.length <= 6 ? 720 : undefined,
+                  margin: '0 auto',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  justifyContent: 'center',
+                  gap: 26,
+                }
+          }
         >
-          {SAMPLE2_REPOS.map((item, idx) => {
+          {items.map((item, idx) => {
             const tilePop = spring({
               frame: Math.max(0, frame - (12 + idx * 2)),
               fps,
@@ -177,6 +208,7 @@ export const Sample2OutroScene: React.FC<SceneProps> = () => {
               <div
                 key={item.sceneId}
                 style={{
+                  width: 210,
                   height: 190,
                   borderRadius: 34,
                   backgroundColor: '#ffffff',
@@ -188,7 +220,12 @@ export const Sample2OutroScene: React.FC<SceneProps> = () => {
                   transform: `scale(${tilePop})`,
                 }}
               >
-                <OssToolGlyph index={item.index} accent={item.ossAccent} size={66} />
+                <OssToolGlyph
+                  index={item.index}
+                  accent={item.ossAccent}
+                  size={66}
+                  iconName={item.ossIcon}
+                />
               </div>
             );
           })}

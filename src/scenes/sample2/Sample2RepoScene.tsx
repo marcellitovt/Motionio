@@ -2,23 +2,28 @@ import React from 'react';
 import { FileText, Folder, GitFork, Scale, Star } from 'lucide-react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { SAMPLE2_REPOS } from '../../data/sample2Repos';
+import { RepoSwapItemData } from '../../data/queueTypes';
 import { AnimatedCursor, CursorWaypoint } from '../../components/AnimatedCursor';
 import { SceneProps } from '../../components/SceneShell';
 import { FONTS } from '../../theme/fonts';
 import { NeoBrutalBackground } from '../../components/sample2/NeoBrutalBackground';
 import { GitHubOctoCircle, OssToolGlyph, PaidToolGlyph } from '../../components/sample2/Sample2Icons';
 
-interface Sample2RepoSceneProps extends SceneProps {
+export interface Sample2RepoSceneProps extends SceneProps {
   repoIndex: number;
+  repoItem?: RepoSwapItemData;
+  items?: RepoSwapItemData[];
 }
 
 export const Sample2RepoScene: React.FC<Sample2RepoSceneProps> = ({
   repoIndex,
+  repoItem,
+  items = SAMPLE2_REPOS,
   durationInFrames,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const item = SAMPLE2_REPOS[repoIndex];
+  const item = repoItem ?? items[repoIndex] ?? SAMPLE2_REPOS[0];
 
   const cardEnter = spring({
     frame,
@@ -159,7 +164,12 @@ export const Sample2RepoScene: React.FC<Sample2RepoSceneProps> = ({
                 justifyContent: 'center',
               }}
             >
-              <PaidToolGlyph index={item.index} size={86} />
+              <PaidToolGlyph
+                index={item.index}
+                size={86}
+                iconName={item.paidIcon}
+                accent={item.paidAccent}
+              />
               {frame >= stampFrame ? (
                 <>
                   <svg
@@ -233,7 +243,12 @@ export const Sample2RepoScene: React.FC<Sample2RepoSceneProps> = ({
               justifyContent: 'center',
             }}
           >
-            <OssToolGlyph index={item.index} accent={item.ossAccent} size={82} />
+            <OssToolGlyph
+              index={item.index}
+              accent={item.ossAccent}
+              size={82}
+              iconName={item.ossIcon}
+            />
           </div>
         </div>
 
@@ -622,9 +637,9 @@ export const Sample2RepoScene: React.FC<Sample2RepoSceneProps> = ({
           </div>
         </div>
 
-        {/* Bottom 9-Segment Progress Bar */}
+        {/* Bottom Segmented Progress Bar */}
         <div style={{ display: 'flex', gap: 12 }}>
-          {SAMPLE2_REPOS.map((seg, idx) => {
+          {items.map((seg, idx) => {
             const fillPct =
               idx < repoIndex ? 100 : idx === repoIndex ? Math.round(segFill * 100) : 0;
             return (

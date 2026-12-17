@@ -53,7 +53,10 @@ def find_first(directory: Path, prefixes: tuple[str, ...], exts: tuple[str, ...]
 
 
 def copy_drive_overrides(
-    drive_dir: Path | None, composition: str, comp_audio_dir: Path
+    drive_dir: Path | None,
+    asset_key: str,
+    comp_audio_dir: Path,
+    audio_rel_prefix: str,
 ) -> tuple[Path | None, str, list[str]]:
     """Ingest Wan2GP voiceover, BGM, SFX, and visual clips from Google Drive."""
     PUBLIC_AUDIO.mkdir(parents=True, exist_ok=True)
@@ -68,7 +71,7 @@ def copy_drive_overrides(
         print(f"[audio-sync] Drive assets dir not found ({drive_dir}); using repo defaults.")
         return vo_override, bgm_file, custom_assets
 
-    search_dirs = [d for d in (drive_dir / composition, drive_dir) if d.exists()]
+    search_dirs = [d for d in (drive_dir / asset_key, drive_dir) if d.exists()]
     audio_exts = (".wav", ".mp3", ".m4a", ".ogg", ".flac")
 
     for sdir in search_dirs:
@@ -84,7 +87,7 @@ def copy_drive_overrides(
             if bgm_src:
                 bgm_dst = comp_audio_dir / "bgm_override.wav"
                 normalize_to_wav(bgm_src, bgm_dst)
-                bgm_file = f"audio/{composition}/bgm_override.wav"
+                bgm_file = f"{audio_rel_prefix}/bgm_override.wav"
                 print(f"[audio-sync] Loaded Wan2GP/Drive BGM ({sdir.name}): {bgm_src.name}")
 
     # Apply global SFX/media first, then composition-specific overrides
@@ -502,63 +505,51 @@ def build_baseline_timing(
     }
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--composition",
-        type=str,
-        default="MotionioWorkflowReel",
-        help="Remotion composition ID matching src/data/manifests/<id>.json",
-    )
-    parser.add_argument("--drive-dir", type=str, default="", help="Optional Google Drive assets directory")
-    parser.add_argument(
-        "--tts-engine",
-        choices=("auto", "kokoro", "piper", "edge", "gtts", "skip"),
-        default="auto",
-        help="Fallback TTS generator when no Drive voiceover exists",
-    )
-    parser.add_argument("--voice", type=str, default="am_adam", help="Voice ID for Kokoro or edge-tts")
-    parser.add_argument("--force-tts", action="store_true", help="Ignore existing voiceover and synthesize TTS")
-    parser.add_argument("--allow-silent", action="store_true", help="Continue without VO if TTS engines fail")
-    parser.add_argument("--whisper-model", type=str, default="base.en")
-    parser.add_argument("--skip-whisper", action="store_true")
-    args = parser.parse_args()
-
-    manifest_path = MANIFESTS_DIR / f"{args.composition}.json"
+def sync_manifest_audio(
+    manifest_path: Path,
+    asset_key: str,
+    comp_audio_dir: Path,
+    audio_rel_prefix: str,
+    drive_dir: Path | None = None,
+    tts_engine: str = "auto",
+    voice: str = "am_adam",
+    force_tts: bool = False,
+    allow_silent: bool = False,
+    whisper_model: str = "base.en",
+    skip_whisper: bool = False,
+) -> dict:
     if not manifest_path.exists():
         raise FileNotFoundError(f"Manifest not found: {manifest_path}")
 
-    comp_audio_dir = PUBLIC_AUDIO / args.composition
     vo_out = comp_audio_dir / "voiceover.wav"
-    vo_rel = f"audio/{args.composition}/voiceover.wav"
+    vo_rel = f"{audio_rel_prefix}/voiceover.wav"
     timing_out = comp_audio_dir / "timing.json"
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     scenes: list[dict] = manifest["scenes"]
 
-    drive_path = Path(args.drive_dir) if args.drive_dir else None
     vo_path, bgm_file, custom_assets = copy_drive_overrides(
-        drive_path, args.composition, comp_audio_dir
+        drive_dir, asset_key, comp_audio_dir, audio_rel_prefix
     )
 
     explicit_windows: list[tuple[float, float]] | None = None
-    tmp_dir = ROOT / ".remotion" / "audio_tmp" / args.composition
+    tmp_dir = ROOT / ".remotion" / "audio_tmp" / asset_key
 
-    if (vo_path is None or args.force_tts) and args.tts_engine != "skip":
+    if (vo_path is None or force_tts) and tts_engine != "skip":
         tts_res = synthesize_tts_scenes(
             scenes,
-            args.tts_engine,
-            args.voice,
+            tts_engine,
+            voice,
             tmp_dir,
             vo_out,
-            allow_silent=args.allow_silent,
+            allow_silent=allow_silent,
         )
         if tts_res is not None:
             vo_path, explicit_windows = tts_res
 
     if vo_path is not None and vo_path.exists():
         total_dur = get_wav_duration(vo_path)
-        whisper_words = [] if args.skip_whisper else extract_whisper_words(vo_path, args.whisper_model)
+        whisper_words = [] if skip_whisper else extract_whisper_words(vo_path, whisper_model)
         scene_map = align_words_to_scenes(scenes, whisper_words, explicit_windows, total_dur)
         total_out = round(sum(v["durationSec"] for v in scene_map.values()), 3)
         payload = {
@@ -575,6 +566,70 @@ def main() -> None:
     timing_out.parent.mkdir(parents=True, exist_ok=True)
     timing_out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"[audio-sync] Wrote {timing_out} (total={payload['totalDurationSec']}s, vo={payload['hasVoiceover']})")
+    return payload
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--composition",
+        type=str,
+        default="MotionioWorkflowReel",
+        help="Remotion composition ID matching src/data/manifests/<id>.json",
+    )
+    parser.add_argument(
+        "--manifest-file",
+        type=str,
+        default="",
+        help="Optional custom manifest JSON path for queued template jobs",
+    )
+    parser.add_argument(
+        "--job-id",
+        type=str,
+        default="",
+        help="Optional job ID for custom manifests (writes to public/audio/queue/<jobId>/)",
+    )
+    parser.add_argument("--drive-dir", type=str, default="", help="Optional Google Drive assets directory")
+    parser.add_argument(
+        "--tts-engine",
+        choices=("auto", "kokoro", "piper", "edge", "gtts", "skip"),
+        default="auto",
+        help="Fallback TTS generator when no Drive voiceover exists",
+    )
+    parser.add_argument("--voice", type=str, default="am_adam", help="Voice ID for Kokoro or edge-tts")
+    parser.add_argument("--force-tts", action="store_true", help="Ignore existing voiceover and synthesize TTS")
+    parser.add_argument("--allow-silent", action="store_true", help="Continue without VO if TTS engines fail")
+    parser.add_argument("--whisper-model", type=str, default="base.en")
+    parser.add_argument("--skip-whisper", action="store_true")
+    args = parser.parse_args()
+
+    drive_path = Path(args.drive_dir) if args.drive_dir else None
+
+    if args.manifest_file:
+        manifest_path = Path(args.manifest_file)
+        job_id = args.job_id.strip() or manifest_path.stem
+        comp_audio_dir = PUBLIC_AUDIO / "queue" / job_id
+        audio_rel_prefix = f"audio/queue/{job_id}"
+        asset_key = job_id
+    else:
+        manifest_path = MANIFESTS_DIR / f"{args.composition}.json"
+        comp_audio_dir = PUBLIC_AUDIO / args.composition
+        audio_rel_prefix = f"audio/{args.composition}"
+        asset_key = args.composition
+
+    sync_manifest_audio(
+        manifest_path=manifest_path,
+        asset_key=asset_key,
+        comp_audio_dir=comp_audio_dir,
+        audio_rel_prefix=audio_rel_prefix,
+        drive_dir=drive_path,
+        tts_engine=args.tts_engine,
+        voice=args.voice,
+        force_tts=args.force_tts,
+        allow_silent=args.allow_silent,
+        whisper_model=args.whisper_model,
+        skip_whisper=args.skip_whisper,
+    )
 
 
 if __name__ == "__main__":

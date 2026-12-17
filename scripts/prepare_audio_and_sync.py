@@ -310,6 +310,17 @@ def concat_scene_wavs(
     return out_vo, windows
 
 
+def load_audio_16k_float32(vo_path: Path) -> "np.ndarray":
+    import numpy as np  # type: ignore
+
+    wav_16k = ROOT / ".remotion" / "audio_tmp" / "vo_16k.wav"
+    wav_16k.parent.mkdir(parents=True, exist_ok=True)
+    run_ffmpeg(["-i", str(vo_path), "-ac", "1", "-ar", "16000", "-sample_fmt", "s16", str(wav_16k)])
+    with wave.open(str(wav_16k), "rb") as wf:
+        raw = wf.readframes(wf.getnframes())
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+
+
 def extract_whisper_words(vo_path: Path, model_name: str) -> list[dict]:
     try:
         from faster_whisper import WhisperModel  # type: ignore
@@ -317,37 +328,42 @@ def extract_whisper_words(vo_path: Path, model_name: str) -> list[dict]:
         print("[audio-sync] faster-whisper not installed; skipping word-level alignment.")
         return []
 
-    device = "cuda"
-    compute_type = "float16"
+    audio_16k = load_audio_16k_float32(vo_path)
+
+    attempts: list[tuple[str, str]] = [("cpu", "int8")]
     try:
         import torch  # type: ignore
 
-        if not torch.cuda.is_available():
-            device = "cpu"
-            compute_type = "int8"
+        if torch.cuda.is_available():
+            attempts.insert(0, ("cuda", "float16"))
     except ImportError:
-        device = "cpu"
-        compute_type = "int8"
+        pass
 
-    print(f"[audio-sync] Running faster-whisper ({model_name} on {device})...")
-    model = WhisperModel(model_name, device=device, compute_type=compute_type)
-    segments, _ = model.transcribe(str(vo_path), word_timestamps=True)
+    for device, compute_type in attempts:
+        try:
+            print(f"[audio-sync] Running faster-whisper ({model_name} on {device})...")
+            model = WhisperModel(model_name, device=device, compute_type=compute_type)
+            segments, _ = model.transcribe(audio_16k, word_timestamps=True)
+            words: list[dict] = []
+            for seg in segments:
+                if not seg.words:
+                    continue
+                for w in seg.words:
+                    clean = w.word.strip()
+                    if clean:
+                        words.append(
+                            {
+                                "word": clean,
+                                "startSec": round(float(w.start), 3),
+                                "endSec": round(float(w.end), 3),
+                            }
+                        )
+            return words
+        except Exception as exc:
+            print(f"[audio-sync] faster-whisper ({device}) failed ({exc}); trying fallback...")
 
-    words: list[dict] = []
-    for seg in segments:
-        if not seg.words:
-            continue
-        for w in seg.words:
-            clean = w.word.strip()
-            if clean:
-                words.append(
-                    {
-                        "word": clean,
-                        "startSec": round(float(w.start), 3),
-                        "endSec": round(float(w.end), 3),
-                    }
-                )
-    return words
+    print("[audio-sync] Whisper alignment unavailable; using per-scene audio timings.")
+    return []
 
 
 def clean_tokens(text: str) -> list[str]:

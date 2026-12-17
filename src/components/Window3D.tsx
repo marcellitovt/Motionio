@@ -67,7 +67,6 @@ export const Window3D: React.FC<Window3DProps> = ({
         transform: `perspective(1500px) translateY(${translateY}px) scale(${scale}) rotateX(${tiltX}deg) rotateY(${
           tiltY + driftRotY
         }deg) rotateZ(${tiltZ}deg)`,
-        transformStyle: 'preserve-3d',
         borderRadius: 24,
         backgroundColor: bg,
         border: `${isDark ? 2 : 3}px solid ${borderColor}`,

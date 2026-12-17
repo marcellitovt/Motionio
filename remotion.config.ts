@@ -10,10 +10,8 @@ Config.setOverwriteOutput(true);
 Config.setHardwareAcceleration('if-possible');
 
 if (isColabOrLinux) {
-  Config.setChromeMode('chrome-for-testing');
-  // Avoids shared-memory bitmap stride/tiling glitches on headless Linux containers
+  Config.setChromeMode('headless-shell');
   Config.setDisableSharedMemoryCapture(true);
-  Config.setChromiumOpenGlRenderer('swangle');
   Config.setChromiumFlags({
     'no-sandbox': true,
     'disable-dev-shm-usage': true,

@@ -2,7 +2,7 @@
   "template": "sample5-mythbuster",
   "id": "04_id_mitos_cas_hp",
   "title": "Mitos Cas HP Semalaman Bikin Baterai Rusak",
-  "enabled": true,
+  "enabled": false,
   "language": "id",
   "voice": "id-ID-ArdiNeural",
   "outputFilename": "id-mitos-cas-hp.mp4",

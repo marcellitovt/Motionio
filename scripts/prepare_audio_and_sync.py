@@ -535,6 +535,24 @@ def sync_manifest_audio(
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     scenes: list[dict] = manifest["scenes"]
 
+    eff_lang = (lang if lang != "en" else str(manifest.get("language") or lang)).strip().lower()
+    is_english = eff_lang.startswith("en")
+    eff_tts = tts_engine
+    if eff_tts != "skip" and manifest.get("ttsEngine") and tts_engine == "auto":
+        eff_tts = str(manifest["ttsEngine"])
+    elif eff_tts == "auto" and not is_english:
+        eff_tts = "edge"
+
+    eff_voice = voice if (voice != "am_adam" or not manifest.get("voice")) else str(manifest["voice"])
+    if not is_english and "Neural" not in eff_voice:
+        eff_voice = "id-ID-ArdiNeural" if eff_lang.startswith("id") else eff_voice
+
+    eff_whisper = whisper_model
+    if manifest.get("whisperModel") and whisper_model == "base.en":
+        eff_whisper = str(manifest["whisperModel"])
+    if not is_english and eff_whisper.endswith(".en"):
+        eff_whisper = eff_whisper[:-3]
+
     vo_path, bgm_file, custom_assets = copy_drive_overrides(
         drive_dir, asset_key, comp_audio_dir, audio_rel_prefix
     )
@@ -542,22 +560,22 @@ def sync_manifest_audio(
     explicit_windows: list[tuple[float, float]] | None = None
     tmp_dir = ROOT / ".remotion" / "audio_tmp" / asset_key
 
-    if (vo_path is None or force_tts) and tts_engine != "skip":
+    if (vo_path is None or force_tts) and eff_tts != "skip":
         tts_res = synthesize_tts_scenes(
             scenes,
-            tts_engine,
-            voice,
+            eff_tts,
+            eff_voice,
             tmp_dir,
             vo_out,
             allow_silent=allow_silent,
-            lang=lang,
+            lang=eff_lang,
         )
         if tts_res is not None:
             vo_path, explicit_windows = tts_res
 
     if vo_path is not None and vo_path.exists():
         total_dur = get_wav_duration(vo_path)
-        whisper_words = [] if skip_whisper else extract_whisper_words(vo_path, whisper_model, lang=lang)
+        whisper_words = [] if skip_whisper else extract_whisper_words(vo_path, eff_whisper, lang=eff_lang)
         scene_map = align_words_to_scenes(scenes, whisper_words, explicit_windows, total_dur)
         total_out = round(sum(v["durationSec"] for v in scene_map.values()), 3)
         payload = {

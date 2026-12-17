@@ -1,0 +1,61 @@
+{
+  "title": "Mitos Utang Tidur Bisa Lunas di Akhir Pekan",
+  "language": "id",
+  "voice": "id-ID-GadisNeural",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "dark",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Begadang lima jam tiap hari kerja lalu balas dendam tidur dua belas jam di hari Minggu? Sayangnya utang tidur tidak semudah itu lunas.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "stamp", "atProgress": 0.68 }
+      ]
+    },
+    {
+      "id": "02-sleep-debt",
+      "theme": "dark",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Kurang tidur kronis menumpuk kelelahan metabolik dan fokus yang belum pulih hanya lewat satu atau dua pagi tidur panjang.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "03-circadian-shift",
+      "theme": "dark",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Bangun jauh lebih siang tiap akhir pekan justru menggeser jam biologis tubuh dan memicu rasa berat luar biasa saat Senin pagi.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.35 }
+      ]
+    },
+    {
+      "id": "04-reaction-drop",
+      "theme": "dark",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Riset membuktikan kecepatan reaksi dan daya ingat tetap turun tajam selama pola bangunnya terus meloncat-loncat.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.35 }
+      ]
+    },
+    {
+      "id": "05-anchor-wake",
+      "theme": "dark",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Kuncinya jaga jam bangun maksimal beda satu jam di akhir pekan, atau tambah power nap dua puluh menit di siang hari!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.45 }
+      ]
+    }
+  ]
+}

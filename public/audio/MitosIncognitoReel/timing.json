@@ -1,0 +1,429 @@
+{
+  "hasVoiceover": false,
+  "voiceoverFile": "audio/MitosIncognitoReel/voiceover.wav",
+  "bgmFile": "audio/bgm_default.wav",
+  "customAssets": [],
+  "totalDurationSec": 23.4,
+  "scenes": {
+    "01-hook": {
+      "startSec": 0.0,
+      "durationSec": 4.4,
+      "words": [
+        {
+          "word": "Mengira",
+          "startSec": 0.18,
+          "endSec": 0.404
+        },
+        {
+          "word": "mode",
+          "startSec": 0.443,
+          "endSec": 0.667
+        },
+        {
+          "word": "Incognito",
+          "startSec": 0.707,
+          "endSec": 0.931
+        },
+        {
+          "word": "bikin",
+          "startSec": 0.97,
+          "endSec": 1.194
+        },
+        {
+          "word": "aktivitas",
+          "startSec": 1.233,
+          "endSec": 1.457
+        },
+        {
+          "word": "internetmu",
+          "startSec": 1.497,
+          "endSec": 1.72
+        },
+        {
+          "word": "hilang",
+          "startSec": 1.76,
+          "endSec": 1.984
+        },
+        {
+          "word": "tanpa",
+          "startSec": 2.023,
+          "endSec": 2.247
+        },
+        {
+          "word": "jejak",
+          "startSec": 2.287,
+          "endSec": 2.511
+        },
+        {
+          "word": "dari",
+          "startSec": 2.55,
+          "endSec": 2.774
+        },
+        {
+          "word": "siapa",
+          "startSec": 2.813,
+          "endSec": 3.037
+        },
+        {
+          "word": "pun?",
+          "startSec": 3.077,
+          "endSec": 3.301
+        },
+        {
+          "word": "Itu",
+          "startSec": 3.34,
+          "endSec": 3.564
+        },
+        {
+          "word": "mitos",
+          "startSec": 3.603,
+          "endSec": 3.827
+        },
+        {
+          "word": "berbahaya.",
+          "startSec": 3.867,
+          "endSec": 4.091
+        }
+      ]
+    },
+    "02-packet-trace": {
+      "startSec": 4.4,
+      "durationSec": 5.0,
+      "words": [
+        {
+          "word": "Incognito",
+          "startSec": 0.18,
+          "endSec": 0.456
+        },
+        {
+          "word": "cuma",
+          "startSec": 0.505,
+          "endSec": 0.781
+        },
+        {
+          "word": "menghapus",
+          "startSec": 0.83,
+          "endSec": 1.106
+        },
+        {
+          "word": "riwayat",
+          "startSec": 1.155,
+          "endSec": 1.431
+        },
+        {
+          "word": "dan",
+          "startSec": 1.48,
+          "endSec": 1.756
+        },
+        {
+          "word": "cookies",
+          "startSec": 1.805,
+          "endSec": 2.081
+        },
+        {
+          "word": "di",
+          "startSec": 2.13,
+          "endSec": 2.406
+        },
+        {
+          "word": "HP",
+          "startSec": 2.455,
+          "endSec": 2.731
+        },
+        {
+          "word": "atau",
+          "startSec": 2.78,
+          "endSec": 3.056
+        },
+        {
+          "word": "laptopmu",
+          "startSec": 3.105,
+          "endSec": 3.381
+        },
+        {
+          "word": "sendiri",
+          "startSec": 3.43,
+          "endSec": 3.706
+        },
+        {
+          "word": "setelah",
+          "startSec": 3.755,
+          "endSec": 4.031
+        },
+        {
+          "word": "jendela",
+          "startSec": 4.08,
+          "endSec": 4.356
+        },
+        {
+          "word": "ditutup.",
+          "startSec": 4.405,
+          "endSec": 4.681
+        }
+      ]
+    },
+    "03-who-sees": {
+      "startSec": 9.4,
+      "durationSec": 5.0,
+      "words": [
+        {
+          "word": "Admin",
+          "startSec": 0.18,
+          "endSec": 0.395
+        },
+        {
+          "word": "Wi-Fi",
+          "startSec": 0.433,
+          "endSec": 0.648
+        },
+        {
+          "word": "kantor,",
+          "startSec": 0.686,
+          "endSec": 0.9
+        },
+        {
+          "word": "penyedia",
+          "startSec": 0.938,
+          "endSec": 1.153
+        },
+        {
+          "word": "internet,",
+          "startSec": 1.191,
+          "endSec": 1.406
+        },
+        {
+          "word": "dan",
+          "startSec": 1.444,
+          "endSec": 1.659
+        },
+        {
+          "word": "website",
+          "startSec": 1.697,
+          "endSec": 1.912
+        },
+        {
+          "word": "yang",
+          "startSec": 1.949,
+          "endSec": 2.164
+        },
+        {
+          "word": "kamu",
+          "startSec": 2.202,
+          "endSec": 2.417
+        },
+        {
+          "word": "buka",
+          "startSec": 2.455,
+          "endSec": 2.67
+        },
+        {
+          "word": "masih",
+          "startSec": 2.708,
+          "endSec": 2.923
+        },
+        {
+          "word": "tetap",
+          "startSec": 2.961,
+          "endSec": 3.175
+        },
+        {
+          "word": "melihat",
+          "startSec": 3.213,
+          "endSec": 3.428
+        },
+        {
+          "word": "alamat",
+          "startSec": 3.466,
+          "endSec": 3.681
+        },
+        {
+          "word": "IP",
+          "startSec": 3.719,
+          "endSec": 3.934
+        },
+        {
+          "word": "serta",
+          "startSec": 3.972,
+          "endSec": 4.187
+        },
+        {
+          "word": "domain",
+          "startSec": 4.224,
+          "endSec": 4.439
+        },
+        {
+          "word": "tujuan.",
+          "startSec": 4.477,
+          "endSec": 4.692
+        }
+      ]
+    },
+    "04-real-privacy": {
+      "startSec": 14.4,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Untuk",
+          "startSec": 0.18,
+          "endSec": 0.397
+        },
+        {
+          "word": "privasi",
+          "startSec": 0.436,
+          "endSec": 0.653
+        },
+        {
+          "word": "nyata",
+          "startSec": 0.692,
+          "endSec": 0.909
+        },
+        {
+          "word": "di",
+          "startSec": 0.948,
+          "endSec": 1.165
+        },
+        {
+          "word": "Wi-Fi",
+          "startSec": 1.204,
+          "endSec": 1.421
+        },
+        {
+          "word": "publik,",
+          "startSec": 1.459,
+          "endSec": 1.677
+        },
+        {
+          "word": "aktifkan",
+          "startSec": 1.715,
+          "endSec": 1.933
+        },
+        {
+          "word": "DNS",
+          "startSec": 1.971,
+          "endSec": 2.189
+        },
+        {
+          "word": "terenkripsi",
+          "startSec": 2.227,
+          "endSec": 2.445
+        },
+        {
+          "word": "dan",
+          "startSec": 2.483,
+          "endSec": 2.7
+        },
+        {
+          "word": "gunakan",
+          "startSec": 2.739,
+          "endSec": 2.956
+        },
+        {
+          "word": "VPN",
+          "startSec": 2.995,
+          "endSec": 3.212
+        },
+        {
+          "word": "tepercaya",
+          "startSec": 3.251,
+          "endSec": 3.468
+        },
+        {
+          "word": "agar",
+          "startSec": 3.506,
+          "endSec": 3.724
+        },
+        {
+          "word": "trafik",
+          "startSec": 3.762,
+          "endSec": 3.98
+        },
+        {
+          "word": "tidak",
+          "startSec": 4.018,
+          "endSec": 4.236
+        },
+        {
+          "word": "terbaca.",
+          "startSec": 4.274,
+          "endSec": 4.492
+        }
+      ]
+    },
+    "05-cta": {
+      "startSec": 19.2,
+      "durationSec": 4.2,
+      "words": [
+        {
+          "word": "Ingat,",
+          "startSec": 0.18,
+          "endSec": 0.408
+        },
+        {
+          "word": "Incognito",
+          "startSec": 0.448,
+          "endSec": 0.676
+        },
+        {
+          "word": "aman",
+          "startSec": 0.716,
+          "endSec": 0.943
+        },
+        {
+          "word": "dari",
+          "startSec": 0.984,
+          "endSec": 1.211
+        },
+        {
+          "word": "teman",
+          "startSec": 1.251,
+          "endSec": 1.479
+        },
+        {
+          "word": "pinjam",
+          "startSec": 1.519,
+          "endSec": 1.747
+        },
+        {
+          "word": "HP,",
+          "startSec": 1.787,
+          "endSec": 2.015
+        },
+        {
+          "word": "bukan",
+          "startSec": 2.055,
+          "endSec": 2.283
+        },
+        {
+          "word": "dari",
+          "startSec": 2.323,
+          "endSec": 2.551
+        },
+        {
+          "word": "jaringan!",
+          "startSec": 2.591,
+          "endSec": 2.818
+        },
+        {
+          "word": "Bagikan",
+          "startSec": 2.859,
+          "endSec": 3.086
+        },
+        {
+          "word": "fakta",
+          "startSec": 3.126,
+          "endSec": 3.354
+        },
+        {
+          "word": "penting",
+          "startSec": 3.394,
+          "endSec": 3.622
+        },
+        {
+          "word": "ini.",
+          "startSec": 3.662,
+          "endSec": 3.89
+        }
+      ]
+    }
+  }
+}

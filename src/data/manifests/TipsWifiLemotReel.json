@@ -1,0 +1,61 @@
+{
+  "title": "Tips Atur Posisi dan Channel Wi-Fi Biar Ngebut",
+  "language": "id",
+  "voice": "id-ID-GadisNeural",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "cream",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Wi-Fi rumah lemot di kamar padahal bayar paket internet kencang? Jangan langsung salahkan provider sebelum cek tiga hal ini!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "pop", "atProgress": 0.45 }
+      ]
+    },
+    {
+      "id": "02-dead-zone",
+      "theme": "cream",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Pertama, jauhkan router dari lantai, sudut tembok tebal, atau belakang TV agar gelombang radio tidak terhalang beton.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.28 }
+      ]
+    },
+    {
+      "id": "03-band-split",
+      "theme": "cream",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Kedua, sambungkan HP dan laptop di jarak dekat ke Wi-Fi lima gigahertz yang jauh lebih ngebut dibanding dua koma empat gigahertz.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.4 }
+      ]
+    },
+    {
+      "id": "04-channel-crowd",
+      "theme": "cream",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Ketiga, untuk sinyal dua koma empat gigahertz, pindah channel ke satu, enam, atau sebelas agar tidak bentrok dengan Wi-Fi tetangga.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.35 }
+      ]
+    },
+    {
+      "id": "05-3step-cta",
+      "theme": "cream",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Cukup tiga langkah gratis ini sinyal langsung stabil buat kerja dan streaming. Simpan videonya biar gampang dicoba!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.48 }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "template": "sample2-listicle",
   "id": "08_id_aplikasi_gratis_harian",
   "title": "5 Aplikasi Gratis Pengganti Langganan Jutaan",
-  "enabled": true,
+  "enabled": false,
   "language": "id",
   "voice": "id-ID-ArdiNeural",
   "outputFilename": "id-aplikasi-gratis.mp4",

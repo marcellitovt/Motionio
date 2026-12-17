@@ -1,0 +1,534 @@
+{
+  "hasVoiceover": false,
+  "voiceoverFile": "audio/MitosKurangTidurReel/voiceover.wav",
+  "bgmFile": "audio/bgm_default.wav",
+  "customAssets": [],
+  "totalDurationSec": 23.4,
+  "scenes": {
+    "01-hook": {
+      "startSec": 0.0,
+      "durationSec": 4.5,
+      "words": [
+        {
+          "word": "Begadang",
+          "startSec": 0.18,
+          "endSec": 0.33
+        },
+        {
+          "word": "lima",
+          "startSec": 0.356,
+          "endSec": 0.506
+        },
+        {
+          "word": "jam",
+          "startSec": 0.532,
+          "endSec": 0.682
+        },
+        {
+          "word": "tiap",
+          "startSec": 0.708,
+          "endSec": 0.858
+        },
+        {
+          "word": "hari",
+          "startSec": 0.884,
+          "endSec": 1.034
+        },
+        {
+          "word": "kerja",
+          "startSec": 1.06,
+          "endSec": 1.21
+        },
+        {
+          "word": "lalu",
+          "startSec": 1.237,
+          "endSec": 1.386
+        },
+        {
+          "word": "balas",
+          "startSec": 1.413,
+          "endSec": 1.562
+        },
+        {
+          "word": "dendam",
+          "startSec": 1.589,
+          "endSec": 1.738
+        },
+        {
+          "word": "tidur",
+          "startSec": 1.765,
+          "endSec": 1.914
+        },
+        {
+          "word": "dua",
+          "startSec": 1.941,
+          "endSec": 2.091
+        },
+        {
+          "word": "belas",
+          "startSec": 2.117,
+          "endSec": 2.267
+        },
+        {
+          "word": "jam",
+          "startSec": 2.293,
+          "endSec": 2.443
+        },
+        {
+          "word": "di",
+          "startSec": 2.469,
+          "endSec": 2.619
+        },
+        {
+          "word": "hari",
+          "startSec": 2.645,
+          "endSec": 2.795
+        },
+        {
+          "word": "Minggu?",
+          "startSec": 2.821,
+          "endSec": 2.971
+        },
+        {
+          "word": "Sayangnya",
+          "startSec": 2.997,
+          "endSec": 3.147
+        },
+        {
+          "word": "utang",
+          "startSec": 3.173,
+          "endSec": 3.323
+        },
+        {
+          "word": "tidur",
+          "startSec": 3.35,
+          "endSec": 3.499
+        },
+        {
+          "word": "tidak",
+          "startSec": 3.526,
+          "endSec": 3.675
+        },
+        {
+          "word": "semudah",
+          "startSec": 3.702,
+          "endSec": 3.851
+        },
+        {
+          "word": "itu",
+          "startSec": 3.878,
+          "endSec": 4.027
+        },
+        {
+          "word": "lunas.",
+          "startSec": 4.054,
+          "endSec": 4.204
+        }
+      ]
+    },
+    "02-sleep-debt": {
+      "startSec": 4.5,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Kurang",
+          "startSec": 0.18,
+          "endSec": 0.375
+        },
+        {
+          "word": "tidur",
+          "startSec": 0.409,
+          "endSec": 0.604
+        },
+        {
+          "word": "kronis",
+          "startSec": 0.638,
+          "endSec": 0.833
+        },
+        {
+          "word": "menumpuk",
+          "startSec": 0.867,
+          "endSec": 1.061
+        },
+        {
+          "word": "kelelahan",
+          "startSec": 1.096,
+          "endSec": 1.29
+        },
+        {
+          "word": "metabolik",
+          "startSec": 1.325,
+          "endSec": 1.519
+        },
+        {
+          "word": "dan",
+          "startSec": 1.554,
+          "endSec": 1.748
+        },
+        {
+          "word": "fokus",
+          "startSec": 1.783,
+          "endSec": 1.977
+        },
+        {
+          "word": "yang",
+          "startSec": 2.012,
+          "endSec": 2.206
+        },
+        {
+          "word": "belum",
+          "startSec": 2.241,
+          "endSec": 2.435
+        },
+        {
+          "word": "pulih",
+          "startSec": 2.469,
+          "endSec": 2.664
+        },
+        {
+          "word": "hanya",
+          "startSec": 2.698,
+          "endSec": 2.893
+        },
+        {
+          "word": "lewat",
+          "startSec": 2.927,
+          "endSec": 3.122
+        },
+        {
+          "word": "satu",
+          "startSec": 3.156,
+          "endSec": 3.351
+        },
+        {
+          "word": "atau",
+          "startSec": 3.385,
+          "endSec": 3.58
+        },
+        {
+          "word": "dua",
+          "startSec": 3.614,
+          "endSec": 3.809
+        },
+        {
+          "word": "pagi",
+          "startSec": 3.843,
+          "endSec": 4.038
+        },
+        {
+          "word": "tidur",
+          "startSec": 4.072,
+          "endSec": 4.267
+        },
+        {
+          "word": "panjang.",
+          "startSec": 4.301,
+          "endSec": 4.496
+        }
+      ]
+    },
+    "03-circadian-shift": {
+      "startSec": 9.3,
+      "durationSec": 5.0,
+      "words": [
+        {
+          "word": "Bangun",
+          "startSec": 0.18,
+          "endSec": 0.364
+        },
+        {
+          "word": "jauh",
+          "startSec": 0.397,
+          "endSec": 0.581
+        },
+        {
+          "word": "lebih",
+          "startSec": 0.613,
+          "endSec": 0.797
+        },
+        {
+          "word": "siang",
+          "startSec": 0.83,
+          "endSec": 1.014
+        },
+        {
+          "word": "tiap",
+          "startSec": 1.047,
+          "endSec": 1.231
+        },
+        {
+          "word": "akhir",
+          "startSec": 1.263,
+          "endSec": 1.447
+        },
+        {
+          "word": "pekan",
+          "startSec": 1.48,
+          "endSec": 1.664
+        },
+        {
+          "word": "justru",
+          "startSec": 1.697,
+          "endSec": 1.881
+        },
+        {
+          "word": "menggeser",
+          "startSec": 1.913,
+          "endSec": 2.097
+        },
+        {
+          "word": "jam",
+          "startSec": 2.13,
+          "endSec": 2.314
+        },
+        {
+          "word": "biologis",
+          "startSec": 2.347,
+          "endSec": 2.531
+        },
+        {
+          "word": "tubuh",
+          "startSec": 2.563,
+          "endSec": 2.748
+        },
+        {
+          "word": "dan",
+          "startSec": 2.78,
+          "endSec": 2.964
+        },
+        {
+          "word": "memicu",
+          "startSec": 2.997,
+          "endSec": 3.181
+        },
+        {
+          "word": "rasa",
+          "startSec": 3.213,
+          "endSec": 3.397
+        },
+        {
+          "word": "berat",
+          "startSec": 3.43,
+          "endSec": 3.614
+        },
+        {
+          "word": "luar",
+          "startSec": 3.647,
+          "endSec": 3.831
+        },
+        {
+          "word": "biasa",
+          "startSec": 3.863,
+          "endSec": 4.048
+        },
+        {
+          "word": "saat",
+          "startSec": 4.08,
+          "endSec": 4.264
+        },
+        {
+          "word": "Senin",
+          "startSec": 4.297,
+          "endSec": 4.481
+        },
+        {
+          "word": "pagi.",
+          "startSec": 4.513,
+          "endSec": 4.697
+        }
+      ]
+    },
+    "04-reaction-drop": {
+      "startSec": 14.3,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Riset",
+          "startSec": 0.18,
+          "endSec": 0.415
+        },
+        {
+          "word": "membuktikan",
+          "startSec": 0.457,
+          "endSec": 0.692
+        },
+        {
+          "word": "kecepatan",
+          "startSec": 0.733,
+          "endSec": 0.968
+        },
+        {
+          "word": "reaksi",
+          "startSec": 1.01,
+          "endSec": 1.245
+        },
+        {
+          "word": "dan",
+          "startSec": 1.287,
+          "endSec": 1.522
+        },
+        {
+          "word": "daya",
+          "startSec": 1.563,
+          "endSec": 1.798
+        },
+        {
+          "word": "ingat",
+          "startSec": 1.84,
+          "endSec": 2.075
+        },
+        {
+          "word": "tetap",
+          "startSec": 2.117,
+          "endSec": 2.352
+        },
+        {
+          "word": "turun",
+          "startSec": 2.393,
+          "endSec": 2.628
+        },
+        {
+          "word": "tajam",
+          "startSec": 2.67,
+          "endSec": 2.905
+        },
+        {
+          "word": "selama",
+          "startSec": 2.947,
+          "endSec": 3.182
+        },
+        {
+          "word": "pola",
+          "startSec": 3.223,
+          "endSec": 3.458
+        },
+        {
+          "word": "bangunnya",
+          "startSec": 3.5,
+          "endSec": 3.735
+        },
+        {
+          "word": "terus",
+          "startSec": 3.777,
+          "endSec": 4.012
+        },
+        {
+          "word": "meloncat-loncat.",
+          "startSec": 4.053,
+          "endSec": 4.288
+        }
+      ]
+    },
+    "05-anchor-wake": {
+      "startSec": 18.9,
+      "durationSec": 4.5,
+      "words": [
+        {
+          "word": "Kuncinya",
+          "startSec": 0.18,
+          "endSec": 0.344
+        },
+        {
+          "word": "jaga",
+          "startSec": 0.373,
+          "endSec": 0.537
+        },
+        {
+          "word": "jam",
+          "startSec": 0.566,
+          "endSec": 0.73
+        },
+        {
+          "word": "bangun",
+          "startSec": 0.759,
+          "endSec": 0.922
+        },
+        {
+          "word": "maksimal",
+          "startSec": 0.951,
+          "endSec": 1.115
+        },
+        {
+          "word": "beda",
+          "startSec": 1.144,
+          "endSec": 1.308
+        },
+        {
+          "word": "satu",
+          "startSec": 1.337,
+          "endSec": 1.501
+        },
+        {
+          "word": "jam",
+          "startSec": 1.53,
+          "endSec": 1.694
+        },
+        {
+          "word": "di",
+          "startSec": 1.723,
+          "endSec": 1.887
+        },
+        {
+          "word": "akhir",
+          "startSec": 1.916,
+          "endSec": 2.08
+        },
+        {
+          "word": "pekan,",
+          "startSec": 2.109,
+          "endSec": 2.272
+        },
+        {
+          "word": "atau",
+          "startSec": 2.301,
+          "endSec": 2.465
+        },
+        {
+          "word": "tambah",
+          "startSec": 2.494,
+          "endSec": 2.658
+        },
+        {
+          "word": "power",
+          "startSec": 2.687,
+          "endSec": 2.851
+        },
+        {
+          "word": "nap",
+          "startSec": 2.88,
+          "endSec": 3.044
+        },
+        {
+          "word": "dua",
+          "startSec": 3.073,
+          "endSec": 3.237
+        },
+        {
+          "word": "puluh",
+          "startSec": 3.266,
+          "endSec": 3.43
+        },
+        {
+          "word": "menit",
+          "startSec": 3.459,
+          "endSec": 3.623
+        },
+        {
+          "word": "di",
+          "startSec": 3.651,
+          "endSec": 3.815
+        },
+        {
+          "word": "siang",
+          "startSec": 3.844,
+          "endSec": 4.008
+        },
+        {
+          "word": "hari!",
+          "startSec": 4.037,
+          "endSec": 4.201
+        }
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "template": "sample4-blueprint",
   "id": "06_id_tips_fokus_pagi",
   "title": "5 Kebiasaan Pagi 15 Menit Bikin Fokus Seharian",
-  "enabled": true,
+  "enabled": false,
   "language": "id",
   "voice": "id-ID-ArdiNeural",
   "outputFilename": "id-tips-fokus-pagi.mp4",

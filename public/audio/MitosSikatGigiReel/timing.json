@@ -1,0 +1,499 @@
+{
+  "hasVoiceover": false,
+  "voiceoverFile": "audio/MitosSikatGigiReel/voiceover.wav",
+  "bgmFile": "audio/bgm_default.wav",
+  "customAssets": [],
+  "totalDurationSec": 23.1,
+  "scenes": {
+    "01-hook": {
+      "startSec": 0.0,
+      "durationSec": 4.5,
+      "words": [
+        {
+          "word": "Langsung",
+          "startSec": 0.18,
+          "endSec": 0.344
+        },
+        {
+          "word": "lari",
+          "startSec": 0.373,
+          "endSec": 0.537
+        },
+        {
+          "word": "sikat",
+          "startSec": 0.566,
+          "endSec": 0.73
+        },
+        {
+          "word": "gigi",
+          "startSec": 0.759,
+          "endSec": 0.922
+        },
+        {
+          "word": "lima",
+          "startSec": 0.951,
+          "endSec": 1.115
+        },
+        {
+          "word": "menit",
+          "startSec": 1.144,
+          "endSec": 1.308
+        },
+        {
+          "word": "setelah",
+          "startSec": 1.337,
+          "endSec": 1.501
+        },
+        {
+          "word": "makan",
+          "startSec": 1.53,
+          "endSec": 1.694
+        },
+        {
+          "word": "siang",
+          "startSec": 1.723,
+          "endSec": 1.887
+        },
+        {
+          "word": "atau",
+          "startSec": 1.916,
+          "endSec": 2.08
+        },
+        {
+          "word": "minum",
+          "startSec": 2.109,
+          "endSec": 2.272
+        },
+        {
+          "word": "kopi?",
+          "startSec": 2.301,
+          "endSec": 2.465
+        },
+        {
+          "word": "Hati-hati,",
+          "startSec": 2.494,
+          "endSec": 2.658
+        },
+        {
+          "word": "kebiasaan",
+          "startSec": 2.687,
+          "endSec": 2.851
+        },
+        {
+          "word": "baik",
+          "startSec": 2.88,
+          "endSec": 3.044
+        },
+        {
+          "word": "itu",
+          "startSec": 3.073,
+          "endSec": 3.237
+        },
+        {
+          "word": "justru",
+          "startSec": 3.266,
+          "endSec": 3.43
+        },
+        {
+          "word": "bisa",
+          "startSec": 3.459,
+          "endSec": 3.623
+        },
+        {
+          "word": "mengikis",
+          "startSec": 3.651,
+          "endSec": 3.815
+        },
+        {
+          "word": "enamel",
+          "startSec": 3.844,
+          "endSec": 4.008
+        },
+        {
+          "word": "gigi!",
+          "startSec": 4.037,
+          "endSec": 4.201
+        }
+      ]
+    },
+    "02-ph-drop": {
+      "startSec": 4.5,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Setelah",
+          "startSec": 0.18,
+          "endSec": 0.385
+        },
+        {
+          "word": "makan",
+          "startSec": 0.422,
+          "endSec": 0.627
+        },
+        {
+          "word": "makanan",
+          "startSec": 0.663,
+          "endSec": 0.869
+        },
+        {
+          "word": "manis",
+          "startSec": 0.905,
+          "endSec": 1.11
+        },
+        {
+          "word": "atau",
+          "startSec": 1.147,
+          "endSec": 1.352
+        },
+        {
+          "word": "asam,",
+          "startSec": 1.388,
+          "endSec": 1.594
+        },
+        {
+          "word": "kadar",
+          "startSec": 1.63,
+          "endSec": 1.835
+        },
+        {
+          "word": "pH",
+          "startSec": 1.872,
+          "endSec": 2.077
+        },
+        {
+          "word": "mulut",
+          "startSec": 2.113,
+          "endSec": 2.319
+        },
+        {
+          "word": "turun",
+          "startSec": 2.355,
+          "endSec": 2.56
+        },
+        {
+          "word": "drastis",
+          "startSec": 2.597,
+          "endSec": 2.802
+        },
+        {
+          "word": "menjadi",
+          "startSec": 2.838,
+          "endSec": 3.044
+        },
+        {
+          "word": "asam",
+          "startSec": 3.08,
+          "endSec": 3.285
+        },
+        {
+          "word": "selama",
+          "startSec": 3.322,
+          "endSec": 3.527
+        },
+        {
+          "word": "sekitar",
+          "startSec": 3.563,
+          "endSec": 3.769
+        },
+        {
+          "word": "dua",
+          "startSec": 3.805,
+          "endSec": 4.01
+        },
+        {
+          "word": "puluh",
+          "startSec": 4.047,
+          "endSec": 4.252
+        },
+        {
+          "word": "menit.",
+          "startSec": 4.288,
+          "endSec": 4.494
+        }
+      ]
+    },
+    "03-soft-enamel": {
+      "startSec": 9.3,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Asam",
+          "startSec": 0.18,
+          "endSec": 0.385
+        },
+        {
+          "word": "ini",
+          "startSec": 0.422,
+          "endSec": 0.627
+        },
+        {
+          "word": "melunakkan",
+          "startSec": 0.663,
+          "endSec": 0.869
+        },
+        {
+          "word": "lapisan",
+          "startSec": 0.905,
+          "endSec": 1.11
+        },
+        {
+          "word": "pelindung",
+          "startSec": 1.147,
+          "endSec": 1.352
+        },
+        {
+          "word": "enamel",
+          "startSec": 1.388,
+          "endSec": 1.594
+        },
+        {
+          "word": "sementara.",
+          "startSec": 1.63,
+          "endSec": 1.835
+        },
+        {
+          "word": "Kalau",
+          "startSec": 1.872,
+          "endSec": 2.077
+        },
+        {
+          "word": "langsung",
+          "startSec": 2.113,
+          "endSec": 2.319
+        },
+        {
+          "word": "disikat,",
+          "startSec": 2.355,
+          "endSec": 2.56
+        },
+        {
+          "word": "bulu",
+          "startSec": 2.597,
+          "endSec": 2.802
+        },
+        {
+          "word": "sikat",
+          "startSec": 2.838,
+          "endSec": 3.044
+        },
+        {
+          "word": "justru",
+          "startSec": 3.08,
+          "endSec": 3.285
+        },
+        {
+          "word": "menggosok",
+          "startSec": 3.322,
+          "endSec": 3.527
+        },
+        {
+          "word": "mineral",
+          "startSec": 3.563,
+          "endSec": 3.769
+        },
+        {
+          "word": "gigimu",
+          "startSec": 3.805,
+          "endSec": 4.01
+        },
+        {
+          "word": "sampai",
+          "startSec": 4.047,
+          "endSec": 4.252
+        },
+        {
+          "word": "tipis.",
+          "startSec": 4.288,
+          "endSec": 4.494
+        }
+      ]
+    },
+    "04-wait-30m": {
+      "startSec": 14.1,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Tunggu",
+          "startSec": 0.18,
+          "endSec": 0.387
+        },
+        {
+          "word": "minimal",
+          "startSec": 0.424,
+          "endSec": 0.632
+        },
+        {
+          "word": "tiga",
+          "startSec": 0.668,
+          "endSec": 0.876
+        },
+        {
+          "word": "puluh",
+          "startSec": 0.912,
+          "endSec": 1.12
+        },
+        {
+          "word": "menit",
+          "startSec": 1.156,
+          "endSec": 1.364
+        },
+        {
+          "word": "agar",
+          "startSec": 1.401,
+          "endSec": 1.608
+        },
+        {
+          "word": "air",
+          "startSec": 1.645,
+          "endSec": 1.852
+        },
+        {
+          "word": "liur",
+          "startSec": 1.889,
+          "endSec": 2.096
+        },
+        {
+          "word": "menetralkan",
+          "startSec": 2.133,
+          "endSec": 2.34
+        },
+        {
+          "word": "asam",
+          "startSec": 2.377,
+          "endSec": 2.585
+        },
+        {
+          "word": "kembali",
+          "startSec": 2.621,
+          "endSec": 2.829
+        },
+        {
+          "word": "ke",
+          "startSec": 2.865,
+          "endSec": 3.073
+        },
+        {
+          "word": "pH",
+          "startSec": 3.109,
+          "endSec": 3.317
+        },
+        {
+          "word": "normal",
+          "startSec": 3.354,
+          "endSec": 3.561
+        },
+        {
+          "word": "sebelum",
+          "startSec": 3.598,
+          "endSec": 3.805
+        },
+        {
+          "word": "menyikat",
+          "startSec": 3.842,
+          "endSec": 4.049
+        },
+        {
+          "word": "gigi.",
+          "startSec": 4.086,
+          "endSec": 4.293
+        }
+      ]
+    },
+    "05-rinse-cta": {
+      "startSec": 18.7,
+      "durationSec": 4.4,
+      "words": [
+        {
+          "word": "Sambil",
+          "startSec": 0.18,
+          "endSec": 0.367
+        },
+        {
+          "word": "menunggu,",
+          "startSec": 0.399,
+          "endSec": 0.586
+        },
+        {
+          "word": "cukup",
+          "startSec": 0.619,
+          "endSec": 0.805
+        },
+        {
+          "word": "kumur",
+          "startSec": 0.838,
+          "endSec": 1.025
+        },
+        {
+          "word": "air",
+          "startSec": 1.058,
+          "endSec": 1.244
+        },
+        {
+          "word": "putih",
+          "startSec": 1.277,
+          "endSec": 1.464
+        },
+        {
+          "word": "bersih",
+          "startSec": 1.497,
+          "endSec": 1.683
+        },
+        {
+          "word": "saja",
+          "startSec": 1.716,
+          "endSec": 1.903
+        },
+        {
+          "word": "biar",
+          "startSec": 1.936,
+          "endSec": 2.122
+        },
+        {
+          "word": "sisa",
+          "startSec": 2.155,
+          "endSec": 2.342
+        },
+        {
+          "word": "makanan",
+          "startSec": 2.374,
+          "endSec": 2.561
+        },
+        {
+          "word": "hilang",
+          "startSec": 2.594,
+          "endSec": 2.78
+        },
+        {
+          "word": "aman.",
+          "startSec": 2.813,
+          "endSec": 3.0
+        },
+        {
+          "word": "Simpan",
+          "startSec": 3.033,
+          "endSec": 3.219
+        },
+        {
+          "word": "tips",
+          "startSec": 3.252,
+          "endSec": 3.439
+        },
+        {
+          "word": "kesehatan",
+          "startSec": 3.472,
+          "endSec": 3.658
+        },
+        {
+          "word": "gigi",
+          "startSec": 3.691,
+          "endSec": 3.878
+        },
+        {
+          "word": "ini!",
+          "startSec": 3.911,
+          "endSec": 4.097
+        }
+      ]
+    }
+  }
+}

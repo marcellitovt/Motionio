@@ -1,0 +1,62 @@
+{
+  "title": "Tips Atur Gaji Dengan Aturan 50-30-20",
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "cream",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Gaji baru masuk tanggal satu tapi pertengahan bulan saldo sudah kritis? Coba terapkan rumus simpel lima puluh, tiga puluh, dua puluh.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "pop", "atProgress": 0.45 }
+      ]
+    },
+    {
+      "id": "02-split-bars",
+      "theme": "cream",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Bagi penghasilan bersih ke tiga pos jelas: lima puluh persen kebutuhan pokok, tiga puluh persen keinginan, dan dua puluh persen tabungan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.25 },
+        { "type": "stamp", "atProgress": 0.65 }
+      ]
+    },
+    {
+      "id": "03-payday-auto",
+      "theme": "cream",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Rahasianya: sisihkan porsi dua puluh persen ke rekening terpisah tepat di hari gajian sebelum mulai jajan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "04-buffer-growth",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Dalam enam bulan saja, kamu punya dana darurat tenang tanpa merasa tersiksa melarang diri menikmati hobi.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.35 }
+      ]
+    },
+    {
+      "id": "05-wallet-cta",
+      "theme": "cream",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Bisa diubah ke enam puluh, dua puluh, dua puluh kalau biaya sewa besar, yang penting konsisten tiap bulan. Save sekarang!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.48 }
+      ]
+    }
+  ]
+}

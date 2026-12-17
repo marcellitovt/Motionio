@@ -1,0 +1,62 @@
+{
+  "title": "Mitos Tutup Semua App Bikin HP Irit",
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "dark",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Sering geser tutup semua aplikasi biar baterai irit? Padahal kebiasaan itu justru bikin baterai lebih boros.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "stamp", "atProgress": 0.65 }
+      ]
+    },
+    {
+      "id": "02-ram-sleep",
+      "theme": "dark",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Saat kamu keluar ke Home, aplikasi yang nongkrong di RAM sebenarnya dibekukan OS tanpa menyedot CPU.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "03-cold-spike",
+      "theme": "dark",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Begitu kamu paksa tutup lalu buka lagi, CPU dan storage harus memuat ulang aset dari nol dan menyedot daya berlipat.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.2 },
+        { "type": "stamp", "atProgress": 0.7 }
+      ]
+    },
+    {
+      "id": "04-os-smart",
+      "theme": "dark",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Android dan iOS modern sudah otomatis membersihkan RAM saat butuh ruang baru tanpa bantuan manualmu.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "05-rule-cta",
+      "theme": "dark",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Jadi cukup tutup paksa aplikasi yang macet saja, bukan semuanya. Simpan tips ini biar baterai makin awet!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.45 }
+      ]
+    }
+  ]
+}

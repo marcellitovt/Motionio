@@ -1,0 +1,479 @@
+{
+  "hasVoiceover": false,
+  "voiceoverFile": "audio/TipsSsdPenuhReel/voiceover.wav",
+  "bgmFile": "audio/bgm_default.wav",
+  "customAssets": [],
+  "totalDurationSec": 23.2,
+  "scenes": {
+    "01-hook": {
+      "startSec": 0.0,
+      "durationSec": 4.4,
+      "words": [
+        {
+          "word": "Laptop",
+          "startSec": 0.18,
+          "endSec": 0.367
+        },
+        {
+          "word": "yang",
+          "startSec": 0.399,
+          "endSec": 0.586
+        },
+        {
+          "word": "dulunya",
+          "startSec": 0.619,
+          "endSec": 0.805
+        },
+        {
+          "word": "ngebut",
+          "startSec": 0.838,
+          "endSec": 1.025
+        },
+        {
+          "word": "tiba-tiba",
+          "startSec": 1.058,
+          "endSec": 1.244
+        },
+        {
+          "word": "lemot",
+          "startSec": 1.277,
+          "endSec": 1.464
+        },
+        {
+          "word": "parah",
+          "startSec": 1.497,
+          "endSec": 1.683
+        },
+        {
+          "word": "saat",
+          "startSec": 1.716,
+          "endSec": 1.903
+        },
+        {
+          "word": "nyimpan",
+          "startSec": 1.936,
+          "endSec": 2.122
+        },
+        {
+          "word": "file",
+          "startSec": 2.155,
+          "endSec": 2.342
+        },
+        {
+          "word": "atau",
+          "startSec": 2.374,
+          "endSec": 2.561
+        },
+        {
+          "word": "buka",
+          "startSec": 2.594,
+          "endSec": 2.78
+        },
+        {
+          "word": "aplikasi?",
+          "startSec": 2.813,
+          "endSec": 3.0
+        },
+        {
+          "word": "Cek",
+          "startSec": 3.033,
+          "endSec": 3.219
+        },
+        {
+          "word": "sisa",
+          "startSec": 3.252,
+          "endSec": 3.439
+        },
+        {
+          "word": "kapasitas",
+          "startSec": 3.472,
+          "endSec": 3.658
+        },
+        {
+          "word": "SSD-mu",
+          "startSec": 3.691,
+          "endSec": 3.878
+        },
+        {
+          "word": "sekarang.",
+          "startSec": 3.911,
+          "endSec": 4.097
+        }
+      ]
+    },
+    "02-nand-grid": {
+      "startSec": 4.4,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Begitu",
+          "startSec": 0.18,
+          "endSec": 0.411
+        },
+        {
+          "word": "SSD",
+          "startSec": 0.452,
+          "endSec": 0.683
+        },
+        {
+          "word": "terisi",
+          "startSec": 0.724,
+          "endSec": 0.955
+        },
+        {
+          "word": "di",
+          "startSec": 0.996,
+          "endSec": 1.227
+        },
+        {
+          "word": "atas",
+          "startSec": 1.267,
+          "endSec": 1.499
+        },
+        {
+          "word": "sembilan",
+          "startSec": 1.539,
+          "endSec": 1.77
+        },
+        {
+          "word": "puluh",
+          "startSec": 1.811,
+          "endSec": 2.042
+        },
+        {
+          "word": "persen,",
+          "startSec": 2.083,
+          "endSec": 2.314
+        },
+        {
+          "word": "blok",
+          "startSec": 2.355,
+          "endSec": 2.586
+        },
+        {
+          "word": "kosong",
+          "startSec": 2.627,
+          "endSec": 2.858
+        },
+        {
+          "word": "tempat",
+          "startSec": 2.899,
+          "endSec": 3.13
+        },
+        {
+          "word": "menulis",
+          "startSec": 3.171,
+          "endSec": 3.402
+        },
+        {
+          "word": "data",
+          "startSec": 3.442,
+          "endSec": 3.674
+        },
+        {
+          "word": "baru",
+          "startSec": 3.714,
+          "endSec": 3.945
+        },
+        {
+          "word": "menyusut",
+          "startSec": 3.986,
+          "endSec": 4.217
+        },
+        {
+          "word": "tajam.",
+          "startSec": 4.258,
+          "endSec": 4.489
+        }
+      ]
+    },
+    "03-slc-collapse": {
+      "startSec": 9.2,
+      "durationSec": 5.0,
+      "words": [
+        {
+          "word": "Akibatnya",
+          "startSec": 0.18,
+          "endSec": 0.395
+        },
+        {
+          "word": "cache",
+          "startSec": 0.433,
+          "endSec": 0.648
+        },
+        {
+          "word": "cepat",
+          "startSec": 0.686,
+          "endSec": 0.9
+        },
+        {
+          "word": "SLC",
+          "startSec": 0.938,
+          "endSec": 1.153
+        },
+        {
+          "word": "habis",
+          "startSec": 1.191,
+          "endSec": 1.406
+        },
+        {
+          "word": "dan",
+          "startSec": 1.444,
+          "endSec": 1.659
+        },
+        {
+          "word": "kecepatan",
+          "startSec": 1.697,
+          "endSec": 1.912
+        },
+        {
+          "word": "tulis",
+          "startSec": 1.949,
+          "endSec": 2.164
+        },
+        {
+          "word": "SSD",
+          "startSec": 2.202,
+          "endSec": 2.417
+        },
+        {
+          "word": "bisa",
+          "startSec": 2.455,
+          "endSec": 2.67
+        },
+        {
+          "word": "anjlok",
+          "startSec": 2.708,
+          "endSec": 2.923
+        },
+        {
+          "word": "dari",
+          "startSec": 2.961,
+          "endSec": 3.175
+        },
+        {
+          "word": "ribuan",
+          "startSec": 3.213,
+          "endSec": 3.428
+        },
+        {
+          "word": "megabyte",
+          "startSec": 3.466,
+          "endSec": 3.681
+        },
+        {
+          "word": "menjadi",
+          "startSec": 3.719,
+          "endSec": 3.934
+        },
+        {
+          "word": "sepelan",
+          "startSec": 3.972,
+          "endSec": 4.187
+        },
+        {
+          "word": "flashdisk",
+          "startSec": 4.224,
+          "endSec": 4.439
+        },
+        {
+          "word": "tua.",
+          "startSec": 4.477,
+          "endSec": 4.692
+        }
+      ]
+    },
+    "04-wear-level": {
+      "startSec": 14.2,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Selain",
+          "startSec": 0.18,
+          "endSec": 0.376
+        },
+        {
+          "word": "lemot,",
+          "startSec": 0.411,
+          "endSec": 0.607
+        },
+        {
+          "word": "kontroler",
+          "startSec": 0.641,
+          "endSec": 0.837
+        },
+        {
+          "word": "harus",
+          "startSec": 0.872,
+          "endSec": 1.068
+        },
+        {
+          "word": "bekerja",
+          "startSec": 1.102,
+          "endSec": 1.298
+        },
+        {
+          "word": "ekstra",
+          "startSec": 1.333,
+          "endSec": 1.529
+        },
+        {
+          "word": "menghapus",
+          "startSec": 1.563,
+          "endSec": 1.759
+        },
+        {
+          "word": "ulang",
+          "startSec": 1.794,
+          "endSec": 1.99
+        },
+        {
+          "word": "blok",
+          "startSec": 2.024,
+          "endSec": 2.22
+        },
+        {
+          "word": "yang",
+          "startSec": 2.255,
+          "endSec": 2.451
+        },
+        {
+          "word": "sama",
+          "startSec": 2.486,
+          "endSec": 2.682
+        },
+        {
+          "word": "berulang",
+          "startSec": 2.716,
+          "endSec": 2.912
+        },
+        {
+          "word": "kali",
+          "startSec": 2.947,
+          "endSec": 3.143
+        },
+        {
+          "word": "sehingga",
+          "startSec": 3.177,
+          "endSec": 3.373
+        },
+        {
+          "word": "umur",
+          "startSec": 3.408,
+          "endSec": 3.604
+        },
+        {
+          "word": "chip",
+          "startSec": 3.638,
+          "endSec": 3.834
+        },
+        {
+          "word": "ikut",
+          "startSec": 3.869,
+          "endSec": 4.065
+        },
+        {
+          "word": "memendek.",
+          "startSec": 4.099,
+          "endSec": 4.295
+        }
+      ]
+    },
+    "05-headroom-cta": {
+      "startSec": 18.8,
+      "durationSec": 4.4,
+      "words": [
+        {
+          "word": "Aturan",
+          "startSec": 0.18,
+          "endSec": 0.367
+        },
+        {
+          "word": "emasnya:",
+          "startSec": 0.399,
+          "endSec": 0.586
+        },
+        {
+          "word": "selalu",
+          "startSec": 0.619,
+          "endSec": 0.805
+        },
+        {
+          "word": "sisakan",
+          "startSec": 0.838,
+          "endSec": 1.025
+        },
+        {
+          "word": "minimal",
+          "startSec": 1.058,
+          "endSec": 1.244
+        },
+        {
+          "word": "lima",
+          "startSec": 1.277,
+          "endSec": 1.464
+        },
+        {
+          "word": "belas",
+          "startSec": 1.497,
+          "endSec": 1.683
+        },
+        {
+          "word": "hingga",
+          "startSec": 1.716,
+          "endSec": 1.903
+        },
+        {
+          "word": "dua",
+          "startSec": 1.936,
+          "endSec": 2.122
+        },
+        {
+          "word": "puluh",
+          "startSec": 2.155,
+          "endSec": 2.342
+        },
+        {
+          "word": "persen",
+          "startSec": 2.374,
+          "endSec": 2.561
+        },
+        {
+          "word": "ruang",
+          "startSec": 2.594,
+          "endSec": 2.78
+        },
+        {
+          "word": "kosong",
+          "startSec": 2.813,
+          "endSec": 3.0
+        },
+        {
+          "word": "SSD",
+          "startSec": 3.033,
+          "endSec": 3.219
+        },
+        {
+          "word": "agar",
+          "startSec": 3.252,
+          "endSec": 3.439
+        },
+        {
+          "word": "performa",
+          "startSec": 3.472,
+          "endSec": 3.658
+        },
+        {
+          "word": "tetap",
+          "startSec": 3.691,
+          "endSec": 3.878
+        },
+        {
+          "word": "ngebut!",
+          "startSec": 3.911,
+          "endSec": 4.097
+        }
+      ]
+    }
+  }
+}

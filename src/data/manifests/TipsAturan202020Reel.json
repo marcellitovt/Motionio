@@ -1,0 +1,62 @@
+{
+  "title": "Tips Mata Segar Dengan Aturan 20-20-20",
+  "language": "id",
+  "voice": "id-ID-GadisNeural",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "cream",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Mata perih, berair, dan buram setelah berjam-jam menatap layar laptop? Pakai aturan dokter mata paling simpel: dua puluh, dua puluh, dua puluh!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "pop", "atProgress": 0.45 }
+      ]
+    },
+    {
+      "id": "02-eye-strain",
+      "theme": "cream",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Fokus ke layar jarak tiga puluh senti membuat otot siliaris mata terus menegang tanpa jeda istirahat.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "03-rule-20",
+      "theme": "cream",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Setiap dua puluh menit kerja, alihkan pandangan ke objek sejauh dua puluh kaki atau enam meter selama dua puluh detik penuh.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.2 },
+        { "type": "stamp", "atProgress": 0.65 }
+      ]
+    },
+    {
+      "id": "04-blink-meter",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Plus biasakan berkedip penuh lebih sering karena di depan layar kedipan mata turun drastis jadi lima kali per menit.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "05-habit-cta",
+      "theme": "cream",
+      "defaultDurationSec": 4.3,
+      "spokenText": "Pasang pengingat tiap dua puluh menit mulai hari ini supaya mata tetap nyaman sampai malam!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.45 }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "template": "sample5-mythbuster",
   "id": "05_id_mitos_minum_kopi",
   "title": "Mitos Minum Kopi Langsung Bangun Tidur",
-  "enabled": true,
+  "enabled": false,
   "language": "id",
   "voice": "id-ID-GadisNeural",
   "outputFilename": "id-mitos-minum-kopi.mp4",

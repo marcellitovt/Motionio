@@ -1,0 +1,61 @@
+{
+  "title": "Mitos Kamera HP Megapixel Besar Pasti Lebih Tajam",
+  "language": "id",
+  "voice": "id-ID-GadisNeural",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "cream",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Beli HP cuma lihat angka kamera seratus delapan megapixel? Hati-hati, resolusi raksasa bukan jaminan foto pasti tajam.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "stamp", "atProgress": 0.65 }
+      ]
+    },
+    {
+      "id": "02-sensor-size",
+      "theme": "cream",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Sensor fisik yang kecil tapi dijejali ratusan juta piksel membuat tiap piksel sempit dan miskin menangkap cahaya.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "03-photon-rain",
+      "theme": "cream",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Akibatnya pas malam hari atau indoor, hasil foto rentan berbintik dan blur dibanding sensor besar dua belas megapixel.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.4 }
+      ]
+    },
+    {
+      "id": "04-pixel-binning",
+      "theme": "cream",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Bahkan HP flagship pun menggabungkan empat sampai sembilan piksel kecil lewat pixel binning jadi dua belas megapixel agar terang.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.35 }
+      ]
+    },
+    {
+      "id": "05-checklist",
+      "theme": "cream",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Jadi kalau pilih kamera HP, cek ukuran sensor, bukaan lensa, dan stabilisasi OIS sebelum terpancing angka megapixel!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.5 }
+      ]
+    }
+  ]
+}

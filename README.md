@@ -4,11 +4,15 @@
 
 Programmatic vertical (`1080x1920 @ 30fps`) kinetic UI motion-graphics reels built with **Remotion v4** and rendered on **Google Colab** (with optional **Wan2GP** voiceover, sound effects, and media overrides synced via Google Drive).
 
-Includes three coded `1080x1920 @ 30fps` reels plus five data-driven batch templates (`Sample1Template` through `Sample5Template`):
+Includes **13 coded `1080x1920 @ 30fps` compositions** (3 core reels + 10 bespoke Bahasa Indonesia myth-busters & daily tips) plus five data-driven batch templates (`Sample1Template` through `Sample5Template`):
 - **`Sample2AiReposReel`** *(Sample-2 neo-brutalist listicle)* — *"9 AI GitHub Repos That Replace $7,000+/yr of Paid Tools"* (`ComfyUI`, `Wan2GP`, `Kokoro-82M`, `OpenCode`, `Ollama`, `Open WebUI`, `Remotion`, `Faster-Whisper`, `n8n`)
 - **`MotionioWorkflowReel`** *(Sample-1 teardown)* — *"Code Reels Instead of Keyframes"* (showcasing this exact Remotion + Kokoro + Whisper + Colab pipeline)
 - **`LocalAgentReel`** *(Sample-1 teardown)* — *"The $0 Local AI Coding Agent (`OpenCode + Ollama`)"*
-- **Data-Driven Queue Templates** — Drive `Sample1Template`, `Sample2Template`, `Sample3Template` (Dark Tactical HUD), `Sample4Template` (Blueprint Stick-Runner), and `Sample5Template` (Editorial Myth-Buster) directly from `queue/*.json` or `MyDrive/Motionio/queue/*.json` (supporting bilingual `en` / `id` voiceover & Whisper auto-routing across 8 enabled EN + ID queued reels)
+- **10 Bespoke Coded Bahasa Indonesia Reels (`src/scenes/id/`)**:
+  - Myth-Busters: `MitosTutupAppReel`, `MitosMegapixelReel`, `MitosIncognitoReel`, `MitosKurangTidurReel`, `MitosSikatGigiReel`
+  - Daily Tips: `TipsAturan202020Reel`, `TipsTidurCepatReel`, `TipsWifiLemotReel`, `TipsAturGaji503020Reel`, `TipsSsdPenuhReel`
+  - Tip: set `BATCH_COMPOSITIONS = "all_id"` in Colab to batch-render all 10 (`"all_coded"` renders all 13 coded compositions).
+- **Data-Driven Queue Templates** — Drive `Sample1Template` through `Sample5Template` directly from `queue/*.json` or `MyDrive/Motionio/queue/*.json` (supporting bilingual `en` / `id` voiceover & Whisper auto-routing)
 
 ---
 
@@ -89,8 +93,8 @@ Cell 1 mounts Google Drive and creates two folders under `DRIVE_WORK_DIR` (`/con
 | **`GITHUB_REPO_URL`** | `https://github.com/marcellitovt/Motionio.git` | HTTPS repo URL cloned into `/content/Motionio` in Cell 2 (or fetched/reset on re-runs). Uses `GITHUB_TOKEN` from Colab Secrets if present for private repos. |
 | **`BRANCH`** | `main` | Git branch checked out and synced to `origin/<BRANCH>` in Cell 2. |
 | **`RUN_MODE`** | `single` · `compositions_batch` · `json_queue` · `all` | Controls single vs. batch execution (`single` renders `COMPOSITION_ID` only; `compositions_batch` renders `BATCH_COMPOSITIONS`; `json_queue` runs repo + Drive `.json` jobs; `all` combines both). |
-| **`COMPOSITION_ID`** | `Sample2AiReposReel` · `MotionioWorkflowReel` · `LocalAgentReel` | Coded Remotion composition to render when `RUN_MODE = "single"`. Ignored in batch modes. |
-| **`BATCH_COMPOSITIONS`** | `Sample2AiReposReel,MotionioWorkflowReel` | Comma-separated coded composition IDs rendered when `RUN_MODE` is `"compositions_batch"` or `"all"`. |
+| **`COMPOSITION_ID`** | 13 coded IDs (`Sample2AiReposReel` · `MitosTutupAppReel` · `TipsSsdPenuhReel` · …) | Coded Remotion composition to render when `RUN_MODE = "single"`. Ignored in batch modes. |
+| **`BATCH_COMPOSITIONS`** | `all_id` *(default)* · `all_coded` · comma list | Coded compositions rendered when `RUN_MODE` is `"compositions_batch"` or `"all"`. `all_id` runs all 10 Bahasa Indonesia coded reels; `all_coded` runs all 13 coded reels. |
 | **`FORCE_RERENDER`** | `False` *(unchecked)* | Batch resume switch. When `False`, jobs whose `.mp4` already exists in `DRIVE_WORK_DIR/renders/` are skipped automatically; check (`True`) to re-render existing outputs. |
 | **`DRIVE_WORK_DIR`** | `/content/drive/MyDrive/Motionio` | Root Google Drive folder mounted in Cell 1; auto-creates `assets/`, `queue/`, and `renders/`. |
 | **`TTS_FALLBACK`** | `auto` · `kokoro` · `piper` · `edge` · `gtts` · `skip` | Voiceover engine when no Drive audio override exists. `auto` cascades `kokoro-onnx` ➔ `piper-tts` ➔ `edge-tts` ➔ `gTTS`; `skip` renders without voiceover using baseline scene durations. |

@@ -1,0 +1,62 @@
+{
+  "title": "Tips Jangan Isi SSD Laptop Sampai Penuh 100 Persen",
+  "language": "id",
+  "voice": "id-ID-GadisNeural",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "dark",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Laptop yang dulunya ngebut tiba-tiba lemot parah saat nyimpan file atau buka aplikasi? Cek sisa kapasitas SSD-mu sekarang.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "stamp", "atProgress": 0.65 }
+      ]
+    },
+    {
+      "id": "02-nand-grid",
+      "theme": "dark",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Begitu SSD terisi di atas sembilan puluh persen, blok kosong tempat menulis data baru menyusut tajam.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "03-slc-collapse",
+      "theme": "dark",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Akibatnya cache cepat SLC habis dan kecepatan tulis SSD bisa anjlok dari ribuan megabyte menjadi sepelan flashdisk tua.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.3 },
+        { "type": "stamp", "atProgress": 0.68 }
+      ]
+    },
+    {
+      "id": "04-wear-level",
+      "theme": "dark",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Selain lemot, kontroler harus bekerja ekstra menghapus ulang blok yang sama berulang kali sehingga umur chip ikut memendek.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "05-headroom-cta",
+      "theme": "dark",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Aturan emasnya: selalu sisakan minimal lima belas hingga dua puluh persen ruang kosong SSD agar performa tetap ngebut!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.45 }
+      ]
+    }
+  ]
+}

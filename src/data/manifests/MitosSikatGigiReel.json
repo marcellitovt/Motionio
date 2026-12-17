@@ -1,0 +1,61 @@
+{
+  "title": "Mitos Langsung Sikat Gigi Habis Makan",
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "cream",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Langsung lari sikat gigi lima menit setelah makan siang atau minum kopi? Hati-hati, kebiasaan baik itu justru bisa mengikis enamel gigi!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "stamp", "atProgress": 0.65 }
+      ]
+    },
+    {
+      "id": "02-ph-drop",
+      "theme": "cream",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Setelah makan makanan manis atau asam, kadar pH mulut turun drastis menjadi asam selama sekitar dua puluh menit.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "03-soft-enamel",
+      "theme": "cream",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Asam ini melunakkan lapisan pelindung enamel sementara. Kalau langsung disikat, bulu sikat justru menggosok mineral gigimu sampai tipis.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "stamp", "atProgress": 0.5 }
+      ]
+    },
+    {
+      "id": "04-wait-30m",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Tunggu minimal tiga puluh menit agar air liur menetralkan asam kembali ke pH normal sebelum menyikat gigi.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.4 }
+      ]
+    },
+    {
+      "id": "05-rinse-cta",
+      "theme": "cream",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Sambil menunggu, cukup kumur air putih bersih saja biar sisa makanan hilang aman. Simpan tips kesehatan gigi ini!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.45 }
+      ]
+    }
+  ]
+}

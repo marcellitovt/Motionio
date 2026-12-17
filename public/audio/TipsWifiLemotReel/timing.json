@@ -1,0 +1,509 @@
+{
+  "hasVoiceover": false,
+  "voiceoverFile": "audio/TipsWifiLemotReel/voiceover.wav",
+  "bgmFile": "audio/bgm_default.wav",
+  "customAssets": [],
+  "totalDurationSec": 23.2,
+  "scenes": {
+    "01-hook": {
+      "startSec": 0.0,
+      "durationSec": 4.4,
+      "words": [
+        {
+          "word": "Wi-Fi",
+          "startSec": 0.18,
+          "endSec": 0.357
+        },
+        {
+          "word": "rumah",
+          "startSec": 0.388,
+          "endSec": 0.565
+        },
+        {
+          "word": "lemot",
+          "startSec": 0.596,
+          "endSec": 0.772
+        },
+        {
+          "word": "di",
+          "startSec": 0.804,
+          "endSec": 0.98
+        },
+        {
+          "word": "kamar",
+          "startSec": 1.012,
+          "endSec": 1.188
+        },
+        {
+          "word": "padahal",
+          "startSec": 1.219,
+          "endSec": 1.396
+        },
+        {
+          "word": "bayar",
+          "startSec": 1.427,
+          "endSec": 1.604
+        },
+        {
+          "word": "paket",
+          "startSec": 1.635,
+          "endSec": 1.812
+        },
+        {
+          "word": "internet",
+          "startSec": 1.843,
+          "endSec": 2.02
+        },
+        {
+          "word": "kencang?",
+          "startSec": 2.051,
+          "endSec": 2.228
+        },
+        {
+          "word": "Jangan",
+          "startSec": 2.259,
+          "endSec": 2.436
+        },
+        {
+          "word": "langsung",
+          "startSec": 2.467,
+          "endSec": 2.644
+        },
+        {
+          "word": "salahkan",
+          "startSec": 2.675,
+          "endSec": 2.851
+        },
+        {
+          "word": "provider",
+          "startSec": 2.883,
+          "endSec": 3.059
+        },
+        {
+          "word": "sebelum",
+          "startSec": 3.091,
+          "endSec": 3.267
+        },
+        {
+          "word": "cek",
+          "startSec": 3.298,
+          "endSec": 3.475
+        },
+        {
+          "word": "tiga",
+          "startSec": 3.506,
+          "endSec": 3.683
+        },
+        {
+          "word": "hal",
+          "startSec": 3.714,
+          "endSec": 3.891
+        },
+        {
+          "word": "ini!",
+          "startSec": 3.922,
+          "endSec": 4.099
+        }
+      ]
+    },
+    "02-dead-zone": {
+      "startSec": 4.4,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Pertama,",
+          "startSec": 0.18,
+          "endSec": 0.397
+        },
+        {
+          "word": "jauhkan",
+          "startSec": 0.436,
+          "endSec": 0.653
+        },
+        {
+          "word": "router",
+          "startSec": 0.692,
+          "endSec": 0.909
+        },
+        {
+          "word": "dari",
+          "startSec": 0.948,
+          "endSec": 1.165
+        },
+        {
+          "word": "lantai,",
+          "startSec": 1.204,
+          "endSec": 1.421
+        },
+        {
+          "word": "sudut",
+          "startSec": 1.459,
+          "endSec": 1.677
+        },
+        {
+          "word": "tembok",
+          "startSec": 1.715,
+          "endSec": 1.933
+        },
+        {
+          "word": "tebal,",
+          "startSec": 1.971,
+          "endSec": 2.189
+        },
+        {
+          "word": "atau",
+          "startSec": 2.227,
+          "endSec": 2.445
+        },
+        {
+          "word": "belakang",
+          "startSec": 2.483,
+          "endSec": 2.7
+        },
+        {
+          "word": "TV",
+          "startSec": 2.739,
+          "endSec": 2.956
+        },
+        {
+          "word": "agar",
+          "startSec": 2.995,
+          "endSec": 3.212
+        },
+        {
+          "word": "gelombang",
+          "startSec": 3.251,
+          "endSec": 3.468
+        },
+        {
+          "word": "radio",
+          "startSec": 3.506,
+          "endSec": 3.724
+        },
+        {
+          "word": "tidak",
+          "startSec": 3.762,
+          "endSec": 3.98
+        },
+        {
+          "word": "terhalang",
+          "startSec": 4.018,
+          "endSec": 4.236
+        },
+        {
+          "word": "beton.",
+          "startSec": 4.274,
+          "endSec": 4.492
+        }
+      ]
+    },
+    "03-band-split": {
+      "startSec": 9.2,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Kedua,",
+          "startSec": 0.18,
+          "endSec": 0.356
+        },
+        {
+          "word": "sambungkan",
+          "startSec": 0.387,
+          "endSec": 0.563
+        },
+        {
+          "word": "HP",
+          "startSec": 0.594,
+          "endSec": 0.77
+        },
+        {
+          "word": "dan",
+          "startSec": 0.801,
+          "endSec": 0.978
+        },
+        {
+          "word": "laptop",
+          "startSec": 1.009,
+          "endSec": 1.185
+        },
+        {
+          "word": "di",
+          "startSec": 1.216,
+          "endSec": 1.392
+        },
+        {
+          "word": "jarak",
+          "startSec": 1.423,
+          "endSec": 1.599
+        },
+        {
+          "word": "dekat",
+          "startSec": 1.63,
+          "endSec": 1.806
+        },
+        {
+          "word": "ke",
+          "startSec": 1.837,
+          "endSec": 2.013
+        },
+        {
+          "word": "Wi-Fi",
+          "startSec": 2.044,
+          "endSec": 2.22
+        },
+        {
+          "word": "lima",
+          "startSec": 2.251,
+          "endSec": 2.427
+        },
+        {
+          "word": "gigahertz",
+          "startSec": 2.459,
+          "endSec": 2.635
+        },
+        {
+          "word": "yang",
+          "startSec": 2.666,
+          "endSec": 2.842
+        },
+        {
+          "word": "jauh",
+          "startSec": 2.873,
+          "endSec": 3.049
+        },
+        {
+          "word": "lebih",
+          "startSec": 3.08,
+          "endSec": 3.256
+        },
+        {
+          "word": "ngebut",
+          "startSec": 3.287,
+          "endSec": 3.463
+        },
+        {
+          "word": "dibanding",
+          "startSec": 3.494,
+          "endSec": 3.67
+        },
+        {
+          "word": "dua",
+          "startSec": 3.701,
+          "endSec": 3.878
+        },
+        {
+          "word": "koma",
+          "startSec": 3.909,
+          "endSec": 4.085
+        },
+        {
+          "word": "empat",
+          "startSec": 4.116,
+          "endSec": 4.292
+        },
+        {
+          "word": "gigahertz.",
+          "startSec": 4.323,
+          "endSec": 4.499
+        }
+      ]
+    },
+    "04-channel-crowd": {
+      "startSec": 14.0,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Ketiga,",
+          "startSec": 0.18,
+          "endSec": 0.365
+        },
+        {
+          "word": "untuk",
+          "startSec": 0.397,
+          "endSec": 0.582
+        },
+        {
+          "word": "sinyal",
+          "startSec": 0.615,
+          "endSec": 0.8
+        },
+        {
+          "word": "dua",
+          "startSec": 0.832,
+          "endSec": 1.017
+        },
+        {
+          "word": "koma",
+          "startSec": 1.05,
+          "endSec": 1.235
+        },
+        {
+          "word": "empat",
+          "startSec": 1.267,
+          "endSec": 1.452
+        },
+        {
+          "word": "gigahertz,",
+          "startSec": 1.485,
+          "endSec": 1.67
+        },
+        {
+          "word": "pindah",
+          "startSec": 1.702,
+          "endSec": 1.887
+        },
+        {
+          "word": "channel",
+          "startSec": 1.92,
+          "endSec": 2.105
+        },
+        {
+          "word": "ke",
+          "startSec": 2.137,
+          "endSec": 2.322
+        },
+        {
+          "word": "satu,",
+          "startSec": 2.355,
+          "endSec": 2.54
+        },
+        {
+          "word": "enam,",
+          "startSec": 2.572,
+          "endSec": 2.757
+        },
+        {
+          "word": "atau",
+          "startSec": 2.79,
+          "endSec": 2.975
+        },
+        {
+          "word": "sebelas",
+          "startSec": 3.007,
+          "endSec": 3.192
+        },
+        {
+          "word": "agar",
+          "startSec": 3.225,
+          "endSec": 3.41
+        },
+        {
+          "word": "tidak",
+          "startSec": 3.442,
+          "endSec": 3.627
+        },
+        {
+          "word": "bentrok",
+          "startSec": 3.66,
+          "endSec": 3.845
+        },
+        {
+          "word": "dengan",
+          "startSec": 3.877,
+          "endSec": 4.062
+        },
+        {
+          "word": "Wi-Fi",
+          "startSec": 4.095,
+          "endSec": 4.28
+        },
+        {
+          "word": "tetangga.",
+          "startSec": 4.312,
+          "endSec": 4.497
+        }
+      ]
+    },
+    "05-3step-cta": {
+      "startSec": 18.8,
+      "durationSec": 4.4,
+      "words": [
+        {
+          "word": "Cukup",
+          "startSec": 0.18,
+          "endSec": 0.378
+        },
+        {
+          "word": "tiga",
+          "startSec": 0.412,
+          "endSec": 0.61
+        },
+        {
+          "word": "langkah",
+          "startSec": 0.645,
+          "endSec": 0.842
+        },
+        {
+          "word": "gratis",
+          "startSec": 0.877,
+          "endSec": 1.075
+        },
+        {
+          "word": "ini",
+          "startSec": 1.109,
+          "endSec": 1.307
+        },
+        {
+          "word": "sinyal",
+          "startSec": 1.342,
+          "endSec": 1.539
+        },
+        {
+          "word": "langsung",
+          "startSec": 1.574,
+          "endSec": 1.772
+        },
+        {
+          "word": "stabil",
+          "startSec": 1.806,
+          "endSec": 2.004
+        },
+        {
+          "word": "buat",
+          "startSec": 2.039,
+          "endSec": 2.236
+        },
+        {
+          "word": "kerja",
+          "startSec": 2.271,
+          "endSec": 2.469
+        },
+        {
+          "word": "dan",
+          "startSec": 2.504,
+          "endSec": 2.701
+        },
+        {
+          "word": "streaming.",
+          "startSec": 2.736,
+          "endSec": 2.933
+        },
+        {
+          "word": "Simpan",
+          "startSec": 2.968,
+          "endSec": 3.166
+        },
+        {
+          "word": "videonya",
+          "startSec": 3.201,
+          "endSec": 3.398
+        },
+        {
+          "word": "biar",
+          "startSec": 3.433,
+          "endSec": 3.63
+        },
+        {
+          "word": "gampang",
+          "startSec": 3.665,
+          "endSec": 3.863
+        },
+        {
+          "word": "dicoba!",
+          "startSec": 3.898,
+          "endSec": 4.095
+        }
+      ]
+    }
+  }
+}

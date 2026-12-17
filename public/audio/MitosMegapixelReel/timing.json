@@ -1,0 +1,479 @@
+{
+  "hasVoiceover": false,
+  "voiceoverFile": "audio/MitosMegapixelReel/voiceover.wav",
+  "bgmFile": "audio/bgm_default.wav",
+  "customAssets": [],
+  "totalDurationSec": 23.4,
+  "scenes": {
+    "01-hook": {
+      "startSec": 0.0,
+      "durationSec": 4.5,
+      "words": [
+        {
+          "word": "Beli",
+          "startSec": 0.18,
+          "endSec": 0.382
+        },
+        {
+          "word": "HP",
+          "startSec": 0.418,
+          "endSec": 0.621
+        },
+        {
+          "word": "cuma",
+          "startSec": 0.656,
+          "endSec": 0.859
+        },
+        {
+          "word": "lihat",
+          "startSec": 0.895,
+          "endSec": 1.097
+        },
+        {
+          "word": "angka",
+          "startSec": 1.133,
+          "endSec": 1.335
+        },
+        {
+          "word": "kamera",
+          "startSec": 1.371,
+          "endSec": 1.574
+        },
+        {
+          "word": "seratus",
+          "startSec": 1.609,
+          "endSec": 1.812
+        },
+        {
+          "word": "delapan",
+          "startSec": 1.848,
+          "endSec": 2.05
+        },
+        {
+          "word": "megapixel?",
+          "startSec": 2.086,
+          "endSec": 2.288
+        },
+        {
+          "word": "Hati-hati,",
+          "startSec": 2.324,
+          "endSec": 2.527
+        },
+        {
+          "word": "resolusi",
+          "startSec": 2.562,
+          "endSec": 2.765
+        },
+        {
+          "word": "raksasa",
+          "startSec": 2.801,
+          "endSec": 3.003
+        },
+        {
+          "word": "bukan",
+          "startSec": 3.039,
+          "endSec": 3.241
+        },
+        {
+          "word": "jaminan",
+          "startSec": 3.277,
+          "endSec": 3.48
+        },
+        {
+          "word": "foto",
+          "startSec": 3.515,
+          "endSec": 3.718
+        },
+        {
+          "word": "pasti",
+          "startSec": 3.754,
+          "endSec": 3.956
+        },
+        {
+          "word": "tajam.",
+          "startSec": 3.992,
+          "endSec": 4.194
+        }
+      ]
+    },
+    "02-sensor-size": {
+      "startSec": 4.5,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Sensor",
+          "startSec": 0.18,
+          "endSec": 0.397
+        },
+        {
+          "word": "fisik",
+          "startSec": 0.436,
+          "endSec": 0.653
+        },
+        {
+          "word": "yang",
+          "startSec": 0.692,
+          "endSec": 0.909
+        },
+        {
+          "word": "kecil",
+          "startSec": 0.948,
+          "endSec": 1.165
+        },
+        {
+          "word": "tapi",
+          "startSec": 1.204,
+          "endSec": 1.421
+        },
+        {
+          "word": "dijejali",
+          "startSec": 1.459,
+          "endSec": 1.677
+        },
+        {
+          "word": "ratusan",
+          "startSec": 1.715,
+          "endSec": 1.933
+        },
+        {
+          "word": "juta",
+          "startSec": 1.971,
+          "endSec": 2.189
+        },
+        {
+          "word": "piksel",
+          "startSec": 2.227,
+          "endSec": 2.445
+        },
+        {
+          "word": "membuat",
+          "startSec": 2.483,
+          "endSec": 2.7
+        },
+        {
+          "word": "tiap",
+          "startSec": 2.739,
+          "endSec": 2.956
+        },
+        {
+          "word": "piksel",
+          "startSec": 2.995,
+          "endSec": 3.212
+        },
+        {
+          "word": "sempit",
+          "startSec": 3.251,
+          "endSec": 3.468
+        },
+        {
+          "word": "dan",
+          "startSec": 3.506,
+          "endSec": 3.724
+        },
+        {
+          "word": "miskin",
+          "startSec": 3.762,
+          "endSec": 3.98
+        },
+        {
+          "word": "menangkap",
+          "startSec": 4.018,
+          "endSec": 4.236
+        },
+        {
+          "word": "cahaya.",
+          "startSec": 4.274,
+          "endSec": 4.492
+        }
+      ]
+    },
+    "03-photon-rain": {
+      "startSec": 9.3,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Akibatnya",
+          "startSec": 0.18,
+          "endSec": 0.385
+        },
+        {
+          "word": "pas",
+          "startSec": 0.422,
+          "endSec": 0.627
+        },
+        {
+          "word": "malam",
+          "startSec": 0.663,
+          "endSec": 0.869
+        },
+        {
+          "word": "hari",
+          "startSec": 0.905,
+          "endSec": 1.11
+        },
+        {
+          "word": "atau",
+          "startSec": 1.147,
+          "endSec": 1.352
+        },
+        {
+          "word": "indoor,",
+          "startSec": 1.388,
+          "endSec": 1.594
+        },
+        {
+          "word": "hasil",
+          "startSec": 1.63,
+          "endSec": 1.835
+        },
+        {
+          "word": "foto",
+          "startSec": 1.872,
+          "endSec": 2.077
+        },
+        {
+          "word": "rentan",
+          "startSec": 2.113,
+          "endSec": 2.319
+        },
+        {
+          "word": "berbintik",
+          "startSec": 2.355,
+          "endSec": 2.56
+        },
+        {
+          "word": "dan",
+          "startSec": 2.597,
+          "endSec": 2.802
+        },
+        {
+          "word": "blur",
+          "startSec": 2.838,
+          "endSec": 3.044
+        },
+        {
+          "word": "dibanding",
+          "startSec": 3.08,
+          "endSec": 3.285
+        },
+        {
+          "word": "sensor",
+          "startSec": 3.322,
+          "endSec": 3.527
+        },
+        {
+          "word": "besar",
+          "startSec": 3.563,
+          "endSec": 3.769
+        },
+        {
+          "word": "dua",
+          "startSec": 3.805,
+          "endSec": 4.01
+        },
+        {
+          "word": "belas",
+          "startSec": 4.047,
+          "endSec": 4.252
+        },
+        {
+          "word": "megapixel.",
+          "startSec": 4.288,
+          "endSec": 4.494
+        }
+      ]
+    },
+    "04-pixel-binning": {
+      "startSec": 14.1,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Bahkan",
+          "startSec": 0.18,
+          "endSec": 0.375
+        },
+        {
+          "word": "HP",
+          "startSec": 0.409,
+          "endSec": 0.604
+        },
+        {
+          "word": "flagship",
+          "startSec": 0.638,
+          "endSec": 0.833
+        },
+        {
+          "word": "pun",
+          "startSec": 0.867,
+          "endSec": 1.061
+        },
+        {
+          "word": "menggabungkan",
+          "startSec": 1.096,
+          "endSec": 1.29
+        },
+        {
+          "word": "empat",
+          "startSec": 1.325,
+          "endSec": 1.519
+        },
+        {
+          "word": "sampai",
+          "startSec": 1.554,
+          "endSec": 1.748
+        },
+        {
+          "word": "sembilan",
+          "startSec": 1.783,
+          "endSec": 1.977
+        },
+        {
+          "word": "piksel",
+          "startSec": 2.012,
+          "endSec": 2.206
+        },
+        {
+          "word": "kecil",
+          "startSec": 2.241,
+          "endSec": 2.435
+        },
+        {
+          "word": "lewat",
+          "startSec": 2.469,
+          "endSec": 2.664
+        },
+        {
+          "word": "pixel",
+          "startSec": 2.698,
+          "endSec": 2.893
+        },
+        {
+          "word": "binning",
+          "startSec": 2.927,
+          "endSec": 3.122
+        },
+        {
+          "word": "jadi",
+          "startSec": 3.156,
+          "endSec": 3.351
+        },
+        {
+          "word": "dua",
+          "startSec": 3.385,
+          "endSec": 3.58
+        },
+        {
+          "word": "belas",
+          "startSec": 3.614,
+          "endSec": 3.809
+        },
+        {
+          "word": "megapixel",
+          "startSec": 3.843,
+          "endSec": 4.038
+        },
+        {
+          "word": "agar",
+          "startSec": 4.072,
+          "endSec": 4.267
+        },
+        {
+          "word": "terang.",
+          "startSec": 4.301,
+          "endSec": 4.496
+        }
+      ]
+    },
+    "05-checklist": {
+      "startSec": 18.9,
+      "durationSec": 4.5,
+      "words": [
+        {
+          "word": "Jadi",
+          "startSec": 0.18,
+          "endSec": 0.382
+        },
+        {
+          "word": "kalau",
+          "startSec": 0.418,
+          "endSec": 0.621
+        },
+        {
+          "word": "pilih",
+          "startSec": 0.656,
+          "endSec": 0.859
+        },
+        {
+          "word": "kamera",
+          "startSec": 0.895,
+          "endSec": 1.097
+        },
+        {
+          "word": "HP,",
+          "startSec": 1.133,
+          "endSec": 1.335
+        },
+        {
+          "word": "cek",
+          "startSec": 1.371,
+          "endSec": 1.574
+        },
+        {
+          "word": "ukuran",
+          "startSec": 1.609,
+          "endSec": 1.812
+        },
+        {
+          "word": "sensor,",
+          "startSec": 1.848,
+          "endSec": 2.05
+        },
+        {
+          "word": "bukaan",
+          "startSec": 2.086,
+          "endSec": 2.288
+        },
+        {
+          "word": "lensa,",
+          "startSec": 2.324,
+          "endSec": 2.527
+        },
+        {
+          "word": "dan",
+          "startSec": 2.562,
+          "endSec": 2.765
+        },
+        {
+          "word": "stabilisasi",
+          "startSec": 2.801,
+          "endSec": 3.003
+        },
+        {
+          "word": "OIS",
+          "startSec": 3.039,
+          "endSec": 3.241
+        },
+        {
+          "word": "sebelum",
+          "startSec": 3.277,
+          "endSec": 3.48
+        },
+        {
+          "word": "terpancing",
+          "startSec": 3.515,
+          "endSec": 3.718
+        },
+        {
+          "word": "angka",
+          "startSec": 3.754,
+          "endSec": 3.956
+        },
+        {
+          "word": "megapixel!",
+          "startSec": 3.992,
+          "endSec": 4.194
+        }
+      ]
+    }
+  }
+}

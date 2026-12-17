@@ -1,0 +1,61 @@
+{
+  "title": "Mitos Mode Incognito Bikin Browsing Rahasia Total",
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "dark",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Mengira mode Incognito bikin aktivitas internetmu hilang tanpa jejak dari siapa pun? Itu mitos berbahaya.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "stamp", "atProgress": 0.65 }
+      ]
+    },
+    {
+      "id": "02-packet-trace",
+      "theme": "dark",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Incognito cuma menghapus riwayat dan cookies di HP atau laptopmu sendiri setelah jendela ditutup.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "type", "atProgress": 0.2 }
+      ]
+    },
+    {
+      "id": "03-who-sees",
+      "theme": "dark",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Admin Wi-Fi kantor, penyedia internet, dan website yang kamu buka masih tetap melihat alamat IP serta domain tujuan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "stamp", "atProgress": 0.55 }
+      ]
+    },
+    {
+      "id": "04-real-privacy",
+      "theme": "dark",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Untuk privasi nyata di Wi-Fi publik, aktifkan DNS terenkripsi dan gunakan VPN tepercaya agar trafik tidak terbaca.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "05-cta",
+      "theme": "dark",
+      "defaultDurationSec": 4.2,
+      "spokenText": "Ingat, Incognito aman dari teman pinjam HP, bukan dari jaringan! Bagikan fakta penting ini.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.5 }
+      ]
+    }
+  ]
+}

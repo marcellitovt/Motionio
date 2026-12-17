@@ -30,6 +30,16 @@ import { Sample1TemplateScene } from './scenes/templates/Sample1TemplateScenes';
 import { Sample3TemplateScene } from './scenes/templates/Sample3TemplateScenes';
 import { Sample4TemplateScene } from './scenes/templates/Sample4TemplateScenes';
 import { Sample5TemplateScene } from './scenes/templates/Sample5TemplateScenes';
+import { MITOS_INCOGNITO_SCENES } from './scenes/id/mitos-incognito';
+import { MITOS_KURANG_TIDUR_SCENES } from './scenes/id/mitos-kurang-tidur';
+import { MITOS_MEGAPIXEL_SCENES } from './scenes/id/mitos-megapixel';
+import { MITOS_SIKAT_GIGI_SCENES } from './scenes/id/mitos-sikat-gigi';
+import { MITOS_TUTUP_APP_SCENES } from './scenes/id/mitos-tutup-app';
+import { TIPS_ATUR_GAJI_SCENES } from './scenes/id/tips-gaji-503020';
+import { TIPS_ATURAN_202020_SCENES } from './scenes/id/tips-20-20-20';
+import { TIPS_SSD_PENUH_SCENES } from './scenes/id/tips-ssd-penuh';
+import { TIPS_TIDUR_CEPAT_SCENES } from './scenes/id/tips-tidur-cepat';
+import { TIPS_WIFI_LEMOT_SCENES } from './scenes/id/tips-wifi-lemot';
 import { WfScene01Hook } from './scenes/workflow/WfScene01Hook';
 import { WfScene02KeyframePain } from './scenes/workflow/WfScene02KeyframePain';
 import { WfScene03ReactReveal } from './scenes/workflow/WfScene03ReactReveal';
@@ -211,6 +221,30 @@ export const MotionioWorkflowVideo: React.FC<VideoCompositionProps> = (props) =>
     sceneComponents={WORKFLOW_SCENES}
   />
 );
+
+function makeReelVideo(
+  compositionId: CompositionId,
+  sceneComponents: Record<string, React.FC<SceneProps>>
+): React.FC<VideoCompositionProps> {
+  return (props) => (
+    <ReelVideo
+      {...props}
+      compositionId={compositionId}
+      sceneComponents={sceneComponents}
+    />
+  );
+}
+
+export const MitosTutupAppVideo = makeReelVideo('MitosTutupAppReel', MITOS_TUTUP_APP_SCENES);
+export const MitosMegapixelVideo = makeReelVideo('MitosMegapixelReel', MITOS_MEGAPIXEL_SCENES);
+export const MitosIncognitoVideo = makeReelVideo('MitosIncognitoReel', MITOS_INCOGNITO_SCENES);
+export const MitosKurangTidurVideo = makeReelVideo('MitosKurangTidurReel', MITOS_KURANG_TIDUR_SCENES);
+export const MitosSikatGigiVideo = makeReelVideo('MitosSikatGigiReel', MITOS_SIKAT_GIGI_SCENES);
+export const TipsAturan202020Video = makeReelVideo('TipsAturan202020Reel', TIPS_ATURAN_202020_SCENES);
+export const TipsTidurCepatVideo = makeReelVideo('TipsTidurCepatReel', TIPS_TIDUR_CEPAT_SCENES);
+export const TipsWifiLemotVideo = makeReelVideo('TipsWifiLemotReel', TIPS_WIFI_LEMOT_SCENES);
+export const TipsAturGaji503020Video = makeReelVideo('TipsAturGaji503020Reel', TIPS_ATUR_GAJI_SCENES);
+export const TipsSsdPenuhVideo = makeReelVideo('TipsSsdPenuhReel', TIPS_SSD_PENUH_SCENES);
 
 export const Sample2TemplateVideo: React.FC<TemplateRuntimeProps> = (props) => {
   const runtime = resolveRuntimeManifestAndTiming(props, 'sample2-listicle');

@@ -1,0 +1,61 @@
+{
+  "title": "Tips Teknik Napas 4-7-8 Biar Tidur Cepat",
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "dark",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Sudah rebahan tapi pikiran malah lari ke mana-mana sampai jam dua pagi? Coba teknik napas empat, tujuh, delapan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "pop", "atProgress": 0.45 }
+      ]
+    },
+    {
+      "id": "02-sympathetic-stress",
+      "theme": "dark",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Saat stres atau overthinking, sistem saraf simpatik menjaga detak jantung tinggi sehingga otak gagal masuk mode tidur.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.28 }
+      ]
+    },
+    {
+      "id": "03-breath-478",
+      "theme": "dark",
+      "defaultDurationSec": 5.4,
+      "spokenText": "Caranya simpel: tarik napas lewat hidung empat detik, tahan tujuh detik, lalu hembuskan pelan lewat mulut delapan detik.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "04-bpm-drop",
+      "theme": "dark",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Hembusan napas panjang merangsang saraf vagus sehingga detak jantung perlahan melambat dan otot mulai rileks alami.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.35 }
+      ]
+    },
+    {
+      "id": "05-cycle-cta",
+      "theme": "dark",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Ulangi empat siklus saja tiap malam di tempat tidur yang gelap. Save tips ini buat dipakai malam ini!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.45 }
+      ]
+    }
+  ]
+}

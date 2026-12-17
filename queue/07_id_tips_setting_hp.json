@@ -2,7 +2,7 @@
   "template": "sample3-hud",
   "id": "07_id_tips_setting_hp",
   "title": "3 Setting HP Wajib Ubah Biar Hemat Baterai & Kuota",
-  "enabled": true,
+  "enabled": false,
   "language": "id",
   "voice": "id-ID-GadisNeural",
   "outputFilename": "id-tips-setting-hp.mp4",

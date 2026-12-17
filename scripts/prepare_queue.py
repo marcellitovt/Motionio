@@ -212,6 +212,42 @@ def stream_sync(cmd: list[str]) -> None:
         raise RuntimeError(f"Audio sync exited with code {rc}: {' '.join(cmd)}")
 
 
+ALL_ID_COMPOSITIONS: list[str] = [
+    "MitosTutupAppReel",
+    "MitosMegapixelReel",
+    "MitosIncognitoReel",
+    "MitosKurangTidurReel",
+    "MitosSikatGigiReel",
+    "TipsAturan202020Reel",
+    "TipsTidurCepatReel",
+    "TipsWifiLemotReel",
+    "TipsAturGaji503020Reel",
+    "TipsSsdPenuhReel",
+]
+
+ALL_CODED_COMPOSITIONS: list[str] = [
+    "Sample2AiReposReel",
+    "MotionioWorkflowReel",
+    "LocalAgentReel",
+    *ALL_ID_COMPOSITIONS,
+]
+
+
+def expand_compositions_arg(raw_arg: str) -> list[str]:
+    expanded: list[str] = []
+    for token in raw_arg.split(","):
+        tok = token.strip()
+        if not tok:
+            continue
+        if tok == "all_id":
+            expanded.extend(ALL_ID_COMPOSITIONS)
+        elif tok == "all_coded":
+            expanded.extend(ALL_CODED_COMPOSITIONS)
+        else:
+            expanded.append(tok)
+    return expanded
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -254,7 +290,7 @@ def main() -> None:
 
     if args.mode in ("single", "compositions_batch", "all"):
         seen_comp: set[str] = set()
-        raw_comps = [c.strip() for c in args.compositions.split(",") if c.strip()]
+        raw_comps = expand_compositions_arg(args.compositions)
         if args.mode == "single" and raw_comps:
             raw_comps = raw_comps[:1]
         for comp_id in raw_comps:
@@ -264,6 +300,11 @@ def main() -> None:
             if only_filter and comp_id not in only_filter:
                 continue
             manifest_file = MANIFESTS_DIR / f"{comp_id}.json"
+            manifest_meta = (
+                json.loads(manifest_file.read_text(encoding="utf-8"))
+                if manifest_file.exists()
+                else {}
+            )
             discovered.append(
                 {
                     "jobId": comp_id,
@@ -273,6 +314,7 @@ def main() -> None:
                     "outputFilename": f"{comp_id}.mp4",
                     "source": "repo:coded",
                     "manifestPath": str(manifest_file),
+                    "rawData": manifest_meta,
                     "enabled": manifest_file.exists(),
                     "preError": None if manifest_file.exists() else f"Missing manifest {manifest_file}",
                 }

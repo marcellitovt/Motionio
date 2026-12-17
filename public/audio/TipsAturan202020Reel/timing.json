@@ -1,0 +1,504 @@
+{
+  "hasVoiceover": false,
+  "voiceoverFile": "audio/TipsAturan202020Reel/voiceover.wav",
+  "bgmFile": "audio/bgm_default.wav",
+  "customAssets": [],
+  "totalDurationSec": 23.1,
+  "scenes": {
+    "01-hook": {
+      "startSec": 0.0,
+      "durationSec": 4.4,
+      "words": [
+        {
+          "word": "Mata",
+          "startSec": 0.18,
+          "endSec": 0.333
+        },
+        {
+          "word": "perih,",
+          "startSec": 0.36,
+          "endSec": 0.512
+        },
+        {
+          "word": "berair,",
+          "startSec": 0.539,
+          "endSec": 0.692
+        },
+        {
+          "word": "dan",
+          "startSec": 0.719,
+          "endSec": 0.871
+        },
+        {
+          "word": "buram",
+          "startSec": 0.898,
+          "endSec": 1.051
+        },
+        {
+          "word": "setelah",
+          "startSec": 1.078,
+          "endSec": 1.23
+        },
+        {
+          "word": "berjam-jam",
+          "startSec": 1.257,
+          "endSec": 1.41
+        },
+        {
+          "word": "menatap",
+          "startSec": 1.437,
+          "endSec": 1.589
+        },
+        {
+          "word": "layar",
+          "startSec": 1.616,
+          "endSec": 1.769
+        },
+        {
+          "word": "laptop?",
+          "startSec": 1.796,
+          "endSec": 1.949
+        },
+        {
+          "word": "Pakai",
+          "startSec": 1.975,
+          "endSec": 2.128
+        },
+        {
+          "word": "aturan",
+          "startSec": 2.155,
+          "endSec": 2.308
+        },
+        {
+          "word": "dokter",
+          "startSec": 2.335,
+          "endSec": 2.487
+        },
+        {
+          "word": "mata",
+          "startSec": 2.514,
+          "endSec": 2.667
+        },
+        {
+          "word": "paling",
+          "startSec": 2.694,
+          "endSec": 2.846
+        },
+        {
+          "word": "simpel:",
+          "startSec": 2.873,
+          "endSec": 3.026
+        },
+        {
+          "word": "dua",
+          "startSec": 3.053,
+          "endSec": 3.205
+        },
+        {
+          "word": "puluh,",
+          "startSec": 3.232,
+          "endSec": 3.385
+        },
+        {
+          "word": "dua",
+          "startSec": 3.412,
+          "endSec": 3.564
+        },
+        {
+          "word": "puluh,",
+          "startSec": 3.591,
+          "endSec": 3.744
+        },
+        {
+          "word": "dua",
+          "startSec": 3.771,
+          "endSec": 3.924
+        },
+        {
+          "word": "puluh!",
+          "startSec": 3.95,
+          "endSec": 4.103
+        }
+      ]
+    },
+    "02-eye-strain": {
+      "startSec": 4.4,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Fokus",
+          "startSec": 0.18,
+          "endSec": 0.411
+        },
+        {
+          "word": "ke",
+          "startSec": 0.452,
+          "endSec": 0.683
+        },
+        {
+          "word": "layar",
+          "startSec": 0.724,
+          "endSec": 0.955
+        },
+        {
+          "word": "jarak",
+          "startSec": 0.996,
+          "endSec": 1.227
+        },
+        {
+          "word": "tiga",
+          "startSec": 1.267,
+          "endSec": 1.499
+        },
+        {
+          "word": "puluh",
+          "startSec": 1.539,
+          "endSec": 1.77
+        },
+        {
+          "word": "senti",
+          "startSec": 1.811,
+          "endSec": 2.042
+        },
+        {
+          "word": "membuat",
+          "startSec": 2.083,
+          "endSec": 2.314
+        },
+        {
+          "word": "otot",
+          "startSec": 2.355,
+          "endSec": 2.586
+        },
+        {
+          "word": "siliaris",
+          "startSec": 2.627,
+          "endSec": 2.858
+        },
+        {
+          "word": "mata",
+          "startSec": 2.899,
+          "endSec": 3.13
+        },
+        {
+          "word": "terus",
+          "startSec": 3.171,
+          "endSec": 3.402
+        },
+        {
+          "word": "menegang",
+          "startSec": 3.442,
+          "endSec": 3.674
+        },
+        {
+          "word": "tanpa",
+          "startSec": 3.714,
+          "endSec": 3.945
+        },
+        {
+          "word": "jeda",
+          "startSec": 3.986,
+          "endSec": 4.217
+        },
+        {
+          "word": "istirahat.",
+          "startSec": 4.258,
+          "endSec": 4.489
+        }
+      ]
+    },
+    "03-rule-20": {
+      "startSec": 9.2,
+      "durationSec": 5.0,
+      "words": [
+        {
+          "word": "Setiap",
+          "startSec": 0.18,
+          "endSec": 0.364
+        },
+        {
+          "word": "dua",
+          "startSec": 0.397,
+          "endSec": 0.581
+        },
+        {
+          "word": "puluh",
+          "startSec": 0.613,
+          "endSec": 0.797
+        },
+        {
+          "word": "menit",
+          "startSec": 0.83,
+          "endSec": 1.014
+        },
+        {
+          "word": "kerja,",
+          "startSec": 1.047,
+          "endSec": 1.231
+        },
+        {
+          "word": "alihkan",
+          "startSec": 1.263,
+          "endSec": 1.447
+        },
+        {
+          "word": "pandangan",
+          "startSec": 1.48,
+          "endSec": 1.664
+        },
+        {
+          "word": "ke",
+          "startSec": 1.697,
+          "endSec": 1.881
+        },
+        {
+          "word": "objek",
+          "startSec": 1.913,
+          "endSec": 2.097
+        },
+        {
+          "word": "sejauh",
+          "startSec": 2.13,
+          "endSec": 2.314
+        },
+        {
+          "word": "dua",
+          "startSec": 2.347,
+          "endSec": 2.531
+        },
+        {
+          "word": "puluh",
+          "startSec": 2.563,
+          "endSec": 2.748
+        },
+        {
+          "word": "kaki",
+          "startSec": 2.78,
+          "endSec": 2.964
+        },
+        {
+          "word": "atau",
+          "startSec": 2.997,
+          "endSec": 3.181
+        },
+        {
+          "word": "enam",
+          "startSec": 3.213,
+          "endSec": 3.397
+        },
+        {
+          "word": "meter",
+          "startSec": 3.43,
+          "endSec": 3.614
+        },
+        {
+          "word": "selama",
+          "startSec": 3.647,
+          "endSec": 3.831
+        },
+        {
+          "word": "dua",
+          "startSec": 3.863,
+          "endSec": 4.048
+        },
+        {
+          "word": "puluh",
+          "startSec": 4.08,
+          "endSec": 4.264
+        },
+        {
+          "word": "detik",
+          "startSec": 4.297,
+          "endSec": 4.481
+        },
+        {
+          "word": "penuh.",
+          "startSec": 4.513,
+          "endSec": 4.697
+        }
+      ]
+    },
+    "04-blink-meter": {
+      "startSec": 14.2,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Plus",
+          "startSec": 0.18,
+          "endSec": 0.366
+        },
+        {
+          "word": "biasakan",
+          "startSec": 0.398,
+          "endSec": 0.584
+        },
+        {
+          "word": "berkedip",
+          "startSec": 0.617,
+          "endSec": 0.802
+        },
+        {
+          "word": "penuh",
+          "startSec": 0.835,
+          "endSec": 1.021
+        },
+        {
+          "word": "lebih",
+          "startSec": 1.054,
+          "endSec": 1.239
+        },
+        {
+          "word": "sering",
+          "startSec": 1.272,
+          "endSec": 1.458
+        },
+        {
+          "word": "karena",
+          "startSec": 1.491,
+          "endSec": 1.676
+        },
+        {
+          "word": "di",
+          "startSec": 1.709,
+          "endSec": 1.895
+        },
+        {
+          "word": "depan",
+          "startSec": 1.927,
+          "endSec": 2.113
+        },
+        {
+          "word": "layar",
+          "startSec": 2.146,
+          "endSec": 2.331
+        },
+        {
+          "word": "kedipan",
+          "startSec": 2.364,
+          "endSec": 2.55
+        },
+        {
+          "word": "mata",
+          "startSec": 2.583,
+          "endSec": 2.768
+        },
+        {
+          "word": "turun",
+          "startSec": 2.801,
+          "endSec": 2.987
+        },
+        {
+          "word": "drastis",
+          "startSec": 3.019,
+          "endSec": 3.205
+        },
+        {
+          "word": "jadi",
+          "startSec": 3.238,
+          "endSec": 3.424
+        },
+        {
+          "word": "lima",
+          "startSec": 3.456,
+          "endSec": 3.642
+        },
+        {
+          "word": "kali",
+          "startSec": 3.675,
+          "endSec": 3.86
+        },
+        {
+          "word": "per",
+          "startSec": 3.893,
+          "endSec": 4.079
+        },
+        {
+          "word": "menit.",
+          "startSec": 4.112,
+          "endSec": 4.297
+        }
+      ]
+    },
+    "05-habit-cta": {
+      "startSec": 18.8,
+      "durationSec": 4.3,
+      "words": [
+        {
+          "word": "Pasang",
+          "startSec": 0.18,
+          "endSec": 0.398
+        },
+        {
+          "word": "pengingat",
+          "startSec": 0.437,
+          "endSec": 0.655
+        },
+        {
+          "word": "tiap",
+          "startSec": 0.693,
+          "endSec": 0.911
+        },
+        {
+          "word": "dua",
+          "startSec": 0.95,
+          "endSec": 1.168
+        },
+        {
+          "word": "puluh",
+          "startSec": 1.207,
+          "endSec": 1.425
+        },
+        {
+          "word": "menit",
+          "startSec": 1.463,
+          "endSec": 1.681
+        },
+        {
+          "word": "mulai",
+          "startSec": 1.72,
+          "endSec": 1.938
+        },
+        {
+          "word": "hari",
+          "startSec": 1.977,
+          "endSec": 2.195
+        },
+        {
+          "word": "ini",
+          "startSec": 2.233,
+          "endSec": 2.451
+        },
+        {
+          "word": "supaya",
+          "startSec": 2.49,
+          "endSec": 2.708
+        },
+        {
+          "word": "mata",
+          "startSec": 2.747,
+          "endSec": 2.965
+        },
+        {
+          "word": "tetap",
+          "startSec": 3.003,
+          "endSec": 3.221
+        },
+        {
+          "word": "nyaman",
+          "startSec": 3.26,
+          "endSec": 3.478
+        },
+        {
+          "word": "sampai",
+          "startSec": 3.517,
+          "endSec": 3.735
+        },
+        {
+          "word": "malam!",
+          "startSec": 3.773,
+          "endSec": 3.991
+        }
+      ]
+    }
+  }
+}

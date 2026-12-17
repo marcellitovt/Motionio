@@ -1,0 +1,459 @@
+{
+  "hasVoiceover": false,
+  "voiceoverFile": "audio/MitosTutupAppReel/voiceover.wav",
+  "bgmFile": "audio/bgm_default.wav",
+  "customAssets": [],
+  "totalDurationSec": 23.2,
+  "scenes": {
+    "01-hook": {
+      "startSec": 0.0,
+      "durationSec": 4.4,
+      "words": [
+        {
+          "word": "Sering",
+          "startSec": 0.18,
+          "endSec": 0.39
+        },
+        {
+          "word": "geser",
+          "startSec": 0.427,
+          "endSec": 0.637
+        },
+        {
+          "word": "tutup",
+          "startSec": 0.674,
+          "endSec": 0.884
+        },
+        {
+          "word": "semua",
+          "startSec": 0.921,
+          "endSec": 1.13
+        },
+        {
+          "word": "aplikasi",
+          "startSec": 1.167,
+          "endSec": 1.377
+        },
+        {
+          "word": "biar",
+          "startSec": 1.414,
+          "endSec": 1.624
+        },
+        {
+          "word": "baterai",
+          "startSec": 1.661,
+          "endSec": 1.871
+        },
+        {
+          "word": "irit?",
+          "startSec": 1.908,
+          "endSec": 2.118
+        },
+        {
+          "word": "Padahal",
+          "startSec": 2.155,
+          "endSec": 2.365
+        },
+        {
+          "word": "kebiasaan",
+          "startSec": 2.402,
+          "endSec": 2.612
+        },
+        {
+          "word": "itu",
+          "startSec": 2.649,
+          "endSec": 2.859
+        },
+        {
+          "word": "justru",
+          "startSec": 2.896,
+          "endSec": 3.105
+        },
+        {
+          "word": "bikin",
+          "startSec": 3.143,
+          "endSec": 3.352
+        },
+        {
+          "word": "baterai",
+          "startSec": 3.389,
+          "endSec": 3.599
+        },
+        {
+          "word": "lebih",
+          "startSec": 3.636,
+          "endSec": 3.846
+        },
+        {
+          "word": "boros.",
+          "startSec": 3.883,
+          "endSec": 4.093
+        }
+      ]
+    },
+    "02-ram-sleep": {
+      "startSec": 4.4,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Saat",
+          "startSec": 0.18,
+          "endSec": 0.411
+        },
+        {
+          "word": "kamu",
+          "startSec": 0.452,
+          "endSec": 0.683
+        },
+        {
+          "word": "keluar",
+          "startSec": 0.724,
+          "endSec": 0.955
+        },
+        {
+          "word": "ke",
+          "startSec": 0.996,
+          "endSec": 1.227
+        },
+        {
+          "word": "Home,",
+          "startSec": 1.267,
+          "endSec": 1.499
+        },
+        {
+          "word": "aplikasi",
+          "startSec": 1.539,
+          "endSec": 1.77
+        },
+        {
+          "word": "yang",
+          "startSec": 1.811,
+          "endSec": 2.042
+        },
+        {
+          "word": "nongkrong",
+          "startSec": 2.083,
+          "endSec": 2.314
+        },
+        {
+          "word": "di",
+          "startSec": 2.355,
+          "endSec": 2.586
+        },
+        {
+          "word": "RAM",
+          "startSec": 2.627,
+          "endSec": 2.858
+        },
+        {
+          "word": "sebenarnya",
+          "startSec": 2.899,
+          "endSec": 3.13
+        },
+        {
+          "word": "dibekukan",
+          "startSec": 3.171,
+          "endSec": 3.402
+        },
+        {
+          "word": "OS",
+          "startSec": 3.442,
+          "endSec": 3.674
+        },
+        {
+          "word": "tanpa",
+          "startSec": 3.714,
+          "endSec": 3.945
+        },
+        {
+          "word": "menyedot",
+          "startSec": 3.986,
+          "endSec": 4.217
+        },
+        {
+          "word": "CPU.",
+          "startSec": 4.258,
+          "endSec": 4.489
+        }
+      ]
+    },
+    "03-cold-spike": {
+      "startSec": 9.2,
+      "durationSec": 5.0,
+      "words": [
+        {
+          "word": "Begitu",
+          "startSec": 0.18,
+          "endSec": 0.373
+        },
+        {
+          "word": "kamu",
+          "startSec": 0.407,
+          "endSec": 0.601
+        },
+        {
+          "word": "paksa",
+          "startSec": 0.635,
+          "endSec": 0.828
+        },
+        {
+          "word": "tutup",
+          "startSec": 0.862,
+          "endSec": 1.056
+        },
+        {
+          "word": "lalu",
+          "startSec": 1.09,
+          "endSec": 1.283
+        },
+        {
+          "word": "buka",
+          "startSec": 1.317,
+          "endSec": 1.511
+        },
+        {
+          "word": "lagi,",
+          "startSec": 1.545,
+          "endSec": 1.738
+        },
+        {
+          "word": "CPU",
+          "startSec": 1.772,
+          "endSec": 1.966
+        },
+        {
+          "word": "dan",
+          "startSec": 2.0,
+          "endSec": 2.193
+        },
+        {
+          "word": "storage",
+          "startSec": 2.228,
+          "endSec": 2.421
+        },
+        {
+          "word": "harus",
+          "startSec": 2.455,
+          "endSec": 2.648
+        },
+        {
+          "word": "memuat",
+          "startSec": 2.683,
+          "endSec": 2.876
+        },
+        {
+          "word": "ulang",
+          "startSec": 2.91,
+          "endSec": 3.103
+        },
+        {
+          "word": "aset",
+          "startSec": 3.137,
+          "endSec": 3.331
+        },
+        {
+          "word": "dari",
+          "startSec": 3.365,
+          "endSec": 3.558
+        },
+        {
+          "word": "nol",
+          "startSec": 3.592,
+          "endSec": 3.786
+        },
+        {
+          "word": "dan",
+          "startSec": 3.82,
+          "endSec": 4.013
+        },
+        {
+          "word": "menyedot",
+          "startSec": 4.047,
+          "endSec": 4.241
+        },
+        {
+          "word": "daya",
+          "startSec": 4.275,
+          "endSec": 4.468
+        },
+        {
+          "word": "berlipat.",
+          "startSec": 4.502,
+          "endSec": 4.696
+        }
+      ]
+    },
+    "04-os-smart": {
+      "startSec": 14.2,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Android",
+          "startSec": 0.18,
+          "endSec": 0.415
+        },
+        {
+          "word": "dan",
+          "startSec": 0.457,
+          "endSec": 0.692
+        },
+        {
+          "word": "iOS",
+          "startSec": 0.733,
+          "endSec": 0.968
+        },
+        {
+          "word": "modern",
+          "startSec": 1.01,
+          "endSec": 1.245
+        },
+        {
+          "word": "sudah",
+          "startSec": 1.287,
+          "endSec": 1.522
+        },
+        {
+          "word": "otomatis",
+          "startSec": 1.563,
+          "endSec": 1.798
+        },
+        {
+          "word": "membersihkan",
+          "startSec": 1.84,
+          "endSec": 2.075
+        },
+        {
+          "word": "RAM",
+          "startSec": 2.117,
+          "endSec": 2.352
+        },
+        {
+          "word": "saat",
+          "startSec": 2.393,
+          "endSec": 2.628
+        },
+        {
+          "word": "butuh",
+          "startSec": 2.67,
+          "endSec": 2.905
+        },
+        {
+          "word": "ruang",
+          "startSec": 2.947,
+          "endSec": 3.182
+        },
+        {
+          "word": "baru",
+          "startSec": 3.223,
+          "endSec": 3.458
+        },
+        {
+          "word": "tanpa",
+          "startSec": 3.5,
+          "endSec": 3.735
+        },
+        {
+          "word": "bantuan",
+          "startSec": 3.777,
+          "endSec": 4.012
+        },
+        {
+          "word": "manualmu.",
+          "startSec": 4.053,
+          "endSec": 4.288
+        }
+      ]
+    },
+    "05-rule-cta": {
+      "startSec": 18.8,
+      "durationSec": 4.4,
+      "words": [
+        {
+          "word": "Jadi",
+          "startSec": 0.18,
+          "endSec": 0.378
+        },
+        {
+          "word": "cukup",
+          "startSec": 0.412,
+          "endSec": 0.61
+        },
+        {
+          "word": "tutup",
+          "startSec": 0.645,
+          "endSec": 0.842
+        },
+        {
+          "word": "paksa",
+          "startSec": 0.877,
+          "endSec": 1.075
+        },
+        {
+          "word": "aplikasi",
+          "startSec": 1.109,
+          "endSec": 1.307
+        },
+        {
+          "word": "yang",
+          "startSec": 1.342,
+          "endSec": 1.539
+        },
+        {
+          "word": "macet",
+          "startSec": 1.574,
+          "endSec": 1.772
+        },
+        {
+          "word": "saja,",
+          "startSec": 1.806,
+          "endSec": 2.004
+        },
+        {
+          "word": "bukan",
+          "startSec": 2.039,
+          "endSec": 2.236
+        },
+        {
+          "word": "semuanya.",
+          "startSec": 2.271,
+          "endSec": 2.469
+        },
+        {
+          "word": "Simpan",
+          "startSec": 2.504,
+          "endSec": 2.701
+        },
+        {
+          "word": "tips",
+          "startSec": 2.736,
+          "endSec": 2.933
+        },
+        {
+          "word": "ini",
+          "startSec": 2.968,
+          "endSec": 3.166
+        },
+        {
+          "word": "biar",
+          "startSec": 3.201,
+          "endSec": 3.398
+        },
+        {
+          "word": "baterai",
+          "startSec": 3.433,
+          "endSec": 3.63
+        },
+        {
+          "word": "makin",
+          "startSec": 3.665,
+          "endSec": 3.863
+        },
+        {
+          "word": "awet!",
+          "startSec": 3.898,
+          "endSec": 4.095
+        }
+      ]
+    }
+  }
+}

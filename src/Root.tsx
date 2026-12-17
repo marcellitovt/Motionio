@@ -19,6 +19,11 @@ import {
 import { VideoCompositionProps, VideoCompositionPropsSchema } from './data/types';
 import {
   LocalAgentVideo,
+  MitosIncognitoVideo,
+  MitosKurangTidurVideo,
+  MitosMegapixelVideo,
+  MitosSikatGigiVideo,
+  MitosTutupAppVideo,
   MotionioWorkflowVideo,
   Sample1TemplateVideo,
   Sample2AiReposVideo,
@@ -26,6 +31,11 @@ import {
   Sample3TemplateVideo,
   Sample4TemplateVideo,
   Sample5TemplateVideo,
+  TipsAturan202020Video,
+  TipsAturGaji503020Video,
+  TipsSsdPenuhVideo,
+  TipsTidurCepatVideo,
+  TipsWifiLemotVideo,
 } from './Video';
 
 interface ReelEntry {
@@ -37,6 +47,16 @@ const REELS: ReelEntry[] = [
   { id: 'Sample2AiReposReel', component: Sample2AiReposVideo },
   { id: 'MotionioWorkflowReel', component: MotionioWorkflowVideo },
   { id: 'LocalAgentReel', component: LocalAgentVideo },
+  { id: 'MitosTutupAppReel', component: MitosTutupAppVideo },
+  { id: 'MitosMegapixelReel', component: MitosMegapixelVideo },
+  { id: 'MitosIncognitoReel', component: MitosIncognitoVideo },
+  { id: 'MitosKurangTidurReel', component: MitosKurangTidurVideo },
+  { id: 'MitosSikatGigiReel', component: MitosSikatGigiVideo },
+  { id: 'TipsAturan202020Reel', component: TipsAturan202020Video },
+  { id: 'TipsTidurCepatReel', component: TipsTidurCepatVideo },
+  { id: 'TipsWifiLemotReel', component: TipsWifiLemotVideo },
+  { id: 'TipsAturGaji503020Reel', component: TipsAturGaji503020Video },
+  { id: 'TipsSsdPenuhReel', component: TipsSsdPenuhVideo },
 ];
 
 interface TemplateEntry {

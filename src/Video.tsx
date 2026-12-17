@@ -40,6 +40,7 @@ import { TIPS_ATURAN_202020_SCENES } from './scenes/id/tips-20-20-20';
 import { TIPS_SSD_PENUH_SCENES } from './scenes/id/tips-ssd-penuh';
 import { TIPS_TIDUR_CEPAT_SCENES } from './scenes/id/tips-tidur-cepat';
 import { TIPS_WIFI_LEMOT_SCENES } from './scenes/id/tips-wifi-lemot';
+import { NGAKUNYA_MAGANG_SCENES } from './scenes/cartoon/ngakunya-magang';
 import { WfScene01Hook } from './scenes/workflow/WfScene01Hook';
 import { WfScene02KeyframePain } from './scenes/workflow/WfScene02KeyframePain';
 import { WfScene03ReactReveal } from './scenes/workflow/WfScene03ReactReveal';
@@ -245,6 +246,7 @@ export const TipsTidurCepatVideo = makeReelVideo('TipsTidurCepatReel', TIPS_TIDU
 export const TipsWifiLemotVideo = makeReelVideo('TipsWifiLemotReel', TIPS_WIFI_LEMOT_SCENES);
 export const TipsAturGaji503020Video = makeReelVideo('TipsAturGaji503020Reel', TIPS_ATUR_GAJI_SCENES);
 export const TipsSsdPenuhVideo = makeReelVideo('TipsSsdPenuhReel', TIPS_SSD_PENUH_SCENES);
+export const NgakunyaMagangVideo = makeReelVideo('NgakunyaMagangReel', NGAKUNYA_MAGANG_SCENES);
 
 export const Sample2TemplateVideo: React.FC<TemplateRuntimeProps> = (props) => {
   const runtime = resolveRuntimeManifestAndTiming(props, 'sample2-listicle');

@@ -223,6 +223,7 @@ ALL_ID_COMPOSITIONS: list[str] = [
     "TipsWifiLemotReel",
     "TipsAturGaji503020Reel",
     "TipsSsdPenuhReel",
+    "NgakunyaMagangReel",
 ]
 
 ALL_CODED_COMPOSITIONS: list[str] = [

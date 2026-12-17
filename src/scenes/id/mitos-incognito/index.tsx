@@ -140,7 +140,7 @@ const Scene03WhoSees: React.FC<SceneProps> = ({ spec, timing, durationInFrames }
           );
         })}
 
-        <StampBadge label="IP TETAP TERCATAT" triggerFrame={stampFrame} variant="red" fontSize={30} style={{ position: 'absolute', bottom: -46, right: 16 }} />
+        <StampBadge label="IP TETAP TERCATAT" triggerFrame={stampFrame} variant="red" fontSize={30} style={{ position: 'absolute', bottom: -78, right: 16 }} />
       </div>
     </BespokeStage>
   );

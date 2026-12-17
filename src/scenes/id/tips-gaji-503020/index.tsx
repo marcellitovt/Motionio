@@ -65,7 +65,7 @@ const Scene02SplitBars: React.FC<SceneProps> = ({ spec, timing, durationInFrames
           <div key={r.label} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div style={{ fontFamily: FONTS.sans, fontSize: 23, fontWeight: 800, color: '#141418' }}>{r.label}</div>
             <div style={{ width: '100%', height: 28, borderRadius: 99, backgroundColor: '#e4e4e7', border: '2.5px solid #141418', overflow: 'hidden' }}>
-              <div style={{ width: `${Math.round(r.pct * fill * 1.4)}%`, maxWidth: '100%', height: '100%', backgroundColor: r.color }} />
+              <div style={{ width: `${Math.round(r.pct * fill)}%`, maxWidth: '100%', height: '100%', backgroundColor: r.color }} />
             </div>
           </div>
         ))}

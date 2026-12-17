@@ -159,10 +159,10 @@ def synthesize_tts_scenes(
     out_vo: Path,
     allow_silent: bool = False,
     lang: str = "en",
+    pause_sec: float = 0.16,
 ) -> tuple[Path, list[tuple[float, float]]] | None:
     """Synthesize per-scene audio and concatenate cleanly, returning exact scene windows."""
     tmp_dir.mkdir(parents=True, exist_ok=True)
-    pause_sec = 0.16
     errors: list[str] = []
     lang_code = (lang or "en").split("-")[0].lower()
     is_english = lang_code == "en"
@@ -178,8 +178,11 @@ def synthesize_tts_scenes(
             kokoro_voice = voice if voice.startswith(("af_", "am_", "bf_", "bm_")) else "am_adam"
             scene_wavs: list[Path] = []
             for idx, sc in enumerate(scenes):
+                raw_sc_voice = str(sc.get("voice") or "").strip()
+                sc_voice = raw_sc_voice if raw_sc_voice.startswith(("af_", "am_", "bf_", "bm_")) else kokoro_voice
+                sc_speed = float(sc.get("speed") or 1.08)
                 samples, sample_rate = kokoro.create(
-                    sc["spokenText"], voice=kokoro_voice, speed=1.08, lang="en-us"
+                    sc["spokenText"], voice=sc_voice, speed=sc_speed, lang="en-us"
                 )
                 raw_path = tmp_dir / f"scene_{idx:02d}_raw.wav"
                 norm_path = tmp_dir / f"scene_{idx:02d}.wav"
@@ -227,14 +230,20 @@ def synthesize_tts_scenes(
 
             default_neural = "id-ID-ArdiNeural" if lang_code == "id" else "en-US-AndrewMultilingualNeural"
             edge_voice = voice if "Neural" in voice else default_neural
-            print(f"[audio-sync] Generating voiceover with edge-tts ({edge_voice})...")
+            used_voices = sorted({str(sc.get("voice") or edge_voice).strip() or edge_voice for sc in scenes})
+            print(f"[audio-sync] Generating voiceover with edge-tts ({', '.join(used_voices)})...")
 
             async def _gen_all() -> list[Path]:
                 paths: list[Path] = []
                 for idx, sc in enumerate(scenes):
                     mp3_path = tmp_dir / f"scene_{idx:02d}.mp3"
                     wav_path = tmp_dir / f"scene_{idx:02d}.wav"
-                    comm = edge_tts.Communicate(sc["spokenText"], edge_voice, rate="+8%")
+                    sc_voice = str(sc.get("voice") or edge_voice).strip() or edge_voice
+                    sc_rate = str(sc.get("rate") or "+8%").strip() or "+8%"
+                    sc_pitch = str(sc.get("pitch") or "+0Hz").strip() or "+0Hz"
+                    comm = edge_tts.Communicate(
+                        sc["spokenText"], sc_voice, rate=sc_rate, pitch=sc_pitch
+                    )
                     await comm.save(str(mp3_path))
                     normalize_to_wav(mp3_path, wav_path)
                     paths.append(wav_path)
@@ -560,6 +569,8 @@ def sync_manifest_audio(
     explicit_windows: list[tuple[float, float]] | None = None
     tmp_dir = ROOT / ".remotion" / "audio_tmp" / asset_key
 
+    pause_sec = float(manifest.get("pauseSec") or 0.16)
+
     if (vo_path is None or force_tts) and eff_tts != "skip":
         tts_res = synthesize_tts_scenes(
             scenes,
@@ -569,6 +580,7 @@ def sync_manifest_audio(
             vo_out,
             allow_silent=allow_silent,
             lang=eff_lang,
+            pause_sec=pause_sec,
         )
         if tts_res is not None:
             vo_path, explicit_windows = tts_res

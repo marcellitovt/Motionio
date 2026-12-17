@@ -1,0 +1,368 @@
+{
+  "title": "Ngakunya Magang Servis Wi-Fi, Padahal...",
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "ttsEngine": "edge",
+  "pauseSec": 0.12,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Bima rela dianggap cuma tukang servis Wi-Fi di depan keluarga besarnya sendiri.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.04 },
+        { "type": "pop", "atProgress": 0.45 }
+      ]
+    },
+    {
+      "id": "02-work-cover",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Setiap kali ditanya kerja apa, Bima selalu menjawab cuma magang urus kabel kantor.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "03-secret-paycheck",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.4,
+      "spokenText": "Padahal, di balik layar laptop tuanya, Bima digaji klien luar negeri hampir empat puluh dua juta sebulan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "chime", "atProgress": 0.35 }
+      ]
+    },
+    {
+      "id": "04-cousins-flex",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Bahkan ketika sepupu-sepupunya sibuk pamer bonus kantor dan kredit mobil, Bima justru pura-pura gaptek.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.2 }
+      ]
+    },
+    {
+      "id": "05-two-years-ago",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Semua itu bermula dua tahun lalu, saat Bima masih terlalu jujur soal pekerjaannya.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.05 },
+        { "type": "click", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "06-ibu-asks",
+      "theme": "dark",
+      "voice": "id-ID-GadisNeural",
+      "pitch": "-2Hz",
+      "rate": "+4%",
+      "defaultDurationSec": 4.2,
+      "spokenText": "Bim, kamu kerja bikin aplikasi dari rumah itu gajinya berapa sih sebulan?",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "07-bima-honest",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-6Hz",
+      "rate": "+4%",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Alhamdulillah Bu, kalau proyek luar negeri lagi lancar, bisa dapat dua puluh jutaan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.45 }
+      ]
+    },
+    {
+      "id": "08-ibu-proud",
+      "theme": "dark",
+      "voice": "id-ID-GadisNeural",
+      "pitch": "-2Hz",
+      "rate": "+5%",
+      "defaultDurationSec": 4.2,
+      "spokenText": "Wah hebat banget anak Ibu, jangan lupa nanti sering bantu saudara ya.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "09-gossip-spreads",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Entah siapa yang menyebarkannya, dalam seminggu seluruh keluarga langsung tahu Bima orang IT bergaji besar.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.22 }
+      ]
+    },
+    {
+      "id": "10-group-flood",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.4,
+      "spokenText": "Sejak saat itu, setiap ada urusan komputer atau minta bikin aplikasi gratis, nama Bima selalu disebut.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.18 },
+        { "type": "click", "atProgress": 0.56 }
+      ]
+    },
+    {
+      "id": "11-om-printer",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-12Hz",
+      "rate": "+2%",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Bim, mumpung hari Minggu, tolong instal ulang laptop Om sama benerin printer macet ya.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "12-tante-website",
+      "theme": "dark",
+      "voice": "id-ID-GadisNeural",
+      "pitch": "+8Hz",
+      "rate": "+7%",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Bim, Tante pengen dibikinin aplikasi kasir toko kue yang canggih, besok jadi ya gampang kan?",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "13-raka-calls",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Belum sempat tidur mengurus printer dan Wi-Fi, malam-malam sepupunya Mas Raka ikut menelepon.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "14-raka-pitch",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+6Hz",
+      "rate": "+9%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Bim, bikinin aplikasi mirip Gojek dulu buat bisnis baru Mas, nanti kita bagi hasil.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "15-bima-explains",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-6Hz",
+      "rate": "+4%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Waduh Mas, sistem sebesar itu butuh waktu berbulan-bulan, sekarang aku lagi ngejar deadline klien.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "16-raka-angry",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+8Hz",
+      "rate": "+11%",
+      "defaultDurationSec": 5.4,
+      "spokenText": "Halah! Orang cuma pencet-pencet keyboard di kamar aja pelit banget sama saudara sendiri!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "stamp", "atProgress": 0.08 }
+      ]
+    },
+    {
+      "id": "17-bima-noodles",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.4,
+      "spokenText": "Sampai akhirnya, Bima yang kerja lembur sampai subuh malah kelelahan mengurus servis gratis buat keluarga.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.05 }
+      ]
+    },
+    {
+      "id": "18-prod-alert",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Di saat server klien butuh perbaikan darurat jam dua pagi, ponselnya tetap ramai tagihan gratis.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.25 },
+        { "type": "stamp", "atProgress": 0.65 }
+      ]
+    },
+    {
+      "id": "19-bima-decides",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Cukup sudah. Bima terdiam, lalu merancang satu kebohongan kecil demi ketenangan hidupnya.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "20-fake-downgrade",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Sejak kejadian itu, Bima mengaku sudah kena efisiensi kantor dan kini cuma magang narik kabel.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.05 },
+        { "type": "pop", "atProgress": 0.35 }
+      ]
+    },
+    {
+      "id": "21-tell-ibu",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Dia bilang ke ibunya kalau sekarang gajinya tinggal tiga setengah juta sebulan sebagai teknisi lapangan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.28 }
+      ]
+    },
+    {
+      "id": "22-peaceful-life",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Ajaibnya, sejak dianggap tidak lagi jago bikin aplikasi, ponsel Bima langsung sepi dari permintaan gratis.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "23-family-gathering",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Hingga suatu sore, ketika seluruh keluarga berkumpul kembali di acara arisan bulanan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.05 }
+      ]
+    },
+    {
+      "id": "24-om-teases",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-12Hz",
+      "rate": "+3%",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Bim, masih betah narik kabel magang tiga juta? Kapan belajar kerja beneran kayak Mas Raka?",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "25-bima-plays-along",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-6Hz",
+      "rate": "+4%",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Belum Om, masih belajar merangkak, yang penting cukup buat beli kuota sama mi instan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "26-raka-lectures",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+6Hz",
+      "rate": "+9%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Makanya dulu jangan cuma main laptop di kamar, kerja nyata biar nggak stuck di tiga juta terus!",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "27-midnight-balance",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.4,
+      "spokenText": "Malam harinya, setelah pulang ke kamar yang tenang, Bima membuka aplikasi tabungan proyek luar negerinya.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.05 },
+        { "type": "chime", "atProgress": 0.36 }
+      ]
+    },
+    {
+      "id": "28-ending-punchline",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.8,
+      "spokenText": "Sambil tersenyum tenang, Bima teringat nasihat keluarganya siang tadi, lalu mematikan notifikasi grup.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.2 },
+        { "type": "chime", "atProgress": 0.72 }
+      ]
+    }
+  ]
+}

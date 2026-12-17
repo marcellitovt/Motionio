@@ -25,6 +25,7 @@ import {
   MitosSikatGigiVideo,
   MitosTutupAppVideo,
   MotionioWorkflowVideo,
+  NgakunyaMagangVideo,
   Sample1TemplateVideo,
   Sample2AiReposVideo,
   Sample2TemplateVideo,
@@ -57,6 +58,7 @@ const REELS: ReelEntry[] = [
   { id: 'TipsWifiLemotReel', component: TipsWifiLemotVideo },
   { id: 'TipsAturGaji503020Reel', component: TipsAturGaji503020Video },
   { id: 'TipsSsdPenuhReel', component: TipsSsdPenuhVideo },
+  { id: 'NgakunyaMagangReel', component: NgakunyaMagangVideo },
 ];
 
 interface TemplateEntry {

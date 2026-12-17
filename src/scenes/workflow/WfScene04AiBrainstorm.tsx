@@ -23,10 +23,10 @@ export const WfScene04AiBrainstorm: React.FC<SceneProps> = ({
   const locked = frame >= clickFrame;
 
   const cursorWaypoints: CursorWaypoint[] = [
-    { frame: 8, x: 240, y: 420 },
-    { frame: clickFrame - 6, x: 755, y: 445 },
-    { frame: clickFrame, x: 755, y: 445, click: true },
-    { frame: durationInFrames - 8, x: 770, y: 460 },
+    { frame: 8, x: 240, y: 360 },
+    { frame: clickFrame - 6, x: 745, y: 382 },
+    { frame: clickFrame, x: 745, y: 382, click: true },
+    { frame: durationInFrames - 8, x: 760, y: 396 },
   ];
 
   return (

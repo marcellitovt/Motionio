@@ -24,9 +24,9 @@ export const WfScene09StudioPreview: React.FC<SceneProps> = ({
   });
 
   const cursorWaypoints: CursorWaypoint[] = [
-    { frame: 8, x: 210, y: 495 },
-    { frame: Math.round(durationInFrames * 0.45), x: 520, y: 495, click: true },
-    { frame: durationInFrames - 8, x: 740, y: 495 },
+    { frame: 8, x: 210, y: 420 },
+    { frame: Math.round(durationInFrames * 0.45), x: 515, y: 420, click: true },
+    { frame: durationInFrames - 8, x: 735, y: 420 },
   ];
 
   return (

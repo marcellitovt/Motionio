@@ -81,7 +81,7 @@ export const WfScene11TwoCommands: React.FC<SceneProps> = ({
               color: '#141418',
             }}
           >
-            Edit narrationManifest.json
+            {'Edit manifests/<Reel>.json'}
           </div>
         </div>
 

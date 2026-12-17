@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import traceback
+import urllib.request
 import wave
 from pathlib import Path
 
@@ -96,6 +97,46 @@ def copy_drive_overrides(drive_dir: Path | None) -> tuple[Path | None, str, list
     return vo_override, bgm_file, custom_assets
 
 
+KOKORO_ONNX_URL = (
+    "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"
+)
+KOKORO_VOICES_URL = (
+    "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
+)
+PIPER_MODEL_URL = (
+    "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/medium/en_US-ryan-medium.onnx"
+)
+PIPER_CONFIG_URL = (
+    "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/medium/en_US-ryan-medium.onnx.json"
+)
+
+
+def ensure_kokoro_onnx_files(model_dir: Path) -> tuple[Path, Path]:
+    model_dir.mkdir(parents=True, exist_ok=True)
+    model_path = model_dir / "kokoro-v1.0.onnx"
+    voices_path = model_dir / "voices-v1.0.bin"
+    if not model_path.exists():
+        print("[audio-sync] Downloading kokoro-v1.0.onnx...")
+        urllib.request.urlretrieve(KOKORO_ONNX_URL, str(model_path))
+    if not voices_path.exists():
+        print("[audio-sync] Downloading voices-v1.0.bin...")
+        urllib.request.urlretrieve(KOKORO_VOICES_URL, str(voices_path))
+    return model_path, voices_path
+
+
+def ensure_piper_files(model_dir: Path) -> Path:
+    model_dir.mkdir(parents=True, exist_ok=True)
+    model_path = model_dir / "en_US-ryan-medium.onnx"
+    config_path = model_dir / "en_US-ryan-medium.onnx.json"
+    if not model_path.exists():
+        print("[audio-sync] Downloading Piper en_US-ryan-medium.onnx...")
+        urllib.request.urlretrieve(PIPER_MODEL_URL, str(model_path))
+    if not config_path.exists():
+        print("[audio-sync] Downloading Piper en_US-ryan-medium.onnx.json...")
+        urllib.request.urlretrieve(PIPER_CONFIG_URL, str(config_path))
+    return model_path
+
+
 def synthesize_tts_scenes(
     scenes: list[dict],
     tts_engine: str,
@@ -110,33 +151,57 @@ def synthesize_tts_scenes(
 
     if tts_engine in ("auto", "kokoro"):
         try:
-            from kokoro import KPipeline  # type: ignore
+            from kokoro_onnx import Kokoro  # type: ignore
             import soundfile as sf  # type: ignore
-            import numpy as np  # type: ignore
 
-            print("[audio-sync] Generating voiceover with Kokoro-82M...")
-            pipeline = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
-            kokoro_voice = voice if voice.startswith(("af_", "am_")) else "am_adam"
+            print("[audio-sync] Generating voiceover with kokoro-onnx (Kokoro-82M)...")
+            model_path, voices_path = ensure_kokoro_onnx_files(ROOT / ".remotion" / "models")
+            kokoro = Kokoro(str(model_path), str(voices_path))
+            kokoro_voice = voice if voice.startswith(("af_", "am_", "bf_", "bm_")) else "am_adam"
             scene_wavs: list[Path] = []
             for idx, sc in enumerate(scenes):
-                chunks = []
-                for _, _, audio in pipeline(sc["spokenText"], voice=kokoro_voice, speed=1.08):
-                    if hasattr(audio, "detach"):
-                        audio = audio.detach().cpu().numpy()
-                    chunks.append(np.asarray(audio, dtype=np.float32))
-                combined = np.concatenate(chunks) if chunks else np.zeros(24000, dtype="float32")
+                samples, sample_rate = kokoro.create(
+                    sc["spokenText"], voice=kokoro_voice, speed=1.08, lang="en-us"
+                )
                 raw_path = tmp_dir / f"scene_{idx:02d}_raw.wav"
                 norm_path = tmp_dir / f"scene_{idx:02d}.wav"
-                sf.write(str(raw_path), combined, 24000)
+                sf.write(str(raw_path), samples, sample_rate)
                 normalize_to_wav(raw_path, norm_path)
                 scene_wavs.append(norm_path)
             return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir)
         except Exception as exc:
             traceback.print_exc()
-            errors.append(f"kokoro: {exc}")
+            errors.append(f"kokoro-onnx: {exc}")
             if tts_engine == "kokoro":
-                raise RuntimeError(f"Kokoro TTS failed: {exc}") from exc
-            print(f"[audio-sync] Kokoro unavailable ({exc}); trying edge-tts...")
+                raise RuntimeError(f"Kokoro-ONNX TTS failed: {exc}") from exc
+            print(f"[audio-sync] kokoro-onnx unavailable ({exc}); trying piper-tts...")
+
+    if tts_engine in ("auto", "piper"):
+        try:
+            try:
+                from piper import PiperVoice, SynthesisConfig  # type: ignore
+            except ImportError:
+                from piper_tts import PiperVoice, SynthesisConfig  # type: ignore
+
+            print("[audio-sync] Generating voiceover with Piper TTS (en_US-ryan-medium)...")
+            model_path = ensure_piper_files(ROOT / ".remotion" / "models")
+            piper_voice = PiperVoice.load(str(model_path))
+            syn_cfg = SynthesisConfig(length_scale=0.90)
+            scene_wavs = []
+            for idx, sc in enumerate(scenes):
+                raw_path = tmp_dir / f"scene_{idx:02d}_piper.wav"
+                norm_path = tmp_dir / f"scene_{idx:02d}.wav"
+                with wave.open(str(raw_path), "wb") as wf:
+                    piper_voice.synthesize_wav(sc["spokenText"], wf, syn_config=syn_cfg)
+                normalize_to_wav(raw_path, norm_path)
+                scene_wavs.append(norm_path)
+            return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir)
+        except Exception as exc:
+            traceback.print_exc()
+            errors.append(f"piper: {exc}")
+            if tts_engine == "piper":
+                raise RuntimeError(f"Piper TTS failed: {exc}") from exc
+            print(f"[audio-sync] Piper unavailable ({exc}); trying edge-tts...")
 
     if tts_engine in ("auto", "edge"):
         try:
@@ -411,7 +476,7 @@ def main() -> None:
     parser.add_argument("--drive-dir", type=str, default="", help="Optional Google Drive assets directory")
     parser.add_argument(
         "--tts-engine",
-        choices=("auto", "kokoro", "edge", "gtts", "skip"),
+        choices=("auto", "kokoro", "piper", "edge", "gtts", "skip"),
         default="auto",
         help="Fallback TTS generator when no Drive voiceover exists",
     )

@@ -10,6 +10,8 @@ venv/
 .DS_Store
 Thumbs.db
 sample/*.mp4
+public/audio/**/voiceover.*
+public/audio/**/bgm_override.*
 public/audio/voiceover.*
 public/assets/*
 !public/assets/.gitkeep

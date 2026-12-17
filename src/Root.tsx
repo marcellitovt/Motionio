@@ -1,35 +1,51 @@
 import React from 'react';
 import { Composition } from 'remotion';
-import { FPS, HEIGHT, resolveScenes, WIDTH } from './data/scriptLoader';
-import { VideoCompositionPropsSchema } from './data/types';
-import { LocalAgentVideo } from './Video';
+import { CompositionId, FPS, HEIGHT, resolveScenes, WIDTH } from './data/scriptLoader';
+import { VideoCompositionProps, VideoCompositionPropsSchema } from './data/types';
+import { LocalAgentVideo, MotionioWorkflowVideo } from './Video';
+
+interface ReelEntry {
+  id: CompositionId;
+  component: React.FC<VideoCompositionProps>;
+}
+
+const REELS: ReelEntry[] = [
+  { id: 'MotionioWorkflowReel', component: MotionioWorkflowVideo },
+  { id: 'LocalAgentReel', component: LocalAgentVideo },
+];
 
 export const RemotionRoot: React.FC = () => {
-  const { totalFrames } = resolveScenes(FPS);
-
   return (
-    <Composition
-      id="LocalAgentReel"
-      component={LocalAgentVideo}
-      durationInFrames={totalFrames}
-      fps={FPS}
-      width={WIDTH}
-      height={HEIGHT}
-      schema={VideoCompositionPropsSchema}
-      defaultProps={{
-        accentColor: '#ff4f28',
-        bgmVolume: 0.12,
-        showWatermark: false,
-      }}
-      calculateMetadata={async () => {
-        const latest = resolveScenes(FPS);
-        return {
-          durationInFrames: latest.totalFrames,
-          fps: FPS,
-          width: WIDTH,
-          height: HEIGHT,
-        };
-      }}
-    />
+    <>
+      {REELS.map(({ id, component }) => {
+        const initial = resolveScenes(id, FPS);
+        return (
+          <Composition
+            key={id}
+            id={id}
+            component={component}
+            durationInFrames={initial.totalFrames}
+            fps={FPS}
+            width={WIDTH}
+            height={HEIGHT}
+            schema={VideoCompositionPropsSchema}
+            defaultProps={{
+              accentColor: '#ff4f28',
+              bgmVolume: 0.12,
+              showWatermark: false,
+            }}
+            calculateMetadata={async () => {
+              const latest = resolveScenes(id, FPS);
+              return {
+                durationInFrames: latest.totalFrames,
+                fps: latest.fps,
+                width: latest.width,
+                height: latest.height,
+              };
+            }}
+          />
+        );
+      })}
+    </>
   );
 };

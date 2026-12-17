@@ -1,6 +1,6 @@
 {
   "hasVoiceover": false,
-  "voiceoverFile": "audio/voiceover.wav",
+  "voiceoverFile": "audio/LocalAgentReel/voiceover.wav",
   "bgmFile": "audio/bgm_default.wav",
   "customAssets": [],
   "totalDurationSec": 46.5,

@@ -1,0 +1,296 @@
+{
+  "title": "Code Reels Instead of Keyframes",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "dark",
+      "defaultDurationSec": 4.0,
+      "spokenText": "Agencies charge fifteen hundred bucks for one reel, and we replaced the whole pipeline with code.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 0.52,
+          "lines": [
+            [{ "text": "Agencies charge", "style": "normal" }],
+            [{ "text": "$1,500/reel", "style": "pillRed" }]
+          ]
+        },
+        {
+          "startProgress": 0.52,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "we replaced it", "style": "normal" }],
+            [{ "text": "with", "style": "serifItalic" }, { "text": "React code.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.65 },
+        { "type": "pop", "atProgress": 0.35, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.68, "volume": 0.8 }
+      ]
+    },
+    {
+      "id": "02-keyframe-pain",
+      "theme": "cream",
+      "defaultDurationSec": 3.8,
+      "spokenText": "No dragging hundreds of After Effects keyframes for six hours straight.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "No dragging", "style": "normal" }, { "text": "keyframes", "style": "serifItalic" }],
+            [{ "text": "for", "style": "normal" }, { "text": "6 hours straight.", "style": "pillRed" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.55 },
+        { "type": "pop", "atProgress": 0.25, "volume": 0.45 },
+        { "type": "stamp", "atProgress": 0.65, "volume": 0.78 }
+      ]
+    },
+    {
+      "id": "03-react-reveal",
+      "theme": "dark",
+      "defaultDurationSec": 3.8,
+      "spokenText": "Every motion graphic is just clean React components rendered frame by frame.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 0.5,
+          "lines": [
+            [{ "text": "Every frame is", "style": "normal" }, { "text": "React code", "style": "pillRed" }]
+          ]
+        },
+        {
+          "startProgress": 0.5,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "built", "style": "normal" }, { "text": "once, reused", "style": "serifItalic" }],
+            [{ "text": "forever.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "type", "atProgress": 0.14, "volume": 0.6 },
+        { "type": "whoosh", "atProgress": 0.45, "volume": 0.6 },
+        { "type": "chime", "atProgress": 0.72, "volume": 0.65 }
+      ]
+    },
+    {
+      "id": "04-ai-brainstorm",
+      "theme": "cream",
+      "defaultDurationSec": 4.0,
+      "spokenText": "First, you brainstorm a viral script with AI and lock the scene beats in JSON.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "Brainstorm with", "style": "normal" }, { "text": "AI,", "style": "pillDark" }],
+            [{ "text": "lock beats in", "style": "normal" }, { "text": "JSON.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.55 },
+        { "type": "pop", "atProgress": 0.25, "volume": 0.5 },
+        { "type": "click", "atProgress": 0.62, "volume": 0.68 }
+      ]
+    },
+    {
+      "id": "05-kokoro-whisper",
+      "theme": "dark",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Then Kokoro generates your voiceover and Whisper locks every caption to the millisecond.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 0.48,
+          "lines": [
+            [{ "text": "Kokoro", "style": "pillRed" }, { "text": "voices it,", "style": "normal" }]
+          ]
+        },
+        {
+          "startProgress": 0.48,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "Whisper", "style": "serifItalic" }, { "text": "syncs", "style": "normal" }, { "text": "every word.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.55 },
+        { "type": "pop", "atProgress": 0.36, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.72, "volume": 0.78 }
+      ]
+    },
+    {
+      "id": "06-sfx-layer",
+      "theme": "cream",
+      "defaultDurationSec": 3.8,
+      "spokenText": "Built-in procedural sound effects drop whooshes, clicks, and stamps on the exact frame.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "Procedural", "style": "normal" }, { "text": "SFX", "style": "pillDark" }],
+            [{ "text": "hit on the", "style": "normal" }, { "text": "exact frame.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.14, "volume": 0.65 },
+        { "type": "pop", "atProgress": 0.38, "volume": 0.6 },
+        { "type": "click", "atProgress": 0.58, "volume": 0.7 },
+        { "type": "stamp", "atProgress": 0.78, "volume": 0.78 }
+      ]
+    },
+    {
+      "id": "07-colab-gpu",
+      "theme": "dark",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Push to GitHub, open Google Colab, and let a cloud GPU handle the heavy render.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 0.45,
+          "lines": [
+            [{ "text": "Push to", "style": "normal" }, { "text": "GitHub,", "style": "pillDark" }]
+          ]
+        },
+        {
+          "startProgress": 0.45,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "render in", "style": "normal" }, { "text": "Google Colab.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.55 },
+        { "type": "pop", "atProgress": 0.34, "volume": 0.55 },
+        { "type": "chime", "atProgress": 0.76, "volume": 0.68 }
+      ]
+    },
+    {
+      "id": "08-wan2gp-boost",
+      "theme": "cream",
+      "defaultDurationSec": 3.8,
+      "spokenText": "Want custom AI clips or cloned voices? Drop Wan2GP exports right into Google Drive.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "Drop", "style": "normal" }, { "text": "Wan2GP", "style": "pillDark" }, { "text": "files", "style": "normal" }],
+            [{ "text": "straight into", "style": "normal" }, { "text": "Drive.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.55 },
+        { "type": "pop", "atProgress": 0.42, "volume": 0.55 },
+        { "type": "chime", "atProgress": 0.75, "volume": 0.62 }
+      ]
+    },
+    {
+      "id": "09-studio-preview",
+      "theme": "dark",
+      "defaultDurationSec": 3.8,
+      "spokenText": "Preview your MP4 inline or scrub live in Remotion Studio through a Cloudflare tunnel.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "Preview inline or", "style": "normal" }, { "text": "scrub", "style": "serifItalic" }],
+            [{ "text": "in", "style": "normal" }, { "text": "Remotion Studio.", "style": "pillRed" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.55 },
+        { "type": "click", "atProgress": 0.45, "volume": 0.65 },
+        { "type": "pop", "atProgress": 0.72, "volume": 0.55 }
+      ]
+    },
+    {
+      "id": "10-cost-contrast",
+      "theme": "cream",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Video editors and AI reel apps charge sixty bucks a month. This entire factory costs zero.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 0.48,
+          "lines": [
+            [{ "text": "SaaS apps charge", "style": "normal" }],
+            [{ "text": "$60/month.", "style": "pillRed" }]
+          ]
+        },
+        {
+          "startProgress": 0.48,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "This factory", "style": "normal" }],
+            [{ "text": "costs", "style": "serifItalic" }, { "text": "zero.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.52, "volume": 0.82 },
+        { "type": "chime", "atProgress": 0.8, "volume": 0.62 }
+      ]
+    },
+    {
+      "id": "11-two-commands",
+      "theme": "cream",
+      "defaultDurationSec": 3.3,
+      "spokenText": "One manifest edit, one Colab run, and a fresh vertical reel is ready to post.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "Edit manifest,", "style": "pillDark" }],
+            [{ "text": "hit", "style": "normal" }, { "text": "Run All", "style": "pillGreen" }, { "text": "and post.", "style": "normal" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "type", "atProgress": 0.22, "volume": 0.68 },
+        { "type": "click", "atProgress": 0.54, "volume": 0.72 },
+        { "type": "pop", "atProgress": 0.8, "volume": 0.55 }
+      ]
+    },
+    {
+      "id": "12-cta-outro",
+      "theme": "dark",
+      "defaultDurationSec": 3.5,
+      "spokenText": "The full Motionio template is open source, grab the repo and notebook on GitHub.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "Grab", "style": "normal" }, { "text": "Motionio", "style": "pillRed" }],
+            [{ "text": "full repo on", "style": "normal" }, { "text": "GitHub.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.6 },
+        { "type": "click", "atProgress": 0.44, "volume": 0.72 },
+        { "type": "chime", "atProgress": 0.68, "volume": 0.75 }
+      ]
+    }
+  ]
+}

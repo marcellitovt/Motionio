@@ -1,5 +1,5 @@
 """Prepare audio assets (Wan2GP Drive overrides or fast TTS fallback) and emit
-word-aligned scene timings in public/audio/timing.json for Remotion.
+word-aligned scene timings in public/audio/<composition>/timing.json for Remotion.
 """
 
 from __future__ import annotations
@@ -17,10 +17,9 @@ import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MANIFEST_PATH = ROOT / "src" / "data" / "narrationManifest.json"
+MANIFESTS_DIR = ROOT / "src" / "data" / "manifests"
 PUBLIC_AUDIO = ROOT / "public" / "audio"
 PUBLIC_ASSETS = ROOT / "public" / "assets"
-TIMING_OUT = PUBLIC_AUDIO / "timing.json"
 
 
 def run_ffmpeg(args: list[str]) -> None:
@@ -53,9 +52,12 @@ def find_first(directory: Path, prefixes: tuple[str, ...], exts: tuple[str, ...]
     return None
 
 
-def copy_drive_overrides(drive_dir: Path | None) -> tuple[Path | None, str, list[str]]:
+def copy_drive_overrides(
+    drive_dir: Path | None, composition: str, comp_audio_dir: Path
+) -> tuple[Path | None, str, list[str]]:
     """Ingest Wan2GP voiceover, BGM, SFX, and visual clips from Google Drive."""
     PUBLIC_AUDIO.mkdir(parents=True, exist_ok=True)
+    comp_audio_dir.mkdir(parents=True, exist_ok=True)
     PUBLIC_ASSETS.mkdir(parents=True, exist_ok=True)
 
     bgm_file = "audio/bgm_default.wav"
@@ -66,33 +68,42 @@ def copy_drive_overrides(drive_dir: Path | None) -> tuple[Path | None, str, list
         print(f"[audio-sync] Drive assets dir not found ({drive_dir}); using repo defaults.")
         return vo_override, bgm_file, custom_assets
 
+    search_dirs = [d for d in (drive_dir / composition, drive_dir) if d.exists()]
     audio_exts = (".wav", ".mp3", ".m4a", ".ogg", ".flac")
-    vo_src = find_first(drive_dir, ("voiceover", "vo", "narration"), audio_exts)
-    if vo_src:
-        vo_override = PUBLIC_AUDIO / "voiceover.wav"
-        normalize_to_wav(vo_src, vo_override)
-        print(f"[audio-sync] Loaded Wan2GP/Drive voiceover: {vo_src.name}")
 
-    bgm_src = find_first(drive_dir, ("bgm", "music", "soundtrack"), audio_exts)
-    if bgm_src:
-        bgm_dst = PUBLIC_AUDIO / "bgm_override.wav"
-        normalize_to_wav(bgm_src, bgm_dst)
-        bgm_file = "audio/bgm_override.wav"
-        print(f"[audio-sync] Loaded Wan2GP/Drive BGM: {bgm_src.name}")
+    for sdir in search_dirs:
+        if vo_override is None:
+            vo_src = find_first(sdir, ("voiceover", "vo", "narration"), audio_exts)
+            if vo_src:
+                vo_override = comp_audio_dir / "voiceover.wav"
+                normalize_to_wav(vo_src, vo_override)
+                print(f"[audio-sync] Loaded Wan2GP/Drive voiceover ({sdir.name}): {vo_src.name}")
 
-    for p in sorted(drive_dir.iterdir()):
-        if not p.is_file():
-            continue
-        name_lower = p.name.lower()
-        if name_lower.startswith("sfx_") and p.suffix.lower() in audio_exts:
-            dst = PUBLIC_AUDIO / f"{p.stem.lower()}.wav"
-            normalize_to_wav(p, dst)
-            print(f"[audio-sync] Overrode SFX: {dst.name}")
-        elif p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp", ".mp4", ".webm"):
-            dst = PUBLIC_ASSETS / p.name
-            shutil.copy2(p, dst)
-            custom_assets.append(f"assets/{p.name}")
-            print(f"[audio-sync] Copied visual asset: assets/{p.name}")
+        if bgm_file == "audio/bgm_default.wav":
+            bgm_src = find_first(sdir, ("bgm", "music", "soundtrack"), audio_exts)
+            if bgm_src:
+                bgm_dst = comp_audio_dir / "bgm_override.wav"
+                normalize_to_wav(bgm_src, bgm_dst)
+                bgm_file = f"audio/{composition}/bgm_override.wav"
+                print(f"[audio-sync] Loaded Wan2GP/Drive BGM ({sdir.name}): {bgm_src.name}")
+
+    # Apply global SFX/media first, then composition-specific overrides
+    for sdir in reversed(search_dirs):
+        for p in sorted(sdir.iterdir()):
+            if not p.is_file():
+                continue
+            name_lower = p.name.lower()
+            if name_lower.startswith("sfx_") and p.suffix.lower() in audio_exts:
+                dst = PUBLIC_AUDIO / f"{p.stem.lower()}.wav"
+                normalize_to_wav(p, dst)
+                print(f"[audio-sync] Overrode SFX ({sdir.name}): {dst.name}")
+            elif p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp", ".mp4", ".webm"):
+                dst = PUBLIC_ASSETS / p.name
+                shutil.copy2(p, dst)
+                rel = f"assets/{p.name}"
+                if rel not in custom_assets:
+                    custom_assets.append(rel)
+                print(f"[audio-sync] Copied visual asset ({sdir.name}): {rel}")
 
     return vo_override, bgm_file, custom_assets
 
@@ -142,6 +153,7 @@ def synthesize_tts_scenes(
     tts_engine: str,
     voice: str,
     tmp_dir: Path,
+    out_vo: Path,
     allow_silent: bool = False,
 ) -> tuple[Path, list[tuple[float, float]]] | None:
     """Synthesize per-scene audio and concatenate cleanly, returning exact scene windows."""
@@ -168,7 +180,7 @@ def synthesize_tts_scenes(
                 sf.write(str(raw_path), samples, sample_rate)
                 normalize_to_wav(raw_path, norm_path)
                 scene_wavs.append(norm_path)
-            return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir)
+            return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir, out_vo)
         except Exception as exc:
             traceback.print_exc()
             errors.append(f"kokoro-onnx: {exc}")
@@ -195,7 +207,7 @@ def synthesize_tts_scenes(
                     piper_voice.synthesize_wav(sc["spokenText"], wf, syn_config=syn_cfg)
                 normalize_to_wav(raw_path, norm_path)
                 scene_wavs.append(norm_path)
-            return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir)
+            return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir, out_vo)
         except Exception as exc:
             traceback.print_exc()
             errors.append(f"piper: {exc}")
@@ -222,7 +234,7 @@ def synthesize_tts_scenes(
                 return paths
 
             scene_wavs = asyncio.run(_gen_all())
-            return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir)
+            return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir, out_vo)
         except Exception as exc:
             traceback.print_exc()
             errors.append(f"edge-tts: {exc}")
@@ -256,7 +268,7 @@ def synthesize_tts_scenes(
                     ]
                 )
                 scene_wavs.append(wav_path)
-            return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir)
+            return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir, out_vo)
         except Exception as exc:
             traceback.print_exc()
             errors.append(f"gtts: {exc}")
@@ -276,6 +288,7 @@ def concat_scene_wavs(
     scene_wavs: list[Path],
     pause_sec: float,
     tmp_dir: Path,
+    out_vo: Path,
 ) -> tuple[Path, list[tuple[float, float]]]:
     silence_path = tmp_dir / "silence.wav"
     run_ffmpeg(
@@ -305,7 +318,7 @@ def concat_scene_wavs(
             lines.append(f"file '{silence_path.as_posix()}'")
 
     concat_list.write_text("\n".join(lines), encoding="utf-8")
-    out_vo = PUBLIC_AUDIO / "voiceover.wav"
+    out_vo.parent.mkdir(parents=True, exist_ok=True)
     run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(out_vo)])
     return out_vo, windows
 
@@ -455,7 +468,9 @@ def align_words_to_scenes(
     return result
 
 
-def build_baseline_timing(scenes: list[dict], bgm_file: str, custom_assets: list[str]) -> dict:
+def build_baseline_timing(
+    scenes: list[dict], vo_rel: str, bgm_file: str, custom_assets: list[str]
+) -> dict:
     cursor = 0.0
     scene_map: dict[str, dict] = {}
     for sc in scenes:
@@ -479,7 +494,7 @@ def build_baseline_timing(scenes: list[dict], bgm_file: str, custom_assets: list
 
     return {
         "hasVoiceover": False,
-        "voiceoverFile": "audio/voiceover.wav",
+        "voiceoverFile": vo_rel,
         "bgmFile": bgm_file,
         "customAssets": custom_assets,
         "totalDurationSec": round(cursor, 3),
@@ -489,6 +504,12 @@ def build_baseline_timing(scenes: list[dict], bgm_file: str, custom_assets: list
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--composition",
+        type=str,
+        default="MotionioWorkflowReel",
+        help="Remotion composition ID matching src/data/manifests/<id>.json",
+    )
     parser.add_argument("--drive-dir", type=str, default="", help="Optional Google Drive assets directory")
     parser.add_argument(
         "--tts-engine",
@@ -503,18 +524,34 @@ def main() -> None:
     parser.add_argument("--skip-whisper", action="store_true")
     args = parser.parse_args()
 
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    manifest_path = MANIFESTS_DIR / f"{args.composition}.json"
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Manifest not found: {manifest_path}")
+
+    comp_audio_dir = PUBLIC_AUDIO / args.composition
+    vo_out = comp_audio_dir / "voiceover.wav"
+    vo_rel = f"audio/{args.composition}/voiceover.wav"
+    timing_out = comp_audio_dir / "timing.json"
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     scenes: list[dict] = manifest["scenes"]
 
     drive_path = Path(args.drive_dir) if args.drive_dir else None
-    vo_path, bgm_file, custom_assets = copy_drive_overrides(drive_path)
+    vo_path, bgm_file, custom_assets = copy_drive_overrides(
+        drive_path, args.composition, comp_audio_dir
+    )
 
     explicit_windows: list[tuple[float, float]] | None = None
-    tmp_dir = ROOT / ".remotion" / "audio_tmp"
+    tmp_dir = ROOT / ".remotion" / "audio_tmp" / args.composition
 
     if (vo_path is None or args.force_tts) and args.tts_engine != "skip":
         tts_res = synthesize_tts_scenes(
-            scenes, args.tts_engine, args.voice, tmp_dir, allow_silent=args.allow_silent
+            scenes,
+            args.tts_engine,
+            args.voice,
+            tmp_dir,
+            vo_out,
+            allow_silent=args.allow_silent,
         )
         if tts_res is not None:
             vo_path, explicit_windows = tts_res
@@ -526,18 +563,18 @@ def main() -> None:
         total_out = round(sum(v["durationSec"] for v in scene_map.values()), 3)
         payload = {
             "hasVoiceover": True,
-            "voiceoverFile": "audio/voiceover.wav",
+            "voiceoverFile": vo_rel,
             "bgmFile": bgm_file,
             "customAssets": custom_assets,
             "totalDurationSec": total_out,
             "scenes": scene_map,
         }
     else:
-        payload = build_baseline_timing(scenes, bgm_file, custom_assets)
+        payload = build_baseline_timing(scenes, vo_rel, bgm_file, custom_assets)
 
-    TIMING_OUT.parent.mkdir(parents=True, exist_ok=True)
-    TIMING_OUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"[audio-sync] Wrote {TIMING_OUT} (total={payload['totalDurationSec']}s, vo={payload['hasVoiceover']})")
+    timing_out.parent.mkdir(parents=True, exist_ok=True)
+    timing_out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"[audio-sync] Wrote {timing_out} (total={payload['totalDurationSec']}s, vo={payload['hasVoiceover']})")
 
 
 if __name__ == "__main__":

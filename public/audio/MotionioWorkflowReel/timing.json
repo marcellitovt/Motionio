@@ -1,0 +1,921 @@
+{
+  "hasVoiceover": false,
+  "voiceoverFile": "audio/MotionioWorkflowReel/voiceover.wav",
+  "bgmFile": "audio/bgm_default.wav",
+  "customAssets": [],
+  "totalDurationSec": 47.3,
+  "scenes": {
+    "01-hook": {
+      "startSec": 0.0,
+      "durationSec": 4.0,
+      "words": [
+        {
+          "word": "Agencies",
+          "startSec": 0.18,
+          "endSec": 0.369
+        },
+        {
+          "word": "charge",
+          "startSec": 0.402,
+          "endSec": 0.59
+        },
+        {
+          "word": "fifteen",
+          "startSec": 0.624,
+          "endSec": 0.812
+        },
+        {
+          "word": "hundred",
+          "startSec": 0.846,
+          "endSec": 1.034
+        },
+        {
+          "word": "bucks",
+          "startSec": 1.067,
+          "endSec": 1.256
+        },
+        {
+          "word": "for",
+          "startSec": 1.289,
+          "endSec": 1.478
+        },
+        {
+          "word": "one",
+          "startSec": 1.511,
+          "endSec": 1.7
+        },
+        {
+          "word": "reel,",
+          "startSec": 1.733,
+          "endSec": 1.922
+        },
+        {
+          "word": "and",
+          "startSec": 1.955,
+          "endSec": 2.144
+        },
+        {
+          "word": "we",
+          "startSec": 2.177,
+          "endSec": 2.365
+        },
+        {
+          "word": "replaced",
+          "startSec": 2.399,
+          "endSec": 2.587
+        },
+        {
+          "word": "the",
+          "startSec": 2.621,
+          "endSec": 2.809
+        },
+        {
+          "word": "whole",
+          "startSec": 2.842,
+          "endSec": 3.031
+        },
+        {
+          "word": "pipeline",
+          "startSec": 3.064,
+          "endSec": 3.253
+        },
+        {
+          "word": "with",
+          "startSec": 3.286,
+          "endSec": 3.475
+        },
+        {
+          "word": "code.",
+          "startSec": 3.508,
+          "endSec": 3.697
+        }
+      ]
+    },
+    "02-keyframe-pain": {
+      "startSec": 4.0,
+      "durationSec": 3.8,
+      "words": [
+        {
+          "word": "No",
+          "startSec": 0.18,
+          "endSec": 0.439
+        },
+        {
+          "word": "dragging",
+          "startSec": 0.485,
+          "endSec": 0.743
+        },
+        {
+          "word": "hundreds",
+          "startSec": 0.789,
+          "endSec": 1.048
+        },
+        {
+          "word": "of",
+          "startSec": 1.094,
+          "endSec": 1.352
+        },
+        {
+          "word": "After",
+          "startSec": 1.398,
+          "endSec": 1.657
+        },
+        {
+          "word": "Effects",
+          "startSec": 1.703,
+          "endSec": 1.962
+        },
+        {
+          "word": "keyframes",
+          "startSec": 2.007,
+          "endSec": 2.266
+        },
+        {
+          "word": "for",
+          "startSec": 2.312,
+          "endSec": 2.571
+        },
+        {
+          "word": "six",
+          "startSec": 2.616,
+          "endSec": 2.875
+        },
+        {
+          "word": "hours",
+          "startSec": 2.921,
+          "endSec": 3.18
+        },
+        {
+          "word": "straight.",
+          "startSec": 3.225,
+          "endSec": 3.484
+        }
+      ]
+    },
+    "03-react-reveal": {
+      "startSec": 7.8,
+      "durationSec": 3.8,
+      "words": [
+        {
+          "word": "Every",
+          "startSec": 0.18,
+          "endSec": 0.417
+        },
+        {
+          "word": "motion",
+          "startSec": 0.459,
+          "endSec": 0.696
+        },
+        {
+          "word": "graphic",
+          "startSec": 0.738,
+          "endSec": 0.976
+        },
+        {
+          "word": "is",
+          "startSec": 1.017,
+          "endSec": 1.255
+        },
+        {
+          "word": "just",
+          "startSec": 1.297,
+          "endSec": 1.534
+        },
+        {
+          "word": "clean",
+          "startSec": 1.576,
+          "endSec": 1.813
+        },
+        {
+          "word": "React",
+          "startSec": 1.855,
+          "endSec": 2.092
+        },
+        {
+          "word": "components",
+          "startSec": 2.134,
+          "endSec": 2.371
+        },
+        {
+          "word": "rendered",
+          "startSec": 2.413,
+          "endSec": 2.651
+        },
+        {
+          "word": "frame",
+          "startSec": 2.692,
+          "endSec": 2.93
+        },
+        {
+          "word": "by",
+          "startSec": 2.972,
+          "endSec": 3.209
+        },
+        {
+          "word": "frame.",
+          "startSec": 3.251,
+          "endSec": 3.488
+        }
+      ]
+    },
+    "04-ai-brainstorm": {
+      "startSec": 11.6,
+      "durationSec": 4.0,
+      "words": [
+        {
+          "word": "First,",
+          "startSec": 0.18,
+          "endSec": 0.381
+        },
+        {
+          "word": "you",
+          "startSec": 0.417,
+          "endSec": 0.618
+        },
+        {
+          "word": "brainstorm",
+          "startSec": 0.653,
+          "endSec": 0.855
+        },
+        {
+          "word": "a",
+          "startSec": 0.89,
+          "endSec": 1.091
+        },
+        {
+          "word": "viral",
+          "startSec": 1.127,
+          "endSec": 1.328
+        },
+        {
+          "word": "script",
+          "startSec": 1.363,
+          "endSec": 1.564
+        },
+        {
+          "word": "with",
+          "startSec": 1.6,
+          "endSec": 1.801
+        },
+        {
+          "word": "AI",
+          "startSec": 1.837,
+          "endSec": 2.038
+        },
+        {
+          "word": "and",
+          "startSec": 2.073,
+          "endSec": 2.275
+        },
+        {
+          "word": "lock",
+          "startSec": 2.31,
+          "endSec": 2.511
+        },
+        {
+          "word": "the",
+          "startSec": 2.547,
+          "endSec": 2.748
+        },
+        {
+          "word": "scene",
+          "startSec": 2.783,
+          "endSec": 2.985
+        },
+        {
+          "word": "beats",
+          "startSec": 3.02,
+          "endSec": 3.221
+        },
+        {
+          "word": "in",
+          "startSec": 3.257,
+          "endSec": 3.458
+        },
+        {
+          "word": "JSON.",
+          "startSec": 3.493,
+          "endSec": 3.695
+        }
+      ]
+    },
+    "05-kokoro-whisper": {
+      "startSec": 15.6,
+      "durationSec": 4.5,
+      "words": [
+        {
+          "word": "Then",
+          "startSec": 0.18,
+          "endSec": 0.445
+        },
+        {
+          "word": "Kokoro",
+          "startSec": 0.492,
+          "endSec": 0.756
+        },
+        {
+          "word": "generates",
+          "startSec": 0.803,
+          "endSec": 1.068
+        },
+        {
+          "word": "your",
+          "startSec": 1.115,
+          "endSec": 1.379
+        },
+        {
+          "word": "voiceover",
+          "startSec": 1.426,
+          "endSec": 1.691
+        },
+        {
+          "word": "and",
+          "startSec": 1.738,
+          "endSec": 2.002
+        },
+        {
+          "word": "Whisper",
+          "startSec": 2.049,
+          "endSec": 2.314
+        },
+        {
+          "word": "locks",
+          "startSec": 2.361,
+          "endSec": 2.626
+        },
+        {
+          "word": "every",
+          "startSec": 2.672,
+          "endSec": 2.937
+        },
+        {
+          "word": "caption",
+          "startSec": 2.984,
+          "endSec": 3.249
+        },
+        {
+          "word": "to",
+          "startSec": 3.295,
+          "endSec": 3.56
+        },
+        {
+          "word": "the",
+          "startSec": 3.607,
+          "endSec": 3.872
+        },
+        {
+          "word": "millisecond.",
+          "startSec": 3.918,
+          "endSec": 4.183
+        }
+      ]
+    },
+    "06-sfx-layer": {
+      "startSec": 20.1,
+      "durationSec": 3.8,
+      "words": [
+        {
+          "word": "Built-in",
+          "startSec": 0.18,
+          "endSec": 0.399
+        },
+        {
+          "word": "procedural",
+          "startSec": 0.438,
+          "endSec": 0.657
+        },
+        {
+          "word": "sound",
+          "startSec": 0.695,
+          "endSec": 0.914
+        },
+        {
+          "word": "effects",
+          "startSec": 0.953,
+          "endSec": 1.172
+        },
+        {
+          "word": "drop",
+          "startSec": 1.211,
+          "endSec": 1.43
+        },
+        {
+          "word": "whooshes,",
+          "startSec": 1.468,
+          "endSec": 1.687
+        },
+        {
+          "word": "clicks,",
+          "startSec": 1.726,
+          "endSec": 1.945
+        },
+        {
+          "word": "and",
+          "startSec": 1.984,
+          "endSec": 2.203
+        },
+        {
+          "word": "stamps",
+          "startSec": 2.242,
+          "endSec": 2.461
+        },
+        {
+          "word": "on",
+          "startSec": 2.499,
+          "endSec": 2.718
+        },
+        {
+          "word": "the",
+          "startSec": 2.757,
+          "endSec": 2.976
+        },
+        {
+          "word": "exact",
+          "startSec": 3.015,
+          "endSec": 3.234
+        },
+        {
+          "word": "frame.",
+          "startSec": 3.272,
+          "endSec": 3.491
+        }
+      ]
+    },
+    "07-colab-gpu": {
+      "startSec": 23.9,
+      "durationSec": 4.5,
+      "words": [
+        {
+          "word": "Push",
+          "startSec": 0.18,
+          "endSec": 0.409
+        },
+        {
+          "word": "to",
+          "startSec": 0.45,
+          "endSec": 0.679
+        },
+        {
+          "word": "GitHub,",
+          "startSec": 0.72,
+          "endSec": 0.95
+        },
+        {
+          "word": "open",
+          "startSec": 0.99,
+          "endSec": 1.219
+        },
+        {
+          "word": "Google",
+          "startSec": 1.26,
+          "endSec": 1.489
+        },
+        {
+          "word": "Colab,",
+          "startSec": 1.53,
+          "endSec": 1.759
+        },
+        {
+          "word": "and",
+          "startSec": 1.8,
+          "endSec": 2.029
+        },
+        {
+          "word": "let",
+          "startSec": 2.07,
+          "endSec": 2.299
+        },
+        {
+          "word": "a",
+          "startSec": 2.34,
+          "endSec": 2.569
+        },
+        {
+          "word": "cloud",
+          "startSec": 2.61,
+          "endSec": 2.839
+        },
+        {
+          "word": "GPU",
+          "startSec": 2.88,
+          "endSec": 3.109
+        },
+        {
+          "word": "handle",
+          "startSec": 3.15,
+          "endSec": 3.379
+        },
+        {
+          "word": "the",
+          "startSec": 3.42,
+          "endSec": 3.649
+        },
+        {
+          "word": "heavy",
+          "startSec": 3.69,
+          "endSec": 3.919
+        },
+        {
+          "word": "render.",
+          "startSec": 3.96,
+          "endSec": 4.189
+        }
+      ]
+    },
+    "08-wan2gp-boost": {
+      "startSec": 28.4,
+      "durationSec": 3.8,
+      "words": [
+        {
+          "word": "Want",
+          "startSec": 0.18,
+          "endSec": 0.383
+        },
+        {
+          "word": "custom",
+          "startSec": 0.419,
+          "endSec": 0.623
+        },
+        {
+          "word": "AI",
+          "startSec": 0.659,
+          "endSec": 0.862
+        },
+        {
+          "word": "clips",
+          "startSec": 0.898,
+          "endSec": 1.101
+        },
+        {
+          "word": "or",
+          "startSec": 1.137,
+          "endSec": 1.341
+        },
+        {
+          "word": "cloned",
+          "startSec": 1.376,
+          "endSec": 1.58
+        },
+        {
+          "word": "voices?",
+          "startSec": 1.616,
+          "endSec": 1.819
+        },
+        {
+          "word": "Drop",
+          "startSec": 1.855,
+          "endSec": 2.058
+        },
+        {
+          "word": "Wan2GP",
+          "startSec": 2.094,
+          "endSec": 2.298
+        },
+        {
+          "word": "exports",
+          "startSec": 2.334,
+          "endSec": 2.537
+        },
+        {
+          "word": "right",
+          "startSec": 2.573,
+          "endSec": 2.776
+        },
+        {
+          "word": "into",
+          "startSec": 2.812,
+          "endSec": 3.016
+        },
+        {
+          "word": "Google",
+          "startSec": 3.051,
+          "endSec": 3.255
+        },
+        {
+          "word": "Drive.",
+          "startSec": 3.291,
+          "endSec": 3.494
+        }
+      ]
+    },
+    "09-studio-preview": {
+      "startSec": 32.2,
+      "durationSec": 3.8,
+      "words": [
+        {
+          "word": "Preview",
+          "startSec": 0.18,
+          "endSec": 0.383
+        },
+        {
+          "word": "your",
+          "startSec": 0.419,
+          "endSec": 0.623
+        },
+        {
+          "word": "MP4",
+          "startSec": 0.659,
+          "endSec": 0.862
+        },
+        {
+          "word": "inline",
+          "startSec": 0.898,
+          "endSec": 1.101
+        },
+        {
+          "word": "or",
+          "startSec": 1.137,
+          "endSec": 1.341
+        },
+        {
+          "word": "scrub",
+          "startSec": 1.376,
+          "endSec": 1.58
+        },
+        {
+          "word": "live",
+          "startSec": 1.616,
+          "endSec": 1.819
+        },
+        {
+          "word": "in",
+          "startSec": 1.855,
+          "endSec": 2.058
+        },
+        {
+          "word": "Remotion",
+          "startSec": 2.094,
+          "endSec": 2.298
+        },
+        {
+          "word": "Studio",
+          "startSec": 2.334,
+          "endSec": 2.537
+        },
+        {
+          "word": "through",
+          "startSec": 2.573,
+          "endSec": 2.776
+        },
+        {
+          "word": "a",
+          "startSec": 2.812,
+          "endSec": 3.016
+        },
+        {
+          "word": "Cloudflare",
+          "startSec": 3.051,
+          "endSec": 3.255
+        },
+        {
+          "word": "tunnel.",
+          "startSec": 3.291,
+          "endSec": 3.494
+        }
+      ]
+    },
+    "10-cost-contrast": {
+      "startSec": 36.0,
+      "durationSec": 4.5,
+      "words": [
+        {
+          "word": "Video",
+          "startSec": 0.18,
+          "endSec": 0.395
+        },
+        {
+          "word": "editors",
+          "startSec": 0.433,
+          "endSec": 0.648
+        },
+        {
+          "word": "and",
+          "startSec": 0.686,
+          "endSec": 0.901
+        },
+        {
+          "word": "AI",
+          "startSec": 0.939,
+          "endSec": 1.155
+        },
+        {
+          "word": "reel",
+          "startSec": 1.192,
+          "endSec": 1.408
+        },
+        {
+          "word": "apps",
+          "startSec": 1.446,
+          "endSec": 1.661
+        },
+        {
+          "word": "charge",
+          "startSec": 1.699,
+          "endSec": 1.914
+        },
+        {
+          "word": "sixty",
+          "startSec": 1.952,
+          "endSec": 2.167
+        },
+        {
+          "word": "bucks",
+          "startSec": 2.205,
+          "endSec": 2.42
+        },
+        {
+          "word": "a",
+          "startSec": 2.458,
+          "endSec": 2.673
+        },
+        {
+          "word": "month.",
+          "startSec": 2.711,
+          "endSec": 2.926
+        },
+        {
+          "word": "This",
+          "startSec": 2.964,
+          "endSec": 3.18
+        },
+        {
+          "word": "entire",
+          "startSec": 3.217,
+          "endSec": 3.433
+        },
+        {
+          "word": "factory",
+          "startSec": 3.471,
+          "endSec": 3.686
+        },
+        {
+          "word": "costs",
+          "startSec": 3.724,
+          "endSec": 3.939
+        },
+        {
+          "word": "zero.",
+          "startSec": 3.977,
+          "endSec": 4.192
+        }
+      ]
+    },
+    "11-two-commands": {
+      "startSec": 40.5,
+      "durationSec": 3.3,
+      "words": [
+        {
+          "word": "One",
+          "startSec": 0.18,
+          "endSec": 0.341
+        },
+        {
+          "word": "manifest",
+          "startSec": 0.37,
+          "endSec": 0.531
+        },
+        {
+          "word": "edit,",
+          "startSec": 0.56,
+          "endSec": 0.722
+        },
+        {
+          "word": "one",
+          "startSec": 0.75,
+          "endSec": 0.911
+        },
+        {
+          "word": "Colab",
+          "startSec": 0.94,
+          "endSec": 1.101
+        },
+        {
+          "word": "run,",
+          "startSec": 1.13,
+          "endSec": 1.291
+        },
+        {
+          "word": "and",
+          "startSec": 1.32,
+          "endSec": 1.481
+        },
+        {
+          "word": "a",
+          "startSec": 1.51,
+          "endSec": 1.671
+        },
+        {
+          "word": "fresh",
+          "startSec": 1.7,
+          "endSec": 1.861
+        },
+        {
+          "word": "vertical",
+          "startSec": 1.89,
+          "endSec": 2.051
+        },
+        {
+          "word": "reel",
+          "startSec": 2.08,
+          "endSec": 2.241
+        },
+        {
+          "word": "is",
+          "startSec": 2.27,
+          "endSec": 2.431
+        },
+        {
+          "word": "ready",
+          "startSec": 2.46,
+          "endSec": 2.621
+        },
+        {
+          "word": "to",
+          "startSec": 2.65,
+          "endSec": 2.811
+        },
+        {
+          "word": "post.",
+          "startSec": 2.84,
+          "endSec": 3.001
+        }
+      ]
+    },
+    "12-cta-outro": {
+      "startSec": 43.8,
+      "durationSec": 3.5,
+      "words": [
+        {
+          "word": "The",
+          "startSec": 0.18,
+          "endSec": 0.365
+        },
+        {
+          "word": "full",
+          "startSec": 0.398,
+          "endSec": 0.583
+        },
+        {
+          "word": "Motionio",
+          "startSec": 0.616,
+          "endSec": 0.801
+        },
+        {
+          "word": "template",
+          "startSec": 0.834,
+          "endSec": 1.019
+        },
+        {
+          "word": "is",
+          "startSec": 1.051,
+          "endSec": 1.237
+        },
+        {
+          "word": "open",
+          "startSec": 1.269,
+          "endSec": 1.454
+        },
+        {
+          "word": "source,",
+          "startSec": 1.487,
+          "endSec": 1.672
+        },
+        {
+          "word": "grab",
+          "startSec": 1.705,
+          "endSec": 1.89
+        },
+        {
+          "word": "the",
+          "startSec": 1.923,
+          "endSec": 2.108
+        },
+        {
+          "word": "repo",
+          "startSec": 2.141,
+          "endSec": 2.326
+        },
+        {
+          "word": "and",
+          "startSec": 2.359,
+          "endSec": 2.544
+        },
+        {
+          "word": "notebook",
+          "startSec": 2.576,
+          "endSec": 2.762
+        },
+        {
+          "word": "on",
+          "startSec": 2.794,
+          "endSec": 2.979
+        },
+        {
+          "word": "GitHub.",
+          "startSec": 3.012,
+          "endSec": 3.197
+        }
+      ]
+    }
+  }
+}

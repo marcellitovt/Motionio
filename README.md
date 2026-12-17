@@ -4,17 +4,19 @@
 
 Programmatic vertical (`1080x1920 @ 30fps`) kinetic UI motion-graphics reels built with **Remotion v4** and rendered on **Google Colab** (with optional **Wan2GP** voiceover, sound effects, and media overrides synced via Google Drive).
 
-Includes the complete 12-scene (~55s) **"The $0 Local AI Coding Agent (`OpenCode + Ollama`)"** reel featuring alternating dark/cream graph-paper grids, 3D-tilted macOS/terminal windows, kinetic sans + italic serif captions, spring stamps, animated cursors, SVG bezier connectors, audio waveforms, procedural UI SFX, and Kokoro-82M narration.
+Includes two complete Sample-1-style 12-scene reels:
+- **`MotionioWorkflowReel`** — *"Code Reels Instead of Keyframes"* (showcasing this exact Remotion + Kokoro + Whisper + Colab GPU workflow)
+- **`LocalAgentReel`** — *"The $0 Local AI Coding Agent (`OpenCode + Ollama`)"*
 
 ---
 
 ## Workflow (5 Steps)
 
-1. **Brainstorm the idea**: Define your scenes, caption tokens, SFX cues, and narration script in [`src/data/narrationManifest.json`](src/data/narrationManifest.json).
-2. **Build in Remotion**: Compose scenes from the reusable motion-graphics primitives in [`src/components/`](src/components) and register them in [`src/Video.tsx`](src/Video.tsx).
-3. **Run in Google Colab with GPU**: Open [`colab/motionio_colab.ipynb`](colab/motionio_colab.ipynb) on a Colab GPU runtime (`T4`, `L4`, or `A100`), mount Google Drive, and sync your repo from GitHub.
-   - Optionally drop **Wan2GP** outputs into Google Drive (`MyDrive/Motionio/assets/`) to override the voiceover, BGM, SFX, or custom media.
-   - Otherwise, [`scripts/prepare_audio_and_sync.py`](scripts/prepare_audio_and_sync.py) synthesizes speech automatically and runs `faster-whisper` alignment to generate `public/audio/timing.json`.
+1. **Brainstorm the idea**: Define your scenes, caption tokens, SFX cues, and narration script in [`src/data/manifests/`](src/data/manifests).
+2. **Build in Remotion**: Compose scenes from the reusable motion-graphics primitives in [`src/components/`](src/components) and register them in [`src/Video.tsx`](src/Video.tsx) and [`src/Root.tsx`](src/Root.tsx).
+3. **Run in Google Colab with GPU**: Open [`colab/motionio_colab.ipynb`](colab/motionio_colab.ipynb) on a Colab GPU runtime (`T4`, `L4`, or `A100`), select `COMPOSITION_ID`, mount Google Drive, and sync your repo from GitHub.
+   - Optionally drop **Wan2GP** outputs into Google Drive (`MyDrive/Motionio/assets/` or `assets/<COMPOSITION_ID>/`) to override the voiceover, BGM, SFX, or custom media.
+   - Otherwise, [`scripts/prepare_audio_and_sync.py`](scripts/prepare_audio_and_sync.py) synthesizes speech automatically and runs `faster-whisper` alignment to generate `public/audio/<COMPOSITION_ID>/timing.json`.
 4. **Render**: Uses `headless-shell` + `--disable-shared-memory-capture` + `--hardware-acceleration=if-possible` (NVENC GPU encoding) and copies the finished MP4 straight into `MyDrive/Motionio/renders/`.
 5. **Preview**: Plays the rendered `.mp4` directly inline in Colab (`Cell 5A`), with an optional one-click **Remotion Studio** Cloudflare Tunnel (`Cell 5B`, `*.trycloudflare.com`) for interactive frame scrubbing.
 
@@ -27,33 +29,25 @@ Motionio/
 ├── colab/
 │   └── motionio_colab.ipynb          # 7-cell Colab GPU render & preview notebook
 ├── public/
-│   ├── assets/                       # Custom Wan2GP images/clips copied at render time
+│   ├── assets/                                  # Custom Wan2GP images/clips copied at render time
 │   └── audio/
-│       ├── bgm_default.wav           # Procedural 124 BPM electronic loop
-│       ├── sfx_*.wav                 # Procedural UI SFX (whoosh, pop, click, stamp, type, chime)
-│       └── timing.json               # Scene & word-level timestamps consumed by Remotion
+│       ├── bgm_default.wav                      # Procedural 124 BPM electronic loop
+│       ├── sfx_*.wav                            # Procedural UI SFX
+│       ├── MotionioWorkflowReel/timing.json     # Per-composition Whisper timing manifest
+│       └── LocalAgentReel/timing.json
 ├── scripts/
-│   ├── generate_default_sfx.py       # Generates procedural WAV SFX & BGM loop
-│   └── prepare_audio_and_sync.py     # Drive override ingestion, TTS fallback & Whisper sync
+│   ├── generate_default_sfx.py                  # Generates procedural WAV SFX & BGM loop
+│   └── prepare_audio_and_sync.py                # Drive override ingestion, TTS fallback & Whisper sync
 ├── src/
-│   ├── components/                   # Reusable Sample-1 UI & motion primitives
-│   │   ├── AnimatedCursor.tsx
-│   │   ├── AudioWaveform.tsx
-│   │   ├── BrandIcons.tsx
-│   │   ├── GridBackground.tsx
-│   │   ├── KineticCaption.tsx
-│   │   ├── SceneShell.tsx
-│   │   ├── SceneTransition.tsx
-│   │   ├── StampBadge.tsx
-│   │   └── Window3D.tsx
+│   ├── components/                              # Reusable Sample-1 UI & motion primitives
 │   ├── data/
-│   │   ├── narrationManifest.json    # Canonical 12-scene script, captions & SFX cues
-│   │   ├── scriptLoader.ts           # Dynamic timing resolver from timing.json
-│   │   └── types.ts                  # Zod schemas & TypeScript types
-│   ├── scenes/                       # Scene01Hook.tsx .. Scene12Outro.tsx
-│   ├── theme/fonts.ts                # Plus Jakarta Sans, Playfair Display Italic, JetBrains Mono
-│   ├── Root.tsx                      # Registers LocalAgentReel (1080x1920 @ 30fps)
-│   ├── Video.tsx                     # Scene sequence, VO, BGM & frame-accurate SFX layers
+│   │   ├── manifests/                           # Per-composition narration & caption JSONs
+│   │   ├── scriptLoader.ts                      # Dynamic multi-composition timing resolver
+│   │   └── types.ts                             # Zod schemas & TypeScript types
+│   ├── scenes/                                  # LocalAgentReel & workflow/ (MotionioWorkflowReel)
+│   ├── theme/fonts.ts
+│   ├── Root.tsx                                 # Multi-composition registry
+│   ├── Video.tsx                                # Shared ReelVideo engine
 │   └── index.ts
 ├── remotion.config.ts                # Colab/Linux headless-shell & shared-memory config
 ├── package.json
@@ -111,6 +105,6 @@ npm run compositions
 
 ## Creating Another Video
 
-1. Update [`src/data/narrationManifest.json`](src/data/narrationManifest.json) with your new script beats, caption styles (`normal`, `serifItalic`, `pillGreen`, `pillRed`, `pillDark`, `highlight`), and SFX triggers.
-2. Edit or add scene components in [`src/scenes/`](src/scenes) and map their IDs in `SCENE_COMPONENTS` inside [`src/Video.tsx`](src/Video.tsx).
-3. Run `npm run typecheck` and `npm run compositions`, push to GitHub, and run **Cells 1 → 5A** in [`colab/motionio_colab.ipynb`](colab/motionio_colab.ipynb).
+1. Create `src/data/manifests/<NewReel>.json` (and generate its baseline timing with `python scripts/prepare_audio_and_sync.py --composition <NewReel> --tts-engine skip --skip-whisper`).
+2. Add scene components in `src/scenes/<slug>/` and register the new composition in [`src/data/scriptLoader.ts`](src/data/scriptLoader.ts), [`src/Video.tsx`](src/Video.tsx), and [`src/Root.tsx`](src/Root.tsx).
+3. Run `npm run typecheck` and `npm run compositions`, push to GitHub, select your new `COMPOSITION_ID` in [`colab/motionio_colab.ipynb`](colab/motionio_colab.ipynb), and run **Cells 1 → 5A**.

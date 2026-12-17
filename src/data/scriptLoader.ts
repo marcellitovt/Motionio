@@ -1,5 +1,7 @@
-import narrationManifest from './narrationManifest.json';
-import timingRaw from '../../public/audio/timing.json';
+import localAgentManifest from './manifests/LocalAgentReel.json';
+import workflowManifest from './manifests/MotionioWorkflowReel.json';
+import localAgentTimingRaw from '../../public/audio/LocalAgentReel/timing.json';
+import workflowTimingRaw from '../../public/audio/MotionioWorkflowReel/timing.json';
 import {
   SceneSpec,
   SceneSpecSchema,
@@ -8,15 +10,33 @@ import {
   TimingManifestSchema,
 } from './types';
 
-export const FPS = narrationManifest.fps;
-export const WIDTH = narrationManifest.width;
-export const HEIGHT = narrationManifest.height;
+export type CompositionId = 'LocalAgentReel' | 'MotionioWorkflowReel';
 
-export const SCENES: SceneSpec[] = narrationManifest.scenes.map((scene) =>
-  SceneSpecSchema.parse(scene)
-);
+interface RawManifest {
+  title: string;
+  fps: number;
+  width: number;
+  height: number;
+  scenes: unknown[];
+}
 
-export const TIMING: TimingManifest = TimingManifestSchema.parse(timingRaw);
+const PROJECT_REGISTRY: Record<
+  CompositionId,
+  { manifest: RawManifest; timing: unknown }
+> = {
+  LocalAgentReel: {
+    manifest: localAgentManifest,
+    timing: localAgentTimingRaw,
+  },
+  MotionioWorkflowReel: {
+    manifest: workflowManifest,
+    timing: workflowTimingRaw,
+  },
+};
+
+export const FPS = 30;
+export const WIDTH = 1080;
+export const HEIGHT = 1920;
 
 export interface ResolvedScene {
   spec: SceneSpec;
@@ -25,32 +45,48 @@ export interface ResolvedScene {
   durationInFrames: number;
 }
 
-export function resolveScenes(fps: number = FPS): {
+export function resolveScenes(
+  compositionId: CompositionId = 'LocalAgentReel',
+  fpsOverride?: number
+): {
   scenes: ResolvedScene[];
   totalFrames: number;
   timing: TimingManifest;
+  fps: number;
+  width: number;
+  height: number;
 } {
+  const entry = PROJECT_REGISTRY[compositionId];
+  const fps = fpsOverride ?? entry.manifest.fps;
+  const specs: SceneSpec[] = entry.manifest.scenes.map((scene) =>
+    SceneSpecSchema.parse(scene)
+  );
+  const timing = TimingManifestSchema.parse(entry.timing);
+
   let frameCursor = 0;
-  const resolved: ResolvedScene[] = SCENES.map((spec) => {
-    const timing = TIMING.scenes[spec.id] ?? {
+  const resolved: ResolvedScene[] = specs.map((spec) => {
+    const sceneTiming = timing.scenes[spec.id] ?? {
       startSec: frameCursor / fps,
       durationSec: spec.defaultDurationSec,
       words: [],
     };
-    const durationInFrames = Math.max(30, Math.round(timing.durationSec * fps));
-    const entry: ResolvedScene = {
+    const durationInFrames = Math.max(30, Math.round(sceneTiming.durationSec * fps));
+    const item: ResolvedScene = {
       spec,
-      timing,
+      timing: sceneTiming,
       startFrame: frameCursor,
       durationInFrames,
     };
     frameCursor += durationInFrames;
-    return entry;
+    return item;
   });
 
   return {
     scenes: resolved,
     totalFrames: frameCursor,
-    timing: TIMING,
+    timing,
+    fps,
+    width: entry.manifest.width,
+    height: entry.manifest.height,
   };
 }

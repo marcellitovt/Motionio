@@ -11,7 +11,9 @@ Config.setHardwareAcceleration('if-possible');
 
 if (isColabOrLinux) {
   Config.setChromeMode('chrome-for-testing');
-  Config.setChromiumOpenGlRenderer('angle-egl');
+  // Avoids shared-memory bitmap stride/tiling glitches on headless Linux containers
+  Config.setDisableSharedMemoryCapture(true);
+  Config.setChromiumOpenGlRenderer('swangle');
   Config.setChromiumFlags({
     'no-sandbox': true,
     'disable-dev-shm-usage': true,

@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import subprocess
+import traceback
 import wave
 from pathlib import Path
 
@@ -100,10 +101,12 @@ def synthesize_tts_scenes(
     tts_engine: str,
     voice: str,
     tmp_dir: Path,
+    allow_silent: bool = False,
 ) -> tuple[Path, list[tuple[float, float]]] | None:
     """Synthesize per-scene audio and concatenate cleanly, returning exact scene windows."""
     tmp_dir.mkdir(parents=True, exist_ok=True)
     pause_sec = 0.16
+    errors: list[str] = []
 
     if tts_engine in ("auto", "kokoro"):
         try:
@@ -112,13 +115,15 @@ def synthesize_tts_scenes(
             import numpy as np  # type: ignore
 
             print("[audio-sync] Generating voiceover with Kokoro-82M...")
-            pipeline = KPipeline(lang_code="a")
+            pipeline = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
             kokoro_voice = voice if voice.startswith(("af_", "am_")) else "am_adam"
             scene_wavs: list[Path] = []
             for idx, sc in enumerate(scenes):
                 chunks = []
                 for _, _, audio in pipeline(sc["spokenText"], voice=kokoro_voice, speed=1.08):
-                    chunks.append(audio)
+                    if hasattr(audio, "detach"):
+                        audio = audio.detach().cpu().numpy()
+                    chunks.append(np.asarray(audio, dtype=np.float32))
                 combined = np.concatenate(chunks) if chunks else np.zeros(24000, dtype="float32")
                 raw_path = tmp_dir / f"scene_{idx:02d}_raw.wav"
                 norm_path = tmp_dir / f"scene_{idx:02d}.wav"
@@ -127,6 +132,8 @@ def synthesize_tts_scenes(
                 scene_wavs.append(norm_path)
             return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir)
         except Exception as exc:
+            traceback.print_exc()
+            errors.append(f"kokoro: {exc}")
             if tts_engine == "kokoro":
                 raise RuntimeError(f"Kokoro TTS failed: {exc}") from exc
             print(f"[audio-sync] Kokoro unavailable ({exc}); trying edge-tts...")
@@ -152,10 +159,51 @@ def synthesize_tts_scenes(
             scene_wavs = asyncio.run(_gen_all())
             return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir)
         except Exception as exc:
+            traceback.print_exc()
+            errors.append(f"edge-tts: {exc}")
             if tts_engine == "edge":
                 raise RuntimeError(f"edge-tts failed: {exc}") from exc
-            print(f"[audio-sync] edge-tts unavailable ({exc}); keeping default baseline timings.")
+            print(f"[audio-sync] edge-tts unavailable ({exc}); trying gTTS fallback...")
 
+    if tts_engine in ("auto", "gtts"):
+        try:
+            from gtts import gTTS  # type: ignore
+
+            print("[audio-sync] Generating voiceover with gTTS fallback...")
+            scene_wavs = []
+            for idx, sc in enumerate(scenes):
+                mp3_path = tmp_dir / f"scene_{idx:02d}_gtts.mp3"
+                wav_path = tmp_dir / f"scene_{idx:02d}.wav"
+                gTTS(text=sc["spokenText"], lang="en", slow=False).save(str(mp3_path))
+                run_ffmpeg(
+                    [
+                        "-i",
+                        str(mp3_path),
+                        "-af",
+                        "atempo=1.18",
+                        "-ac",
+                        "1",
+                        "-ar",
+                        "44100",
+                        "-sample_fmt",
+                        "s16",
+                        str(wav_path),
+                    ]
+                )
+                scene_wavs.append(wav_path)
+            return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir)
+        except Exception as exc:
+            traceback.print_exc()
+            errors.append(f"gtts: {exc}")
+            if tts_engine == "gtts":
+                raise RuntimeError(f"gTTS failed: {exc}") from exc
+
+    if errors and not allow_silent:
+        raise RuntimeError(
+            "All TTS engines failed ("
+            + "; ".join(errors)
+            + "). Drop a Wan2GP voiceover.wav into Drive assets or pass --tts-engine skip."
+        )
     return None
 
 
@@ -363,12 +411,13 @@ def main() -> None:
     parser.add_argument("--drive-dir", type=str, default="", help="Optional Google Drive assets directory")
     parser.add_argument(
         "--tts-engine",
-        choices=("auto", "kokoro", "edge", "skip"),
+        choices=("auto", "kokoro", "edge", "gtts", "skip"),
         default="auto",
         help="Fallback TTS generator when no Drive voiceover exists",
     )
     parser.add_argument("--voice", type=str, default="am_adam", help="Voice ID for Kokoro or edge-tts")
     parser.add_argument("--force-tts", action="store_true", help="Ignore existing voiceover and synthesize TTS")
+    parser.add_argument("--allow-silent", action="store_true", help="Continue without VO if TTS engines fail")
     parser.add_argument("--whisper-model", type=str, default="base.en")
     parser.add_argument("--skip-whisper", action="store_true")
     args = parser.parse_args()
@@ -383,7 +432,9 @@ def main() -> None:
     tmp_dir = ROOT / ".remotion" / "audio_tmp"
 
     if (vo_path is None or args.force_tts) and args.tts_engine != "skip":
-        tts_res = synthesize_tts_scenes(scenes, args.tts_engine, args.voice, tmp_dir)
+        tts_res = synthesize_tts_scenes(
+            scenes, args.tts_engine, args.voice, tmp_dir, allow_silent=args.allow_silent
+        )
         if tts_res is not None:
             vo_path, explicit_windows = tts_res
 

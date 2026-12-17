@@ -10,7 +10,7 @@ const AGENT_TASKS = [
   { label: 'Files', detail: 'Scanning 48 source files...', Icon: FileSearch, color: '#60a5fa' },
   { label: 'Terminal', detail: '$ npm run typecheck', Icon: Terminal, color: '#f59e0b' },
   { label: 'Git', detail: 'Patching src/auth/jwt.ts (+18/-4)', Icon: GitCommit, color: '#f472b6' },
-  { label: 'Tests', detail: '14/14 unit tests passed ✓', Icon: FlaskConical, color: '#4ade80' },
+  { label: 'Tests', detail: '14/14 unit tests passed', Icon: FlaskConical, color: '#4ade80' },
 ];
 
 export const Scene07AutonomousApps: React.FC<SceneProps> = ({
@@ -112,9 +112,13 @@ export const Scene07AutonomousApps: React.FC<SceneProps> = ({
                 fontSize: 25,
                 fontWeight: 600,
                 color: activeIdx === 3 ? '#4ade80' : '#f5f4f0',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
               }}
             >
-              {activeTask.detail}
+              <span>{activeTask.detail}</span>
+              {activeIdx === 3 ? <Check size={24} color="#4ade80" strokeWidth={3} /> : null}
             </div>
           </div>
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Check } from 'lucide-react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { FONTS } from '../theme/fonts';
 
@@ -8,6 +9,7 @@ interface StampBadgeProps {
   variant?: 'green' | 'red' | 'gold' | 'dark';
   rotateDeg?: number;
   fontSize?: number;
+  showCheck?: boolean;
   style?: React.CSSProperties;
 }
 
@@ -47,6 +49,7 @@ export const StampBadge: React.FC<StampBadgeProps> = ({
   variant = 'green',
   rotateDeg = -5,
   fontSize = 36,
+  showCheck = false,
   style,
 }) => {
   const frame = useCurrentFrame();
@@ -88,7 +91,10 @@ export const StampBadge: React.FC<StampBadgeProps> = ({
         ...style,
       }}
     >
-      {label}
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
+        {label}
+        {showCheck ? <Check size={Math.round(fontSize * 0.9)} strokeWidth={3.4} /> : null}
+      </span>
     </div>
   );
 };

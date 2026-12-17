@@ -208,7 +208,8 @@ export const Scene01Hook: React.FC<SceneProps> = ({
         </Window3D>
 
         <StampBadge
-          label="OPEN SOURCE ✓"
+          label="OPEN SOURCE"
+          showCheck
           triggerFrame={stampFrame}
           variant="green"
           rotateDeg={-6}

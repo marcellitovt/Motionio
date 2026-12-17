@@ -1,4 +1,5 @@
 import React from 'react';
+import { Check } from 'lucide-react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { OllamaLogo, OpenCodeLogo } from '../components/BrandIcons';
 import { SceneProps, SceneShell } from '../components/SceneShell';
@@ -182,9 +183,13 @@ export const Scene09Models: React.FC<SceneProps> = ({
                   fontSize: 22,
                   color: '#4ade80',
                   marginTop: 4,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
                 }}
               >
-                model: {MODELS[activeModelIdx].name} ✓
+                <span>model: {MODELS[activeModelIdx].name}</span>
+                <Check size={20} color="#4ade80" strokeWidth={3} />
               </div>
             </div>
           </div>

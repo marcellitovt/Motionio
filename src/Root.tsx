@@ -18,7 +18,7 @@ export const RemotionRoot: React.FC = () => {
       schema={VideoCompositionPropsSchema}
       defaultProps={{
         accentColor: '#ff4f28',
-        bgmVolume: 0.16,
+        bgmVolume: 0.12,
         showWatermark: false,
       }}
       calculateMetadata={async () => {

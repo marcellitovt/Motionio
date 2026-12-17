@@ -2,7 +2,7 @@
   "template": "sample4-blueprint",
   "id": "03_dev_sprint_workflows",
   "title": "5 AI Coding Workflows That 3x Shipping Speed",
-  "enabled": true,
+  "enabled": false,
   "outputFilename": "dev-sprint-workflows.mp4",
   "shirtColor": "#ef4444",
   "accentColor": "#ef4444",

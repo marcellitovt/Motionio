@@ -10,6 +10,7 @@ import {
   Sample2JobData,
   Sample3HudData,
   Sample4BlueprintData,
+  Sample5MythData,
   TemplateRuntimeProps,
 } from './queueTypes';
 import { SceneSpecSchema, TimingManifest, TimingManifestSchema } from './types';
@@ -161,6 +162,34 @@ export const DEFAULT_SAMPLE4_DATA: Sample4BlueprintData = {
   },
 };
 
+export const DEFAULT_SAMPLE5_DATA: Sample5MythData = {
+  badgeTag: 'CEK FAKTA',
+  headerRight: 'EDISI HARIAN',
+  accentColor: '#dc2626',
+  blocks: {
+    '01-hook': {
+      kind: 'myth-hook',
+      sceneId: '01-hook',
+      claimTag: 'MITOS POPULER',
+      headline: 'Cas HP semalaman',
+      highlightPhrase: 'merusak baterai?',
+      subNote: 'Sering didengar, jarang dicek faktanya.',
+      questionBadge: 'MITOS ATAU FAKTA?',
+    },
+    '02-verdict': {
+      kind: 'myth-verdict',
+      sceneId: '02-verdict',
+      mythTitle: 'ANGGAPAN UMUM',
+      mythQuote: '"Listrik terus masuk sampai baterai meledak."',
+      stampText: 'MITOS',
+      verdictVariant: 'red',
+      factTag: 'FAKTA TEKNIS',
+      factAnswer: 'Chip PMIC otomatis memutus arus saat 100%.',
+      factDetail: 'Smartphone modern mengatur trickle charge dengan aman.',
+    },
+  },
+};
+
 function buildPreviewTiming(scenesInput: Array<{ id: string; defaultDurationSec: number; spokenText: string }>): {
   manifest: RawManifest;
   timing: TimingManifest;
@@ -294,11 +323,32 @@ export function getFallbackSample4Props(): {
   return { ...base, sample4Data: DEFAULT_SAMPLE4_DATA };
 }
 
+export function getFallbackSample5Props(): {
+  manifest: RawManifest;
+  timing: TimingManifest;
+  sample5Data: Sample5MythData;
+} {
+  const base = buildPreviewTiming([
+    {
+      id: '01-hook',
+      defaultDurationSec: 4.0,
+      spokenText: 'Katanya cas HP semalaman bikin baterai rusak, benarkah?',
+    },
+    {
+      id: '02-verdict',
+      defaultDurationSec: 4.0,
+      spokenText: 'Faktanya, chip manajemen daya memutus arus penuh secara otomatis.',
+    },
+  ]);
+  return { ...base, sample5Data: DEFAULT_SAMPLE5_DATA };
+}
+
 export type FallbackTemplateKind =
   | 'sample2-listicle'
   | 'sample1-story'
   | 'sample3-hud'
-  | 'sample4-blueprint';
+  | 'sample4-blueprint'
+  | 'sample5-mythbuster';
 
 export function resolveRuntimeManifestAndTiming(
   props: TemplateRuntimeProps,
@@ -310,11 +360,13 @@ export function resolveRuntimeManifestAndTiming(
   sample1Blocks: Record<string, Sample1Block>;
   sample3Data: Sample3HudData;
   sample4Data: Sample4BlueprintData;
+  sample5Data: Sample5MythData;
 } {
   const s2Fallback = getFallbackSample2Props();
   const s1Fallback = getFallbackSample1Props();
   const s3Fallback = getFallbackSample3Props();
   const s4Fallback = getFallbackSample4Props();
+  const s5Fallback = getFallbackSample5Props();
 
   const defaultByKind =
     kind === 'sample2-listicle'
@@ -323,7 +375,9 @@ export function resolveRuntimeManifestAndTiming(
         ? s1Fallback
         : kind === 'sample3-hud'
           ? s3Fallback
-          : s4Fallback;
+          : kind === 'sample4-blueprint'
+            ? s4Fallback
+            : s5Fallback;
 
   return {
     manifest: props.manifest ?? defaultByKind.manifest,
@@ -332,5 +386,6 @@ export function resolveRuntimeManifestAndTiming(
     sample1Blocks: props.sample1Blocks ?? s1Fallback.sample1Blocks,
     sample3Data: props.sample3Data ?? s3Fallback.sample3Data,
     sample4Data: props.sample4Data ?? s4Fallback.sample4Data,
+    sample5Data: props.sample5Data ?? s5Fallback.sample5Data,
   };
 }

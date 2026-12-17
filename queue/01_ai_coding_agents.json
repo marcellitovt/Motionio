@@ -1,7 +1,7 @@
 {
   "template": "sample2-listicle",
   "id": "01_ai_coding_agents",
-  "enabled": true,
+  "enabled": false,
   "outputFilename": "ai-coding-agents.mp4",
   "accentColor": "#ff4f28",
   "bgmVolume": 0.14,

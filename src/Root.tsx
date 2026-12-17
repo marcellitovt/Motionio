@@ -25,6 +25,7 @@ import {
   Sample2TemplateVideo,
   Sample3TemplateVideo,
   Sample4TemplateVideo,
+  Sample5TemplateVideo,
 } from './Video';
 
 interface ReelEntry {
@@ -69,6 +70,12 @@ const TEMPLATES: TemplateEntry[] = [
     kind: 'sample4-blueprint',
     defaultJobId: 'sample4-template-preview',
     component: Sample4TemplateVideo,
+  },
+  {
+    id: 'Sample5Template',
+    kind: 'sample5-mythbuster',
+    defaultJobId: 'sample5-template-preview',
+    component: Sample5TemplateVideo,
   },
 ];
 

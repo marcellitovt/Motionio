@@ -394,6 +394,70 @@ export const Sample4BlueprintDataSchema = z.object({
 });
 export type Sample4BlueprintData = z.infer<typeof Sample4BlueprintDataSchema>;
 
+export const Sample5MythHookBlockSchema = z.object({
+  kind: z.literal('myth-hook'),
+  sceneId: z.string(),
+  claimTag: z.string(),
+  headline: z.string(),
+  highlightPhrase: z.string(),
+  subNote: z.string(),
+  questionBadge: z.string().default('MITOS ATAU FAKTA?'),
+});
+
+export const Sample5MythVerdictBlockSchema = z.object({
+  kind: z.literal('myth-verdict'),
+  sceneId: z.string(),
+  mythTitle: z.string(),
+  mythQuote: z.string(),
+  stampText: z.string().default('MITOS'),
+  verdictVariant: z.enum(['red', 'green']).default('red'),
+  factTag: z.string(),
+  factAnswer: z.string(),
+  factDetail: z.string(),
+});
+
+export const Sample5FactEvidenceBlockSchema = z.object({
+  kind: z.literal('fact-evidence'),
+  sceneId: z.string(),
+  headerLabel: z.string(),
+  keyStat: z.string(),
+  keyLabel: z.string(),
+  points: z
+    .array(
+      z.object({
+        icon: z.string().optional(),
+        title: z.string(),
+        sub: z.string(),
+      })
+    )
+    .min(2),
+});
+
+export const Sample5DailyRuleCtaBlockSchema = z.object({
+  kind: z.literal('daily-rule-cta'),
+  sceneId: z.string(),
+  headerLabel: z.string(),
+  rules: z.array(z.string()).min(2),
+  ctaText: z.string(),
+  ctaBadge: z.string(),
+});
+
+export const Sample5BlockSchema = z.discriminatedUnion('kind', [
+  Sample5MythHookBlockSchema,
+  Sample5MythVerdictBlockSchema,
+  Sample5FactEvidenceBlockSchema,
+  Sample5DailyRuleCtaBlockSchema,
+]);
+export type Sample5Block = z.infer<typeof Sample5BlockSchema>;
+
+export const Sample5MythDataSchema = z.object({
+  badgeTag: z.string().default('CEK FAKTA'),
+  headerRight: z.string().default('EDISI HARIAN'),
+  accentColor: z.string().default('#dc2626'),
+  blocks: z.record(z.string(), Sample5BlockSchema),
+});
+export type Sample5MythData = z.infer<typeof Sample5MythDataSchema>;
+
 export const TemplateRuntimePropsSchema = z.object({
   jobId: z.string().default('template-preview'),
   manifest: RawManifestSchema.optional(),
@@ -402,6 +466,7 @@ export const TemplateRuntimePropsSchema = z.object({
   sample1Blocks: z.record(z.string(), Sample1BlockSchema).optional(),
   sample3Data: Sample3HudDataSchema.optional(),
   sample4Data: Sample4BlueprintDataSchema.optional(),
+  sample5Data: Sample5MythDataSchema.optional(),
   accentColor: z.string().default('#ff4f28'),
   bgmVolume: z.number().min(0).max(1).default(0.14),
   showWatermark: z.boolean().default(false),

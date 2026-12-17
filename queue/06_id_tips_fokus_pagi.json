@@ -1,0 +1,298 @@
+{
+  "template": "sample4-blueprint",
+  "id": "06_id_tips_fokus_pagi",
+  "title": "5 Kebiasaan Pagi 15 Menit Bikin Fokus Seharian",
+  "enabled": true,
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "outputFilename": "id-tips-fokus-pagi.mp4",
+  "shirtColor": "#ef4444",
+  "accentColor": "#ef4444",
+  "bgmVolume": 0.14,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Lima kebiasaan pagi simpel cuma lima belas menit yang bikin fokus kerja naik tajam seharian.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "pop", "atProgress": 0.4 }
+      ],
+      "block": {
+        "kind": "checklist-hook",
+        "sceneId": "01-hook",
+        "eyebrow": "TIPS HARIAN PAGI",
+        "title": "5 kebiasaan",
+        "highlightTitle": "anti-mager.",
+        "highlightColor": "#ef4444",
+        "items": [
+          {
+            "index": 1,
+            "title": "Tunda buka medsos 20 menit",
+            "bars": [
+              { "heightPct": 85, "color": "#ef4444" },
+              { "heightPct": 30, "color": "#16a34a" },
+              { "heightPct": 85, "color": "#ef4444" }
+            ]
+          },
+          {
+            "index": 2,
+            "title": "Cahaya matahari pagi 5 menit",
+            "bars": [
+              { "heightPct": 60, "color": "#f97316", "shape": "ramp" },
+              { "heightPct": 78, "color": "#f97316", "shape": "ramp" },
+              { "heightPct": 92, "color": "#f97316", "shape": "ramp" }
+            ]
+          },
+          {
+            "index": 3,
+            "title": "Tulis 1 prioritas utama",
+            "bars": [
+              { "heightPct": 80, "color": "#ec4899" },
+              { "heightPct": 80, "color": "#ec4899" },
+              { "heightPct": 80, "color": "#ec4899" }
+            ]
+          },
+          {
+            "index": 4,
+            "title": "Blok fokus 25 menit pertama",
+            "bars": [
+              { "heightPct": 90, "color": "#eab308" },
+              { "heightPct": 40, "color": "#16a34a" },
+              { "heightPct": 90, "color": "#eab308" }
+            ]
+          },
+          {
+            "index": 5,
+            "title": "Minum air putih sebelum kerja",
+            "bars": [
+              { "heightPct": 82, "color": "#2563eb" },
+              { "heightPct": 82, "color": "#2563eb" },
+              { "heightPct": 45, "color": "#16a34a" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-step-notif",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Pertama: jangan langsung scroll notifikasi begitu bangun supaya dopamin pagi tidak bocor duluan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.58 }
+      ],
+      "block": {
+        "kind": "interval-sprint",
+        "sceneId": "02-step-notif",
+        "stepTag": "1 DARI 5",
+        "title": "Puasa layar",
+        "highlightTitle": "20 menit",
+        "accentColor": "#ef4444",
+        "pills": [
+          { "label": "MODE PESAWAT", "color": "#ef4444" },
+          { "label": "OTAK LEBIH TENANG", "color": "#16a34a" }
+        ],
+        "counterPrefix": "MENIT",
+        "bars": [
+          { "heightPct": 90, "color": "#ef4444" },
+          { "heightPct": 32, "color": "#16a34a" },
+          { "heightPct": 90, "color": "#ef4444" },
+          { "heightPct": 32, "color": "#16a34a" }
+        ],
+        "slopeDeg": 0,
+        "proofHeader": "MANFAAT LANGSUNG",
+        "proofMetric": "MENTAL LEBIH JERNIH",
+        "proofSource": "Riset Atensi Digital Harian"
+      }
+    },
+    {
+      "id": "03-step-sun",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Kedua: naikkan energi alami lewat cahaya matahari lima menit di teras atau jendela terbuka.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.58 }
+      ],
+      "block": {
+        "kind": "interval-sprint",
+        "sceneId": "03-step-sun",
+        "stepTag": "2 DARI 5",
+        "title": "Cahaya",
+        "highlightTitle": "matahari pagi",
+        "accentColor": "#f97316",
+        "pills": [
+          { "label": "5 MENIT LUAR", "color": "#f97316" },
+          { "label": "TIDUR MALAM LEBIH NYENYAK", "color": "#16a34a" }
+        ],
+        "counterPrefix": "TAHAP",
+        "bars": [
+          { "heightPct": 72, "color": "#f97316", "shape": "ramp" },
+          { "heightPct": 40, "color": "#16a34a" },
+          { "heightPct": 86, "color": "#f97316", "shape": "ramp" },
+          { "heightPct": 40, "color": "#16a34a" }
+        ],
+        "slopeDeg": -7,
+        "proofHeader": "JAM BIOLOGIS ON-TIME",
+        "proofMetric": "+35% KESIAPAN ENERGI",
+        "proofSource": "Protokol Ritme Sirkadian"
+      }
+    },
+    {
+      "id": "04-step-mit",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Ketiga: tulis satu tugas terpenting hari ini di kertas kecil sebelum membuka laptop atau aplikasi chat.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.58 }
+      ],
+      "block": {
+        "kind": "interval-sprint",
+        "sceneId": "04-step-mit",
+        "stepTag": "3 DARI 5",
+        "title": "Satu target",
+        "highlightTitle": "utama",
+        "accentColor": "#e11d48",
+        "pills": [
+          { "label": "RULE OF 1", "color": "#e11d48" },
+          { "label": "BEBAS BINGUNG", "color": "#16a34a" }
+        ],
+        "counterPrefix": "FOKUS",
+        "bars": [
+          { "heightPct": 88, "color": "#e11d48" },
+          { "heightPct": 34, "color": "#cbd5e1" },
+          { "heightPct": 88, "color": "#e11d48" },
+          { "heightPct": 34, "color": "#cbd5e1" }
+        ],
+        "slopeDeg": 0,
+        "proofHeader": "KERJA TERARAH",
+        "proofMetric": "2X CEPAT SELESAI",
+        "proofSource": "Metode Single-Task Pagi"
+      }
+    },
+    {
+      "id": "05-step-sprint",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Keempat dan kelima: minum segelas air lalu kunci timer dua puluh lima menit kerja fokus tanpa multitasking.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.58 }
+      ],
+      "block": {
+        "kind": "interval-sprint",
+        "sceneId": "05-step-sprint",
+        "stepTag": "4-5 DARI 5",
+        "title": "Air + timer",
+        "highlightTitle": "25 menit",
+        "accentColor": "#2563eb",
+        "pills": [
+          { "label": "HIDRASI OTAMU", "color": "#2563eb" },
+          { "label": "1 SESI DEEP WORK", "color": "#16a34a" }
+        ],
+        "counterPrefix": "BLOK",
+        "bars": [
+          { "heightPct": 90, "color": "#2563eb" },
+          { "heightPct": 90, "color": "#2563eb" },
+          { "heightPct": 90, "color": "#2563eb" },
+          { "heightPct": 36, "color": "#16a34a" }
+        ],
+        "slopeDeg": 0,
+        "proofHeader": "HASIL HARIAN",
+        "proofMetric": "FOKUS TAHAN LAMA",
+        "proofSource": "Kebiasaan Sederhana Harian"
+      }
+    },
+    {
+      "id": "06-outro",
+      "theme": "cream",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Pilih satu kebiasaan mulai besok pagi, dan komen FOKUS buat simpan jadwal rutinitas mingguannya.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.48 },
+        { "type": "chime", "atProgress": 0.7 }
+      ],
+      "block": {
+        "kind": "checklist-outro",
+        "sceneId": "06-outro",
+        "eyebrow": "MULAI BESOK",
+        "title": "Pilih",
+        "highlightTitle": "satu.",
+        "highlightIndex": 1,
+        "items": [
+          {
+            "index": 1,
+            "title": "Tunda buka medsos 20 menit",
+            "bars": [
+              { "heightPct": 85, "color": "#ef4444" },
+              { "heightPct": 30, "color": "#16a34a" }
+            ]
+          },
+          {
+            "index": 2,
+            "title": "Cahaya matahari pagi 5 menit",
+            "bars": [
+              { "heightPct": 60, "color": "#f97316", "shape": "ramp" },
+              { "heightPct": 88, "color": "#f97316", "shape": "ramp" }
+            ]
+          },
+          {
+            "index": 3,
+            "title": "Tulis 1 prioritas utama",
+            "bars": [
+              { "heightPct": 80, "color": "#ec4899" },
+              { "heightPct": 80, "color": "#ec4899" }
+            ]
+          },
+          {
+            "index": 4,
+            "title": "Blok fokus 25 menit pertama",
+            "bars": [
+              { "heightPct": 90, "color": "#eab308" },
+              { "heightPct": 40, "color": "#16a34a" }
+            ]
+          },
+          {
+            "index": 5,
+            "title": "Minum air putih sebelum kerja",
+            "bars": [
+              { "heightPct": 82, "color": "#2563eb" },
+              { "heightPct": 82, "color": "#2563eb" }
+            ]
+          }
+        ],
+        "commentTop": "KOMEN",
+        "commentKeyword": "FOKUS",
+        "sheetHeader": "JADWAL HARIAN · 15 MENIT PAGI",
+        "sheetTitle": "Pagi rapi, kerjaan kelar cepat",
+        "sheetRows": [
+          {
+            "day": "PAGI",
+            "cells": [
+              { "label": "Air Putih", "color": "#2563eb" },
+              { "label": "Berjemur", "color": "#f97316" },
+              { "label": "No Scroll", "color": "#ef4444" }
+            ]
+          },
+          {
+            "day": "KERJA",
+            "cells": [
+              { "label": "1 Target", "color": "#e11d48" },
+              { "label": "Timer 25m", "color": "#16a34a" },
+              { "label": "Istirahat", "color": "#eab308", "textColor": "#0e1828" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

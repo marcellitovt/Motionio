@@ -4,11 +4,11 @@
 
 Programmatic vertical (`1080x1920 @ 30fps`) kinetic UI motion-graphics reels built with **Remotion v4** and rendered on **Google Colab** (with optional **Wan2GP** voiceover, sound effects, and media overrides synced via Google Drive).
 
-Includes three coded `1080x1920 @ 30fps` reels plus four data-driven batch templates (`Sample2Template`, `Sample1Template`, `Sample3Template`, and `Sample4Template`):
+Includes three coded `1080x1920 @ 30fps` reels plus five data-driven batch templates (`Sample1Template` through `Sample5Template`):
 - **`Sample2AiReposReel`** *(Sample-2 neo-brutalist listicle)* — *"9 AI GitHub Repos That Replace $7,000+/yr of Paid Tools"* (`ComfyUI`, `Wan2GP`, `Kokoro-82M`, `OpenCode`, `Ollama`, `Open WebUI`, `Remotion`, `Faster-Whisper`, `n8n`)
 - **`MotionioWorkflowReel`** *(Sample-1 teardown)* — *"Code Reels Instead of Keyframes"* (showcasing this exact Remotion + Kokoro + Whisper + Colab pipeline)
 - **`LocalAgentReel`** *(Sample-1 teardown)* — *"The $0 Local AI Coding Agent (`OpenCode + Ollama`)"*
-- **Data-Driven Queue Templates** — Drive `Sample1Template`, `Sample2Template`, `Sample3Template` (Dark Tactical HUD), and `Sample4Template` (Blueprint Stick-Runner) directly from `queue/*.json` or `MyDrive/Motionio/queue/*.json` without writing new `.tsx` files (ships with 3 enabled queued reels: `01_ai_coding_agents`, `02_local_ai_video_hud`, `03_dev_sprint_workflows`)
+- **Data-Driven Queue Templates** — Drive `Sample1Template`, `Sample2Template`, `Sample3Template` (Dark Tactical HUD), `Sample4Template` (Blueprint Stick-Runner), and `Sample5Template` (Editorial Myth-Buster) directly from `queue/*.json` or `MyDrive/Motionio/queue/*.json` (supporting bilingual `en` / `id` voiceover & Whisper auto-routing across 8 enabled EN + ID queued reels)
 
 ---
 
@@ -99,6 +99,8 @@ Cell 1 mounts Google Drive and creates two folders under `DRIVE_WORK_DIR` (`/con
 | **`GL_BACKEND`** | `default` · `swangle` · `angle-egl` · `vulkan` | Chromium GPU/GL backend. Keep `default` with `headless-shell`; Cell 4 probes non-default GL backends when using `chrome-for-testing`. |
 | **`OUTPUT_FILENAME`** | `auto` | Output filename when `RUN_MODE = "single"` (`auto` or blank resolves to `<COMPOSITION_ID>.mp4`). Ignored in batch modes. |
 | **`CONCURRENCY`** | `2` | Maximum Remotion render tabs; Cell 4 clamps this to `os.cpu_count()` (`2` cores on standard T4 VMs). |
+| **`AUTO_DISCONNECT`** | `True` *(checked)* | When `True`, Cell 6 polls until all active Remotion/FFmpeg/Studio processes exit cleanly, waits `IDLE_GRACE_SECONDS`, and calls `google.colab.runtime.unassign()` so idle GPUs don't burn compute units. |
+| **`IDLE_GRACE_SECONDS`** | `20` | Grace window (seconds) after all processes finish before Cell 6 disconnects the runtime (lets you view Cell 5A output or click Stop to stay connected). |
 
 ### 3. Automatic Voiceover & Whisper Sync
 If no `voiceover.*` override exists in Drive, [`scripts/prepare_audio_and_sync.py`](scripts/prepare_audio_and_sync.py) cascades across Python 3.13-compatible TTS engines (`--tts-engine auto`):
@@ -123,13 +125,14 @@ Instead of running one reel at a time, set `RUN_MODE` in Cell 1 of [`colab/motio
 
 - **`single`** — Fast 1-video mode using `COMPOSITION_ID` (exact legacy behavior).
 - **`compositions_batch`** — Batch-renders every comma-separated composition in `BATCH_COMPOSITIONS`.
-- **`json_queue`** — Discovers enabled `.json` jobs from repo `queue/` + Drive `MyDrive/Motionio/queue/` and renders them using `Sample2Template` / `Sample1Template` without new `.tsx`.
+- **`json_queue`** — Discovers enabled `.json` jobs from repo `queue/` + Drive `MyDrive/Motionio/queue/` and renders them using `Sample2Template`, `Sample1Template`, `Sample3Template`, or `Sample4Template` without new `.tsx`.
 - **`all`** — Combines `BATCH_COMPOSITIONS` and `json_queue` into one unattended Colab run.
 
 Key batch guarantees:
 1. **Bundle once, render all**: Cell 4 bundles webpack a single time (`npx remotion bundle --out-dir .remotion/bundle`) and iterates over each pending `.mp4` sequentially.
-2. **Resume-safe skipping**: Existing MP4s in `MyDrive/Motionio/renders/` are marked `SKIPPED` unless `FORCE_RERENDER = True`.
-3. **Fault isolation & preview selector**: Single-job failures are logged into `.remotion/queue_report.json` without halting the rest of the queue, and Cell 5A renders a Pass/Skip/Fail table plus an interactive MP4 dropdown preview.
+2. **Per-job timing & Drive reports**: Tracks `audioSyncSec`, `bundleSec`, `renderSec`, and `totalJobSec` per job (printed live and saved to `.remotion/queue_report.json` + `MyDrive/Motionio/renders/queue_report.json`, or `last_single_report.json` in single mode).
+3. **Resume-safe skipping**: Existing MP4s in `MyDrive/Motionio/renders/` are marked `SKIPPED` unless `FORCE_RERENDER = True`.
+4. **Fault isolation, preview & auto-disconnect**: Single-job failures are logged without halting the queue, Cell 5A provides an interactive MP4 dropdown preview, and Cell 6 waits until zero active processes remain before automatically disconnecting the Colab runtime when `AUTO_DISCONNECT = True`.
 
 Run the queue pre-sync locally with:
 

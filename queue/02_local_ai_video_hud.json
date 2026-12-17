@@ -2,7 +2,7 @@
   "template": "sample3-hud",
   "id": "02_local_ai_video_hud",
   "title": "Colab T4 AI Video Guide",
-  "enabled": true,
+  "enabled": false,
   "outputFilename": "local-ai-video-hud.mp4",
   "badgeTag": "T4 GUIDE",
   "brandTitle": "MOTIONIO GPU WORKFLOW",

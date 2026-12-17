@@ -1,0 +1,117 @@
+{
+  "template": "sample5-mythbuster",
+  "id": "05_id_mitos_minum_kopi",
+  "title": "Mitos Minum Kopi Langsung Bangun Tidur",
+  "enabled": true,
+  "language": "id",
+  "voice": "id-ID-GadisNeural",
+  "outputFilename": "id-mitos-minum-kopi.mp4",
+  "badgeTag": "MITOS PAGI",
+  "headerRight": "SAINS HARIAN",
+  "accentColor": "#b45309",
+  "bgmVolume": 0.14,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "cream",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Bangun jam enam pagi langsung seduh kopi biar melek? Ternyata itu malah bikin cepat ngantuk siang harinya!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "pop", "atProgress": 0.45 }
+      ],
+      "block": {
+        "kind": "myth-hook",
+        "sceneId": "01-hook",
+        "claimTag": "KEBIASAAN PAGI",
+        "headline": "Ngopi jam 6 pagi",
+        "highlightPhrase": "bikin fokus seharian?",
+        "subNote": "Kenapa jam 2 siang malah lemas dan ngantuk berat?",
+        "questionBadge": "CEK FAKTANYA!"
+      }
+    },
+    {
+      "id": "02-verdict",
+      "theme": "cream",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Faktanya, saat baru bangun tidur hormon kortisol sedang memuncak. Minum kafein terlalu pagi bikin efeknya tumpul.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "stamp", "atProgress": 0.24 },
+        { "type": "whoosh", "atProgress": 0.5 }
+      ],
+      "block": {
+        "kind": "myth-verdict",
+        "sceneId": "02-verdict",
+        "mythTitle": "KEBIASAAN SALAH",
+        "mythQuote": "\"Semakin cepat ngopi setelah bangun, semakin bertenaga.\"",
+        "stampText": "KURANG TEPAT",
+        "verdictVariant": "red",
+        "factTag": "WAKTU EMAS KAFEINE",
+        "factAnswer": "Tunggu 60-90 menit setelah bangun.",
+        "factDetail": "Biarkan kortisol alami turun dulu sebelum kafein masuk ke reseptor."
+      }
+    },
+    {
+      "id": "03-evidence",
+      "theme": "cream",
+      "defaultDurationSec": 5.4,
+      "spokenText": "Dengan menunggu sekitar satu jam, adenosin sisa tidur tersapu bersih dan kamu bebas dari crash sore hari.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.15 }
+      ],
+      "block": {
+        "kind": "fact-evidence",
+        "sceneId": "03-evidence",
+        "headerLabel": "EFEK RITME TUBUH",
+        "keyLabel": "Jeda ideal kopi pertama",
+        "keyStat": "90 MNT",
+        "points": [
+          {
+            "icon": "clock",
+            "title": "Jam 09:30 - 11:30 pagi",
+            "sub": "Kortisol mulai landai, kafein bekerja maksimal."
+          },
+          {
+            "icon": "zap",
+            "title": "Tanpa caffeine crash jam 2 siang",
+            "sub": "Energi stabil tanpa rasa gelisah berlebih."
+          },
+          {
+            "icon": "activity",
+            "title": "Minum air putih dulu saat bangun",
+            "sub": "Rehidrasi otak sebelum asupan kafein pertama."
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-rules-cta",
+      "theme": "cream",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Coba besok pagi: minum segelas air putih dulu, kena sinar matahari sebentar, baru ngopi satu setengah jam kemudian.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.35 },
+        { "type": "chime", "atProgress": 0.72 }
+      ],
+      "block": {
+        "kind": "daily-rule-cta",
+        "sceneId": "04-rules-cta",
+        "headerLabel": "RUTINITAS PAGI ANTI-NGANTUK",
+        "rules": [
+          "Minum 1 gelas air putih tepat saat bangun",
+          "Berjemur 5-10 menit buat reset jam biologis",
+          "Seduh kopi pertamamu 90 menit setelah melek"
+        ],
+        "ctaText": "Save biar nggak lupa besok pagi!",
+        "ctaBadge": "SAVE TIPS"
+      }
+    }
+  ]
+}

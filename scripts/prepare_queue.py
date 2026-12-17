@@ -121,6 +121,7 @@ TEMPLATE_COMPOSITIONS: dict[str, str] = {
     "sample1-story": "Sample1Template",
     "sample3-hud": "Sample3Template",
     "sample4-blueprint": "Sample4Template",
+    "sample5-mythbuster": "Sample5Template",
 }
 
 
@@ -163,6 +164,15 @@ def build_template_payload(template: str, job: dict, job_id: str) -> tuple[dict,
         return manifest, {
             "sample4Data": {
                 "shirtColor": job.get("shirtColor", "#ef4444"),
+                "blocks": blocks,
+            }
+        }
+    if template == "sample5-mythbuster":
+        return manifest, {
+            "sample5Data": {
+                "badgeTag": job.get("badgeTag", "CEK FAKTA"),
+                "headerRight": job.get("headerRight", "EDISI HARIAN"),
+                "accentColor": job.get("accentColor", "#dc2626"),
                 "blocks": blocks,
             }
         }
@@ -306,6 +316,7 @@ def main() -> None:
                 }
             )
 
+    plan_start = time.time()
     plan_jobs: list[dict] = []
 
     for item in discovered:
@@ -323,6 +334,7 @@ def main() -> None:
             "reason": "",
             "durationSec": None,
             "hasVoiceover": None,
+            "audioSyncSec": None,
             "error": None,
         }
 
@@ -348,16 +360,36 @@ def main() -> None:
                 continue
 
         print(f"\n=== [prepare_queue] Syncing {job_id} ({item['template']}) ===")
+        t_sync = time.time()
         try:
+            raw_cfg = item.get("rawData") or {}
+            job_lang = str(raw_cfg.get("language", "en")).strip().lower()
+            is_english = job_lang.startswith("en")
+            eff_tts = args.tts_engine
+            if eff_tts != "skip" and raw_cfg.get("ttsEngine"):
+                eff_tts = str(raw_cfg["ttsEngine"])
+            elif eff_tts == "auto" and not is_english:
+                eff_tts = "edge"
+
+            eff_voice = str(raw_cfg.get("voice") or args.voice)
+            if not is_english and "Neural" not in eff_voice:
+                eff_voice = "id-ID-ArdiNeural" if job_lang.startswith("id") else args.voice
+
+            eff_whisper = str(raw_cfg.get("whisperModel") or args.whisper_model)
+            if not is_english and eff_whisper.endswith(".en"):
+                eff_whisper = eff_whisper[:-3]
+
             sync_cmd = [
                 sys.executable,
                 str(ROOT / "scripts" / "prepare_audio_and_sync.py"),
                 "--tts-engine",
-                args.tts_engine,
+                eff_tts,
                 "--voice",
-                args.voice,
+                eff_voice,
                 "--whisper-model",
-                args.whisper_model,
+                eff_whisper,
+                "--lang",
+                job_lang,
             ]
             if args.drive_assets_dir:
                 sync_cmd.extend(["--drive-dir", args.drive_assets_dir])
@@ -408,14 +440,18 @@ def main() -> None:
             entry["reason"] = "audio_sync_error"
             entry["error"] = str(exc)
             print(f"[prepare_queue] ERROR on {job_id}: {exc}")
+        finally:
+            entry["audioSyncSec"] = round(time.time() - t_sync, 2)
 
         plan_jobs.append(entry)
 
+    total_sync_sec = round(time.time() - plan_start, 2)
     plan_payload = {
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "mode": args.mode,
         "driveRendersDir": args.drive_renders_dir,
         "forceRerender": bool(args.force_rerender),
+        "totalAudioSyncSec": total_sync_sec,
         "jobs": plan_jobs,
     }
     PLAN_PATH.write_text(json.dumps(plan_payload, indent=2), encoding="utf-8")
@@ -426,11 +462,12 @@ def main() -> None:
 
     print("\n=== Queue Plan Summary ===")
     print(f"Plan file: {PLAN_PATH}")
-    print(f"Pending: {pending_cnt} | Skipped: {skipped_cnt} | Failed: {failed_cnt}")
+    print(f"Pending: {pending_cnt} | Skipped: {skipped_cnt} | Failed: {failed_cnt} | Sync time: {total_sync_sec:.1f}s")
     for j in plan_jobs:
         dur_str = f"{j['durationSec']}s" if j["durationSec"] is not None else "-"
+        sync_str = f"sync {j['audioSyncSec']:.1f}s" if j.get("audioSyncSec") is not None else "sync -"
         reason_str = f" ({j['reason']})" if j["reason"] else ""
-        print(f"  - [{j['status']}] {j['jobId']} -> {j['outputFilename']} | {j['compositionId']} | {dur_str}{reason_str}")
+        print(f"  - [{j['status']}] {j['jobId']} -> {j['outputFilename']} | {j['compositionId']} | {dur_str} | {sync_str}{reason_str}")
 
 
 if __name__ == "__main__":

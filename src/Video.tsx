@@ -29,6 +29,7 @@ import { Sample2RepoScene } from './scenes/sample2/Sample2RepoScene';
 import { Sample1TemplateScene } from './scenes/templates/Sample1TemplateScenes';
 import { Sample3TemplateScene } from './scenes/templates/Sample3TemplateScenes';
 import { Sample4TemplateScene } from './scenes/templates/Sample4TemplateScenes';
+import { Sample5TemplateScene } from './scenes/templates/Sample5TemplateScenes';
 import { WfScene01Hook } from './scenes/workflow/WfScene01Hook';
 import { WfScene02KeyframePain } from './scenes/workflow/WfScene02KeyframePain';
 import { WfScene03ReactReveal } from './scenes/workflow/WfScene03ReactReveal';
@@ -364,6 +365,39 @@ export const Sample4TemplateVideo: React.FC<TemplateRuntimeProps> = (props) => {
             timing={scene.timing}
             durationInFrames={scene.durationInFrames}
             shirtColor={s4.shirtColor}
+            block={block}
+          />
+        );
+      }}
+    />
+  );
+};
+
+export const Sample5TemplateVideo: React.FC<TemplateRuntimeProps> = (props) => {
+  const runtime = resolveRuntimeManifestAndTiming(props, 'sample5-mythbuster');
+  const { scenes, timing } = resolveScenesFromData(
+    runtime.manifest,
+    runtime.timing,
+    runtime.manifest.fps
+  );
+  const s5 = runtime.sample5Data;
+
+  return (
+    <TimelineVideo
+      scenes={scenes}
+      timing={timing}
+      bgmVolume={props.bgmVolume ?? 0.14}
+      renderScene={(scene) => {
+        const fallbackHook = Object.values(s5.blocks)[0];
+        const block = s5.blocks[scene.spec.id] ?? fallbackHook;
+        return (
+          <Sample5TemplateScene
+            spec={scene.spec}
+            timing={scene.timing}
+            durationInFrames={scene.durationInFrames}
+            badgeTag={s5.badgeTag}
+            headerRight={s5.headerRight}
+            accentColor={s5.accentColor}
             block={block}
           />
         );

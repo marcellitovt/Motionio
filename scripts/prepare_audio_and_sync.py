@@ -158,13 +158,16 @@ def synthesize_tts_scenes(
     tmp_dir: Path,
     out_vo: Path,
     allow_silent: bool = False,
+    lang: str = "en",
 ) -> tuple[Path, list[tuple[float, float]]] | None:
     """Synthesize per-scene audio and concatenate cleanly, returning exact scene windows."""
     tmp_dir.mkdir(parents=True, exist_ok=True)
     pause_sec = 0.16
     errors: list[str] = []
+    lang_code = (lang or "en").split("-")[0].lower()
+    is_english = lang_code == "en"
 
-    if tts_engine in ("auto", "kokoro"):
+    if tts_engine == "kokoro" or (tts_engine == "auto" and is_english):
         try:
             from kokoro_onnx import Kokoro  # type: ignore
             import soundfile as sf  # type: ignore
@@ -191,7 +194,7 @@ def synthesize_tts_scenes(
                 raise RuntimeError(f"Kokoro-ONNX TTS failed: {exc}") from exc
             print(f"[audio-sync] kokoro-onnx unavailable ({exc}); trying piper-tts...")
 
-    if tts_engine in ("auto", "piper"):
+    if tts_engine == "piper" or (tts_engine == "auto" and is_english):
         try:
             try:
                 from piper import PiperVoice, SynthesisConfig  # type: ignore
@@ -222,7 +225,8 @@ def synthesize_tts_scenes(
         try:
             import edge_tts  # type: ignore
 
-            edge_voice = voice if "Neural" in voice else "en-US-AndrewMultilingualNeural"
+            default_neural = "id-ID-ArdiNeural" if lang_code == "id" else "en-US-AndrewMultilingualNeural"
+            edge_voice = voice if "Neural" in voice else default_neural
             print(f"[audio-sync] Generating voiceover with edge-tts ({edge_voice})...")
 
             async def _gen_all() -> list[Path]:
@@ -254,7 +258,7 @@ def synthesize_tts_scenes(
             for idx, sc in enumerate(scenes):
                 mp3_path = tmp_dir / f"scene_{idx:02d}_gtts.mp3"
                 wav_path = tmp_dir / f"scene_{idx:02d}.wav"
-                gTTS(text=sc["spokenText"], lang="en", slow=False).save(str(mp3_path))
+                gTTS(text=sc["spokenText"], lang=lang_code, slow=False).save(str(mp3_path))
                 run_ffmpeg(
                     [
                         "-i",
@@ -337,13 +341,15 @@ def load_audio_16k_float32(vo_path: Path) -> "np.ndarray":
     return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
 
 
-def extract_whisper_words(vo_path: Path, model_name: str) -> list[dict]:
+def extract_whisper_words(vo_path: Path, model_name: str, lang: str = "en") -> list[dict]:
     try:
         from faster_whisper import WhisperModel  # type: ignore
     except ImportError:
         print("[audio-sync] faster-whisper not installed; skipping word-level alignment.")
         return []
 
+    lang_code = (lang or "en").split("-")[0].lower()
+    effective_model = model_name[:-3] if lang_code != "en" and model_name.endswith(".en") else model_name
     audio_16k = load_audio_16k_float32(vo_path)
 
     attempts: list[tuple[str, str]] = [("cpu", "int8")]
@@ -357,9 +363,9 @@ def extract_whisper_words(vo_path: Path, model_name: str) -> list[dict]:
 
     for device, compute_type in attempts:
         try:
-            print(f"[audio-sync] Running faster-whisper ({model_name} on {device})...")
-            model = WhisperModel(model_name, device=device, compute_type=compute_type)
-            segments, _ = model.transcribe(audio_16k, word_timestamps=True)
+            print(f"[audio-sync] Running faster-whisper ({effective_model} lang={lang_code} on {device})...")
+            model = WhisperModel(effective_model, device=device, compute_type=compute_type)
+            segments, _ = model.transcribe(audio_16k, word_timestamps=True, language=lang_code)
             words: list[dict] = []
             for seg in segments:
                 if not seg.words:
@@ -517,6 +523,7 @@ def sync_manifest_audio(
     allow_silent: bool = False,
     whisper_model: str = "base.en",
     skip_whisper: bool = False,
+    lang: str = "en",
 ) -> dict:
     if not manifest_path.exists():
         raise FileNotFoundError(f"Manifest not found: {manifest_path}")
@@ -543,13 +550,14 @@ def sync_manifest_audio(
             tmp_dir,
             vo_out,
             allow_silent=allow_silent,
+            lang=lang,
         )
         if tts_res is not None:
             vo_path, explicit_windows = tts_res
 
     if vo_path is not None and vo_path.exists():
         total_dur = get_wav_duration(vo_path)
-        whisper_words = [] if skip_whisper else extract_whisper_words(vo_path, whisper_model)
+        whisper_words = [] if skip_whisper else extract_whisper_words(vo_path, whisper_model, lang=lang)
         scene_map = align_words_to_scenes(scenes, whisper_words, explicit_windows, total_dur)
         total_out = round(sum(v["durationSec"] for v in scene_map.values()), 3)
         payload = {
@@ -600,6 +608,7 @@ def main() -> None:
     parser.add_argument("--force-tts", action="store_true", help="Ignore existing voiceover and synthesize TTS")
     parser.add_argument("--allow-silent", action="store_true", help="Continue without VO if TTS engines fail")
     parser.add_argument("--whisper-model", type=str, default="base.en")
+    parser.add_argument("--lang", type=str, default="en", help="Spoken language code (e.g., en, id)")
     parser.add_argument("--skip-whisper", action="store_true")
     args = parser.parse_args()
 
@@ -629,6 +638,7 @@ def main() -> None:
         allow_silent=args.allow_silent,
         whisper_model=args.whisper_model,
         skip_whisper=args.skip_whisper,
+        lang=args.lang,
     )
 
 

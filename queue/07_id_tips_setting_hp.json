@@ -1,0 +1,123 @@
+{
+  "template": "sample3-hud",
+  "id": "07_id_tips_setting_hp",
+  "title": "3 Setting HP Wajib Ubah Biar Hemat Baterai & Kuota",
+  "enabled": true,
+  "language": "id",
+  "voice": "id-ID-GadisNeural",
+  "outputFilename": "id-tips-setting-hp.mp4",
+  "badgeTag": "TIPS HP",
+  "brandTitle": "PANDUAN HEMAT HARIAN",
+  "accentColor": "#b8ff28",
+  "bgmVolume": 0.14,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hero",
+      "theme": "dark",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Baterai cepat habis dan kuota bocor padahal jarang dipakai? Cek tiga setting HP yang sering bikin boros ini.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "pop", "atProgress": 0.45 }
+      ],
+      "block": {
+        "kind": "hero-route",
+        "sceneId": "01-hero",
+        "eyebrow": "TIPS HEMAT",
+        "title": "3 SETTING HP WAJIB",
+        "calloutTitle": "ANTI BOROS",
+        "calloutSub": "| BATERAI LEBIH AWET · KUOTA TIDAK BOCOR DIAM-DIAM"
+      }
+    },
+    {
+      "id": "02-meter",
+      "theme": "dark",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Pertama, batasi penyegaran aplikasi latar belakang yang diam-diam menyedot baterai dan kuota setiap menit.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "type", "atProgress": 0.2 },
+        { "type": "stamp", "atProgress": 0.65 }
+      ],
+      "block": {
+        "kind": "meter-segments",
+        "sceneId": "02-meter",
+        "title": "1. PENGISAP DAYA",
+        "eyebrow": "| AKTIVITAS DIAM-DIAM",
+        "minLabel": "HEMAT 0%",
+        "maxLabel": "BOROS 100%",
+        "segments": ["BG DATA", "AUTO PLAY", "GPS", "SYNC"],
+        "metricPrefix": "HEMAT",
+        "metricHighlight": "HINGGA 35%"
+      }
+    },
+    {
+      "id": "03-nodes",
+      "theme": "dark",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Matikan background refresh aplikasi jarang pakai, matikan autoplay video, dan atur izin lokasi hanya saat aplikasi dibuka.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.08 },
+        { "type": "click", "atProgress": 0.55 }
+      ],
+      "block": {
+        "kind": "node-trace",
+        "sceneId": "03-nodes",
+        "title": "2. 4 LANGKAH UBAH",
+        "subTitle": "= LANGSUNG KERASA",
+        "nodes": ["BG DATA", "AUTOPLAY", "LOKASI", "WIFI SCAN"],
+        "ruleTitle": "CUKUP UBAH SEKALI SAJA",
+        "ruleSub": "SEMUA PENGURAS DAYA OTOMATIS TERKUNCI"
+      }
+    },
+    {
+      "id": "04-radar",
+      "theme": "dark",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Faktanya, fitur pemindaian Wi-Fi dan Bluetooth selalu aktif di latar belakang walaupun tombol utamanya sudah dimatikan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.2 }
+      ],
+      "block": {
+        "kind": "radar-card",
+        "sceneId": "04-radar",
+        "eyebrow": "| FAKTA TERSEMBUNYI",
+        "title": "SCANNING",
+        "accentTitle": "= TETAP JALAN DI BACKGROUND",
+        "descLines": [
+          "MATIKAN WI-FI & BLUETOOTH SCANNING",
+          "DI PENGATURAN LOKASI AGAR HP BISA TIDUR NYENYAK"
+        ],
+        "pulseLabel": "BATERAI STAND-BY JAUH LEBIH AWET"
+      }
+    },
+    {
+      "id": "05-cta",
+      "theme": "dark",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Langsung cek pengaturan HP kamu sekarang dan simpan video ini biar gampang dipraktikkan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.35 }
+      ],
+      "block": {
+        "kind": "cta-outro",
+        "sceneId": "05-cta",
+        "questionTop": "SUDAH UBAH",
+        "questionHighlight": "SETTING HP-MU?",
+        "row1Icon": "zap",
+        "row1Title": "SIMPAN & PRAKTIKKAN",
+        "row1Highlight": "CEK MENU PENGATURAN SEKARANG",
+        "row2Icon": "share",
+        "row2Title": "BAGIKAN KE KELUARGA",
+        "row2Sub": "Bantu orang terdekat hemat kuota & baterai"
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "template": "sample5-mythbuster",
+  "id": "04_id_mitos_cas_hp",
+  "title": "Mitos Cas HP Semalaman Bikin Baterai Rusak",
+  "enabled": true,
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "outputFilename": "id-mitos-cas-hp.mp4",
+  "badgeTag": "CEK FAKTA",
+  "headerRight": "MITOS TECH HARIAN",
+  "accentColor": "#dc2626",
+  "bgmVolume": 0.14,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "cream",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Banyak yang bilang cas HP semalaman bikin baterai cepat rusak atau meledak. Benarkah?",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "pop", "atProgress": 0.45 }
+      ],
+      "block": {
+        "kind": "myth-hook",
+        "sceneId": "01-hook",
+        "claimTag": "KLAIM POPULER",
+        "headline": "Cas HP semalaman",
+        "highlightPhrase": "bikin baterai rusak?",
+        "subNote": "Katanya sih bikin gembung... yuk cek faktanya.",
+        "questionBadge": "MITOS ATAU FAKTA?"
+      }
+    },
+    {
+      "id": "02-verdict",
+      "theme": "cream",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Jawabannya mitos! HP zaman sekarang punya chip pengatur daya yang otomatis memutus arus saat penuh.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "stamp", "atProgress": 0.24 },
+        { "type": "whoosh", "atProgress": 0.5 }
+      ],
+      "block": {
+        "kind": "myth-verdict",
+        "sceneId": "02-verdict",
+        "mythTitle": "MITOS LAMA",
+        "mythQuote": "\"Arus listrik terus dipaksa masuk saat baterai penuh seratus persen.\"",
+        "stampText": "MITOS",
+        "verdictVariant": "red",
+        "factTag": "FAKTA SEBENARNYA",
+        "factAnswer": "Chip PMIC otomatis memutus arus saat 100%.",
+        "factDetail": "Overcharging hampir mustahil terjadi selama memakai charger standar resmi."
+      }
+    },
+    {
+      "id": "03-evidence",
+      "theme": "cream",
+      "defaultDurationSec": 5.4,
+      "spokenText": "Yang sebenarnya bikin baterai cepat drop bukanlah waktu casnya, melainkan suhu panas berlebih dan baterai sering habis total ke nol.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.15 }
+      ],
+      "block": {
+        "kind": "fact-evidence",
+        "sceneId": "03-evidence",
+        "headerLabel": "PENYEBAB ASLI BATERAI DROP",
+        "keyLabel": "Musuh utama Li-Ion adalah panas",
+        "keyStat": ">40 C",
+        "points": [
+          {
+            "icon": "zap",
+            "title": "Main game sambil dicas",
+            "sub": "Suhu ganda bikin sel kimia baterai cepat aus."
+          },
+          {
+            "icon": "shield",
+            "title": "Tutup bantal saat cas",
+            "sub": "Panas terjebak merusak kesehatan baterai."
+          },
+          {
+            "icon": "activity",
+            "title": "Sering dibiarkan nol persen",
+            "sub": "Tegangan terlalu rendah memicu degradasi sel."
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-rules-cta",
+      "theme": "cream",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Biar baterai awet bertahun-tahun, cas santai antara dua puluh hingga delapan puluh persen dan lepas casing tebal saat panas.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.35 },
+        { "type": "chime", "atProgress": 0.72 }
+      ],
+      "block": {
+        "kind": "daily-rule-cta",
+        "sceneId": "04-rules-cta",
+        "headerLabel": "3 KEBIASAAN HARIAN AMAN",
+        "rules": [
+          "Jaga baterai di kisaran 20% sampai 80%",
+          "Jangan taruh HP di bawah bantal saat dicas",
+          "Aktifkan fitur Optimized Charging di setting"
+        ],
+        "ctaText": "Kirim ke teman yang parno cas malam!",
+        "ctaBadge": "SAVE & SHARE"
+      }
+    }
+  ]
+}

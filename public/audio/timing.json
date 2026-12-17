@@ -1,0 +1,861 @@
+{
+  "hasVoiceover": false,
+  "voiceoverFile": "audio/voiceover.wav",
+  "bgmFile": "audio/bgm_default.wav",
+  "customAssets": [],
+  "totalDurationSec": 46.5,
+  "scenes": {
+    "01-hook": {
+      "startSec": 0.0,
+      "durationSec": 4.0,
+      "words": [
+        {
+          "word": "Someone",
+          "startSec": 0.18,
+          "endSec": 0.396
+        },
+        {
+          "word": "just",
+          "startSec": 0.434,
+          "endSec": 0.649
+        },
+        {
+          "word": "replaced",
+          "startSec": 0.687,
+          "endSec": 0.903
+        },
+        {
+          "word": "a",
+          "startSec": 0.941,
+          "endSec": 1.156
+        },
+        {
+          "word": "two-hundred-dollar",
+          "startSec": 1.194,
+          "endSec": 1.41
+        },
+        {
+          "word": "AI",
+          "startSec": 1.448,
+          "endSec": 1.663
+        },
+        {
+          "word": "coding",
+          "startSec": 1.701,
+          "endSec": 1.917
+        },
+        {
+          "word": "sub,",
+          "startSec": 1.955,
+          "endSec": 2.171
+        },
+        {
+          "word": "and",
+          "startSec": 2.209,
+          "endSec": 2.424
+        },
+        {
+          "word": "made",
+          "startSec": 2.462,
+          "endSec": 2.678
+        },
+        {
+          "word": "it",
+          "startSec": 2.716,
+          "endSec": 2.931
+        },
+        {
+          "word": "completely",
+          "startSec": 2.969,
+          "endSec": 3.185
+        },
+        {
+          "word": "open",
+          "startSec": 3.223,
+          "endSec": 3.438
+        },
+        {
+          "word": "source.",
+          "startSec": 3.476,
+          "endSec": 3.692
+        }
+      ]
+    },
+    "02-social-proof": {
+      "startSec": 4.0,
+      "durationSec": 4.0,
+      "words": [
+        {
+          "word": "Now",
+          "startSec": 0.18,
+          "endSec": 0.412
+        },
+        {
+          "word": "developers",
+          "startSec": 0.453,
+          "endSec": 0.685
+        },
+        {
+          "word": "everywhere",
+          "startSec": 0.726,
+          "endSec": 0.958
+        },
+        {
+          "word": "are",
+          "startSec": 0.999,
+          "endSec": 1.231
+        },
+        {
+          "word": "running",
+          "startSec": 1.272,
+          "endSec": 1.504
+        },
+        {
+          "word": "full",
+          "startSec": 1.545,
+          "endSec": 1.777
+        },
+        {
+          "word": "AI",
+          "startSec": 1.818,
+          "endSec": 2.051
+        },
+        {
+          "word": "coding",
+          "startSec": 2.092,
+          "endSec": 2.324
+        },
+        {
+          "word": "agents",
+          "startSec": 2.365,
+          "endSec": 2.597
+        },
+        {
+          "word": "locally",
+          "startSec": 2.638,
+          "endSec": 2.87
+        },
+        {
+          "word": "for",
+          "startSec": 2.911,
+          "endSec": 3.143
+        },
+        {
+          "word": "zero",
+          "startSec": 3.184,
+          "endSec": 3.416
+        },
+        {
+          "word": "dollars.",
+          "startSec": 3.457,
+          "endSec": 3.689
+        }
+      ]
+    },
+    "03-hero-tribute": {
+      "startSec": 8.0,
+      "durationSec": 3.0,
+      "words": [
+        {
+          "word": "All",
+          "startSec": 0.18,
+          "endSec": 0.451
+        },
+        {
+          "word": "thanks",
+          "startSec": 0.499,
+          "endSec": 0.77
+        },
+        {
+          "word": "to",
+          "startSec": 0.817,
+          "endSec": 1.088
+        },
+        {
+          "word": "open-source",
+          "startSec": 1.136,
+          "endSec": 1.407
+        },
+        {
+          "word": "builders",
+          "startSec": 1.455,
+          "endSec": 1.726
+        },
+        {
+          "word": "shipping",
+          "startSec": 1.774,
+          "endSec": 2.045
+        },
+        {
+          "word": "insanely",
+          "startSec": 2.092,
+          "endSec": 2.363
+        },
+        {
+          "word": "fast.",
+          "startSec": 2.411,
+          "endSec": 2.682
+        }
+      ]
+    },
+    "04-teardown": {
+      "startSec": 11.0,
+      "durationSec": 4.5,
+      "words": [
+        {
+          "word": "Someone",
+          "startSec": 0.18,
+          "endSec": 0.467
+        },
+        {
+          "word": "wired",
+          "startSec": 0.517,
+          "endSec": 0.804
+        },
+        {
+          "word": "OpenCode",
+          "startSec": 0.855,
+          "endSec": 1.142
+        },
+        {
+          "word": "straight",
+          "startSec": 1.192,
+          "endSec": 1.479
+        },
+        {
+          "word": "into",
+          "startSec": 1.53,
+          "endSec": 1.817
+        },
+        {
+          "word": "local",
+          "startSec": 1.867,
+          "endSec": 2.154
+        },
+        {
+          "word": "Ollama",
+          "startSec": 2.205,
+          "endSec": 2.492
+        },
+        {
+          "word": "models",
+          "startSec": 2.542,
+          "endSec": 2.829
+        },
+        {
+          "word": "in",
+          "startSec": 2.88,
+          "endSec": 3.167
+        },
+        {
+          "word": "five",
+          "startSec": 3.217,
+          "endSec": 3.504
+        },
+        {
+          "word": "minutes",
+          "startSec": 3.555,
+          "endSec": 3.842
+        },
+        {
+          "word": "flat.",
+          "startSec": 3.892,
+          "endSec": 4.179
+        }
+      ]
+    },
+    "05-reveal": {
+      "startSec": 15.5,
+      "durationSec": 3.5,
+      "words": [
+        {
+          "word": "And",
+          "startSec": 0.18,
+          "endSec": 0.439
+        },
+        {
+          "word": "just",
+          "startSec": 0.485,
+          "endSec": 0.744
+        },
+        {
+          "word": "like",
+          "startSec": 0.79,
+          "endSec": 1.049
+        },
+        {
+          "word": "that,",
+          "startSec": 1.095,
+          "endSec": 1.354
+        },
+        {
+          "word": "your",
+          "startSec": 1.4,
+          "endSec": 1.659
+        },
+        {
+          "word": "local",
+          "startSec": 1.705,
+          "endSec": 1.964
+        },
+        {
+          "word": "coding",
+          "startSec": 2.01,
+          "endSec": 2.269
+        },
+        {
+          "word": "stack",
+          "startSec": 2.315,
+          "endSec": 2.574
+        },
+        {
+          "word": "was",
+          "startSec": 2.62,
+          "endSec": 2.879
+        },
+        {
+          "word": "born.",
+          "startSec": 2.925,
+          "endSec": 3.184
+        }
+      ]
+    },
+    "06-demo-plan-build": {
+      "startSec": 19.0,
+      "durationSec": 5.0,
+      "words": [
+        {
+          "word": "You",
+          "startSec": 0.18,
+          "endSec": 0.407
+        },
+        {
+          "word": "prompt",
+          "startSec": 0.448,
+          "endSec": 0.675
+        },
+        {
+          "word": "it,",
+          "startSec": 0.715,
+          "endSec": 0.943
+        },
+        {
+          "word": "it",
+          "startSec": 0.983,
+          "endSec": 1.21
+        },
+        {
+          "word": "reads",
+          "startSec": 1.251,
+          "endSec": 1.478
+        },
+        {
+          "word": "your",
+          "startSec": 1.518,
+          "endSec": 1.746
+        },
+        {
+          "word": "repo,",
+          "startSec": 1.786,
+          "endSec": 2.013
+        },
+        {
+          "word": "switches",
+          "startSec": 2.054,
+          "endSec": 2.281
+        },
+        {
+          "word": "from",
+          "startSec": 2.321,
+          "endSec": 2.549
+        },
+        {
+          "word": "Plan",
+          "startSec": 2.589,
+          "endSec": 2.816
+        },
+        {
+          "word": "to",
+          "startSec": 2.856,
+          "endSec": 3.084
+        },
+        {
+          "word": "Build",
+          "startSec": 3.124,
+          "endSec": 3.352
+        },
+        {
+          "word": "mode,",
+          "startSec": 3.392,
+          "endSec": 3.619
+        },
+        {
+          "word": "and",
+          "startSec": 3.659,
+          "endSec": 3.887
+        },
+        {
+          "word": "ships",
+          "startSec": 3.927,
+          "endSec": 4.155
+        },
+        {
+          "word": "fixes",
+          "startSec": 4.195,
+          "endSec": 4.422
+        },
+        {
+          "word": "fast.",
+          "startSec": 4.462,
+          "endSec": 4.69
+        }
+      ]
+    },
+    "07-autonomous-apps": {
+      "startSec": 24.0,
+      "durationSec": 4.0,
+      "words": [
+        {
+          "word": "Reading",
+          "startSec": 0.18,
+          "endSec": 0.431
+        },
+        {
+          "word": "files,",
+          "startSec": 0.476,
+          "endSec": 0.727
+        },
+        {
+          "word": "running",
+          "startSec": 0.772,
+          "endSec": 1.023
+        },
+        {
+          "word": "terminal",
+          "startSec": 1.067,
+          "endSec": 1.319
+        },
+        {
+          "word": "commands,",
+          "startSec": 1.363,
+          "endSec": 1.615
+        },
+        {
+          "word": "editing",
+          "startSec": 1.659,
+          "endSec": 1.911
+        },
+        {
+          "word": "code,",
+          "startSec": 1.955,
+          "endSec": 2.206
+        },
+        {
+          "word": "checking",
+          "startSec": 2.251,
+          "endSec": 2.502
+        },
+        {
+          "word": "tests,",
+          "startSec": 2.547,
+          "endSec": 2.798
+        },
+        {
+          "word": "it",
+          "startSec": 2.843,
+          "endSec": 3.094
+        },
+        {
+          "word": "just",
+          "startSec": 3.138,
+          "endSec": 3.39
+        },
+        {
+          "word": "works.",
+          "startSec": 3.434,
+          "endSec": 3.686
+        }
+      ]
+    },
+    "08-price-contrast": {
+      "startSec": 28.0,
+      "durationSec": 4.5,
+      "words": [
+        {
+          "word": "Cloud",
+          "startSec": 0.18,
+          "endSec": 0.344
+        },
+        {
+          "word": "AI",
+          "startSec": 0.373,
+          "endSec": 0.537
+        },
+        {
+          "word": "plans",
+          "startSec": 0.566,
+          "endSec": 0.73
+        },
+        {
+          "word": "charge",
+          "startSec": 0.759,
+          "endSec": 0.922
+        },
+        {
+          "word": "up",
+          "startSec": 0.951,
+          "endSec": 1.115
+        },
+        {
+          "word": "to",
+          "startSec": 1.144,
+          "endSec": 1.308
+        },
+        {
+          "word": "two",
+          "startSec": 1.337,
+          "endSec": 1.501
+        },
+        {
+          "word": "hundred",
+          "startSec": 1.53,
+          "endSec": 1.694
+        },
+        {
+          "word": "bucks",
+          "startSec": 1.723,
+          "endSec": 1.887
+        },
+        {
+          "word": "a",
+          "startSec": 1.916,
+          "endSec": 2.08
+        },
+        {
+          "word": "month.",
+          "startSec": 2.109,
+          "endSec": 2.272
+        },
+        {
+          "word": "This",
+          "startSec": 2.301,
+          "endSec": 2.465
+        },
+        {
+          "word": "stack",
+          "startSec": 2.494,
+          "endSec": 2.658
+        },
+        {
+          "word": "runs",
+          "startSec": 2.687,
+          "endSec": 2.851
+        },
+        {
+          "word": "on",
+          "startSec": 2.88,
+          "endSec": 3.044
+        },
+        {
+          "word": "Mac,",
+          "startSec": 3.073,
+          "endSec": 3.237
+        },
+        {
+          "word": "Windows,",
+          "startSec": 3.266,
+          "endSec": 3.43
+        },
+        {
+          "word": "and",
+          "startSec": 3.459,
+          "endSec": 3.623
+        },
+        {
+          "word": "Linux",
+          "startSec": 3.651,
+          "endSec": 3.815
+        },
+        {
+          "word": "for",
+          "startSec": 3.844,
+          "endSec": 4.008
+        },
+        {
+          "word": "zero.",
+          "startSec": 4.037,
+          "endSec": 4.201
+        }
+      ]
+    },
+    "09-models": {
+      "startSec": 32.5,
+      "durationSec": 4.0,
+      "words": [
+        {
+          "word": "Plug",
+          "startSec": 0.18,
+          "endSec": 0.431
+        },
+        {
+          "word": "in",
+          "startSec": 0.476,
+          "endSec": 0.727
+        },
+        {
+          "word": "Qwen3",
+          "startSec": 0.772,
+          "endSec": 1.023
+        },
+        {
+          "word": "Coder,",
+          "startSec": 1.067,
+          "endSec": 1.319
+        },
+        {
+          "word": "DeepSeek,",
+          "startSec": 1.363,
+          "endSec": 1.615
+        },
+        {
+          "word": "or",
+          "startSec": 1.659,
+          "endSec": 1.911
+        },
+        {
+          "word": "Llama,",
+          "startSec": 1.955,
+          "endSec": 2.206
+        },
+        {
+          "word": "all",
+          "startSec": 2.251,
+          "endSec": 2.502
+        },
+        {
+          "word": "running",
+          "startSec": 2.547,
+          "endSec": 2.798
+        },
+        {
+          "word": "directly",
+          "startSec": 2.843,
+          "endSec": 3.094
+        },
+        {
+          "word": "through",
+          "startSec": 3.138,
+          "endSec": 3.39
+        },
+        {
+          "word": "Ollama.",
+          "startSec": 3.434,
+          "endSec": 3.686
+        }
+      ]
+    },
+    "10-offline-proof": {
+      "startSec": 36.5,
+      "durationSec": 4.0,
+      "words": [
+        {
+          "word": "Run",
+          "startSec": 0.18,
+          "endSec": 0.369
+        },
+        {
+          "word": "everything",
+          "startSec": 0.402,
+          "endSec": 0.59
+        },
+        {
+          "word": "offline",
+          "startSec": 0.624,
+          "endSec": 0.812
+        },
+        {
+          "word": "on",
+          "startSec": 0.846,
+          "endSec": 1.034
+        },
+        {
+          "word": "localhost,",
+          "startSec": 1.067,
+          "endSec": 1.256
+        },
+        {
+          "word": "and",
+          "startSec": 1.289,
+          "endSec": 1.478
+        },
+        {
+          "word": "your",
+          "startSec": 1.511,
+          "endSec": 1.7
+        },
+        {
+          "word": "AI",
+          "startSec": 1.733,
+          "endSec": 1.922
+        },
+        {
+          "word": "bill",
+          "startSec": 1.955,
+          "endSec": 2.144
+        },
+        {
+          "word": "stays",
+          "startSec": 2.177,
+          "endSec": 2.365
+        },
+        {
+          "word": "at",
+          "startSec": 2.399,
+          "endSec": 2.587
+        },
+        {
+          "word": "zero,",
+          "startSec": 2.621,
+          "endSec": 2.809
+        },
+        {
+          "word": "not",
+          "startSec": 2.842,
+          "endSec": 3.031
+        },
+        {
+          "word": "one",
+          "startSec": 3.064,
+          "endSec": 3.253
+        },
+        {
+          "word": "single",
+          "startSec": 3.286,
+          "endSec": 3.475
+        },
+        {
+          "word": "cent.",
+          "startSec": 3.508,
+          "endSec": 3.697
+        }
+      ]
+    },
+    "11-quickstart": {
+      "startSec": 40.5,
+      "durationSec": 3.0,
+      "words": [
+        {
+          "word": "Two",
+          "startSec": 0.18,
+          "endSec": 0.421
+        },
+        {
+          "word": "commands",
+          "startSec": 0.463,
+          "endSec": 0.704
+        },
+        {
+          "word": "in",
+          "startSec": 0.747,
+          "endSec": 0.988
+        },
+        {
+          "word": "your",
+          "startSec": 1.03,
+          "endSec": 1.271
+        },
+        {
+          "word": "terminal,",
+          "startSec": 1.313,
+          "endSec": 1.554
+        },
+        {
+          "word": "and",
+          "startSec": 1.597,
+          "endSec": 1.837
+        },
+        {
+          "word": "you're",
+          "startSec": 1.88,
+          "endSec": 2.121
+        },
+        {
+          "word": "coding",
+          "startSec": 2.163,
+          "endSec": 2.404
+        },
+        {
+          "word": "offline.",
+          "startSec": 2.447,
+          "endSec": 2.688
+        }
+      ]
+    },
+    "12-cta-outro": {
+      "startSec": 43.5,
+      "durationSec": 3.0,
+      "words": [
+        {
+          "word": "Grab",
+          "startSec": 0.18,
+          "endSec": 0.361
+        },
+        {
+          "word": "OpenCode",
+          "startSec": 0.392,
+          "endSec": 0.573
+        },
+        {
+          "word": "and",
+          "startSec": 0.605,
+          "endSec": 0.786
+        },
+        {
+          "word": "Ollama,",
+          "startSec": 0.817,
+          "endSec": 0.998
+        },
+        {
+          "word": "links",
+          "startSec": 1.03,
+          "endSec": 1.211
+        },
+        {
+          "word": "are",
+          "startSec": 1.242,
+          "endSec": 1.423
+        },
+        {
+          "word": "in",
+          "startSec": 1.455,
+          "endSec": 1.636
+        },
+        {
+          "word": "the",
+          "startSec": 1.667,
+          "endSec": 1.848
+        },
+        {
+          "word": "bio",
+          "startSec": 1.88,
+          "endSec": 2.061
+        },
+        {
+          "word": "and",
+          "startSec": 2.092,
+          "endSec": 2.273
+        },
+        {
+          "word": "on",
+          "startSec": 2.305,
+          "endSec": 2.486
+        },
+        {
+          "word": "GitHub.",
+          "startSec": 2.518,
+          "endSec": 2.698
+        }
+      ]
+    }
+  }
+}

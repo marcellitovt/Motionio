@@ -1,0 +1,30 @@
+{
+  "name": "motionio",
+  "version": "1.0.0",
+  "description": "Sample-1 style Remotion motion graphics pipeline with Google Colab GPU rendering and Wan2GP asset sync",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "compositions": "remotion compositions",
+    "render:local": "remotion render LocalAgentReel out/local-agent-reel.mp4",
+    "render:colab": "remotion render LocalAgentReel out/local-agent-reel.mp4 --chrome-mode=chrome-for-testing",
+    "sfx": "python scripts/generate_default_sfx.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "@remotion/media-utils": "4.0.550",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.550",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config": "4.0.550",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.7",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "title": "The $0 Local AI Coding Agent",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "dark",
+      "defaultDurationSec": 4.0,
+      "spokenText": "Someone just replaced a two-hundred-dollar AI coding sub, and made it completely open source.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 0.55,
+          "lines": [
+            [{ "text": "Someone really", "style": "normal" }],
+            [{ "text": "replaced", "style": "serifItalic" }, { "text": "a $200/mo", "style": "pillRed" }]
+          ]
+        },
+        {
+          "startProgress": 0.55,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "AI coding sub", "style": "normal" }],
+            [{ "text": "and made it", "style": "normal" }, { "text": "open source.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.65 },
+        { "type": "pop", "atProgress": 0.35, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.68, "volume": 0.8 }
+      ]
+    },
+    {
+      "id": "02-social-proof",
+      "theme": "cream",
+      "defaultDurationSec": 4.0,
+      "spokenText": "Now developers everywhere are running full AI coding agents locally for zero dollars.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "Now", "style": "normal" }, { "text": "developers", "style": "serifItalic" }],
+            [{ "text": "are running it", "style": "normal" }, { "text": "for free.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.0, "volume": 0.55 },
+        { "type": "pop", "atProgress": 0.18, "volume": 0.45 },
+        { "type": "pop", "atProgress": 0.38, "volume": 0.45 },
+        { "type": "chime", "atProgress": 0.65, "volume": 0.55 }
+      ]
+    },
+    {
+      "id": "03-hero-tribute",
+      "theme": "dark",
+      "defaultDurationSec": 3.0,
+      "spokenText": "All thanks to open-source builders shipping insanely fast.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "All thanks to", "style": "normal" }],
+            [{ "text": "open-source", "style": "serifItalic" }, { "text": "builders.", "style": "pillDark" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.55 },
+        { "type": "chime", "atProgress": 0.32, "volume": 0.6 }
+      ]
+    },
+    {
+      "id": "04-teardown",
+      "theme": "dark",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Someone wired OpenCode straight into local Ollama models in five minutes flat.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 0.48,
+          "lines": [
+            [{ "text": "Someone wired", "style": "normal" }, { "text": "OpenCode", "style": "pillRed" }]
+          ]
+        },
+        {
+          "startProgress": 0.48,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "into local", "style": "normal" }, { "text": "Ollama", "style": "serifItalic" }],
+            [{ "text": "in", "style": "normal" }, { "text": "5 minutes flat.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.05, "volume": 0.55 },
+        { "type": "whoosh", "atProgress": 0.42, "volume": 0.6 },
+        { "type": "click", "atProgress": 0.65, "volume": 0.6 },
+        { "type": "click", "atProgress": 0.78, "volume": 0.6 }
+      ]
+    },
+    {
+      "id": "05-reveal",
+      "theme": "dark",
+      "defaultDurationSec": 3.5,
+      "spokenText": "And just like that, your local coding stack was born.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 0.42,
+          "lines": [
+            [{ "text": "And minutes later...", "style": "serifItalic" }]
+          ]
+        },
+        {
+          "startProgress": 0.42,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "OpenCode + Ollama", "style": "pillRed" }],
+            [{ "text": "was born.", "style": "normal" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "click", "atProgress": 0.08, "volume": 0.5 },
+        { "type": "click", "atProgress": 0.22, "volume": 0.5 },
+        { "type": "stamp", "atProgress": 0.42, "volume": 0.85 },
+        { "type": "chime", "atProgress": 0.5, "volume": 0.65 }
+      ]
+    },
+    {
+      "id": "06-demo-plan-build",
+      "theme": "cream",
+      "defaultDurationSec": 5.0,
+      "spokenText": "You prompt it, it reads your repo, switches from Plan to Build mode, and ships fixes fast.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 0.46,
+          "lines": [
+            [{ "text": "You prompt it,", "style": "normal" }],
+            [{ "text": "it reads your", "style": "normal" }, { "text": "codebase.", "style": "serifItalic" }]
+          ]
+        },
+        {
+          "startProgress": 0.46,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "Switches to", "style": "normal" }, { "text": "Build Mode", "style": "pillDark" }],
+            [{ "text": "and", "style": "normal" }, { "text": "ships fixes", "style": "pillGreen" }, { "text": "fast.", "style": "normal" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.55 },
+        { "type": "type", "atProgress": 0.2, "volume": 0.5 },
+        { "type": "click", "atProgress": 0.48, "volume": 0.7 },
+        { "type": "stamp", "atProgress": 0.72, "volume": 0.75 }
+      ]
+    },
+    {
+      "id": "07-autonomous-apps",
+      "theme": "dark",
+      "defaultDurationSec": 4.0,
+      "spokenText": "Reading files, running terminal commands, editing code, checking tests, it just works.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 0.5,
+          "lines": [
+            [{ "text": "Reading files,", "style": "normal" }, { "text": "running tools,", "style": "pillRed" }]
+          ]
+        },
+        {
+          "startProgress": 0.5,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "checking tests,", "style": "normal" }],
+            [{ "text": "it just works.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.12, "volume": 0.5 },
+        { "type": "click", "atProgress": 0.34, "volume": 0.55 },
+        { "type": "type", "atProgress": 0.56, "volume": 0.55 },
+        { "type": "chime", "atProgress": 0.78, "volume": 0.65 }
+      ]
+    },
+    {
+      "id": "08-price-contrast",
+      "theme": "cream",
+      "defaultDurationSec": 4.5,
+      "spokenText": "Cloud AI plans charge up to two hundred bucks a month. This stack runs on Mac, Windows, and Linux for zero.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 0.5,
+          "lines": [
+            [{ "text": "Cloud AI wants", "style": "normal" }],
+            [{ "text": "$200 a month", "style": "pillRed" }]
+          ]
+        },
+        {
+          "startProgress": 0.5,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "Mac, Windows", "style": "normal" }, { "text": "& Linux", "style": "serifItalic" }],
+            [{ "text": "for", "style": "normal" }, { "text": "zero.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.55 },
+        { "type": "pop", "atProgress": 0.25, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.54, "volume": 0.78 },
+        { "type": "chime", "atProgress": 0.8, "volume": 0.6 }
+      ]
+    },
+    {
+      "id": "09-models",
+      "theme": "cream",
+      "defaultDurationSec": 4.0,
+      "spokenText": "Plug in Qwen3 Coder, DeepSeek, or Llama, all running directly through Ollama.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "Plug in", "style": "normal" }, { "text": "Qwen3-Coder,", "style": "pillDark" }],
+            [{ "text": "DeepSeek,", "style": "pillDark" }, { "text": "or", "style": "normal" }, { "text": "Llama.", "style": "serifItalic" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "click", "atProgress": 0.16, "volume": 0.6 },
+        { "type": "click", "atProgress": 0.42, "volume": 0.6 },
+        { "type": "click", "atProgress": 0.68, "volume": 0.65 },
+        { "type": "chime", "atProgress": 0.82, "volume": 0.55 }
+      ]
+    },
+    {
+      "id": "10-offline-proof",
+      "theme": "dark",
+      "defaultDurationSec": 4.0,
+      "spokenText": "Run everything offline on localhost, and your AI bill stays at zero, not one single cent.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 0.48,
+          "lines": [
+            [{ "text": "Or run", "style": "normal" }, { "text": "100% offline", "style": "pillGreen" }]
+          ]
+        },
+        {
+          "startProgress": 0.48,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "and you pay", "style": "normal" }],
+            [{ "text": "not one single cent.", "style": "pillRed" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.55 },
+        { "type": "type", "atProgress": 0.22, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.68, "volume": 0.85 }
+      ]
+    },
+    {
+      "id": "11-quickstart",
+      "theme": "cream",
+      "defaultDurationSec": 3.0,
+      "spokenText": "Two commands in your terminal, and you're coding offline.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "Two commands", "style": "pillDark" }],
+            [{ "text": "and start", "style": "normal" }, { "text": "coding offline.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "type", "atProgress": 0.22, "volume": 0.7 },
+        { "type": "type", "atProgress": 0.52, "volume": 0.7 },
+        { "type": "pop", "atProgress": 0.78, "volume": 0.55 }
+      ]
+    },
+    {
+      "id": "12-cta-outro",
+      "theme": "dark",
+      "defaultDurationSec": 3.0,
+      "spokenText": "Grab OpenCode and Ollama, links are in the bio and on GitHub.",
+      "captionGroups": [
+        {
+          "startProgress": 0.0,
+          "endProgress": 1.0,
+          "lines": [
+            [{ "text": "Grab", "style": "normal" }, { "text": "OpenCode + Ollama", "style": "pillRed" }],
+            [{ "text": "links in", "style": "normal" }, { "text": "bio & GitHub.", "style": "pillGreen" }]
+          ]
+        }
+      ],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.02, "volume": 0.6 },
+        { "type": "click", "atProgress": 0.45, "volume": 0.7 },
+        { "type": "chime", "atProgress": 0.68, "volume": 0.75 }
+      ]
+    }
+  ]
+}

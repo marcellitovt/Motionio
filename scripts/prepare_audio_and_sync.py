@@ -1,0 +1,412 @@
+"""Prepare audio assets (Wan2GP Drive overrides or fast TTS fallback) and emit
+word-aligned scene timings in public/audio/timing.json for Remotion.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import difflib
+import json
+import re
+import shutil
+import subprocess
+import wave
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MANIFEST_PATH = ROOT / "src" / "data" / "narrationManifest.json"
+PUBLIC_AUDIO = ROOT / "public" / "audio"
+PUBLIC_ASSETS = ROOT / "public" / "assets"
+TIMING_OUT = PUBLIC_AUDIO / "timing.json"
+
+
+def run_ffmpeg(args: list[str]) -> None:
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", *args]
+    subprocess.run(cmd, check=True)
+
+
+def get_wav_duration(path: Path) -> float:
+    with wave.open(str(path), "rb") as wf:
+        frames = wf.getnframes()
+        rate = wf.getframerate()
+        return frames / float(rate)
+
+
+def normalize_to_wav(src: Path, dst: Path) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    run_ffmpeg(["-i", str(src), "-ac", "1", "-ar", "44100", "-sample_fmt", "s16", str(dst)])
+
+
+def find_first(directory: Path, prefixes: tuple[str, ...], exts: tuple[str, ...]) -> Path | None:
+    if not directory.exists():
+        return None
+    for p in sorted(directory.iterdir()):
+        if not p.is_file():
+            continue
+        stem_lower = p.stem.lower()
+        if any(stem_lower == pref or stem_lower.startswith(pref + "_") for pref in prefixes):
+            if p.suffix.lower() in exts:
+                return p
+    return None
+
+
+def copy_drive_overrides(drive_dir: Path | None) -> tuple[Path | None, str, list[str]]:
+    """Ingest Wan2GP voiceover, BGM, SFX, and visual clips from Google Drive."""
+    PUBLIC_AUDIO.mkdir(parents=True, exist_ok=True)
+    PUBLIC_ASSETS.mkdir(parents=True, exist_ok=True)
+
+    bgm_file = "audio/bgm_default.wav"
+    custom_assets: list[str] = []
+    vo_override: Path | None = None
+
+    if not drive_dir or not drive_dir.exists():
+        print(f"[audio-sync] Drive assets dir not found ({drive_dir}); using repo defaults.")
+        return vo_override, bgm_file, custom_assets
+
+    audio_exts = (".wav", ".mp3", ".m4a", ".ogg", ".flac")
+    vo_src = find_first(drive_dir, ("voiceover", "vo", "narration"), audio_exts)
+    if vo_src:
+        vo_override = PUBLIC_AUDIO / "voiceover.wav"
+        normalize_to_wav(vo_src, vo_override)
+        print(f"[audio-sync] Loaded Wan2GP/Drive voiceover: {vo_src.name}")
+
+    bgm_src = find_first(drive_dir, ("bgm", "music", "soundtrack"), audio_exts)
+    if bgm_src:
+        bgm_dst = PUBLIC_AUDIO / "bgm_override.wav"
+        normalize_to_wav(bgm_src, bgm_dst)
+        bgm_file = "audio/bgm_override.wav"
+        print(f"[audio-sync] Loaded Wan2GP/Drive BGM: {bgm_src.name}")
+
+    for p in sorted(drive_dir.iterdir()):
+        if not p.is_file():
+            continue
+        name_lower = p.name.lower()
+        if name_lower.startswith("sfx_") and p.suffix.lower() in audio_exts:
+            dst = PUBLIC_AUDIO / f"{p.stem.lower()}.wav"
+            normalize_to_wav(p, dst)
+            print(f"[audio-sync] Overrode SFX: {dst.name}")
+        elif p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp", ".mp4", ".webm"):
+            dst = PUBLIC_ASSETS / p.name
+            shutil.copy2(p, dst)
+            custom_assets.append(f"assets/{p.name}")
+            print(f"[audio-sync] Copied visual asset: assets/{p.name}")
+
+    return vo_override, bgm_file, custom_assets
+
+
+def synthesize_tts_scenes(
+    scenes: list[dict],
+    tts_engine: str,
+    voice: str,
+    tmp_dir: Path,
+) -> tuple[Path, list[tuple[float, float]]] | None:
+    """Synthesize per-scene audio and concatenate cleanly, returning exact scene windows."""
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    pause_sec = 0.16
+
+    if tts_engine in ("auto", "kokoro"):
+        try:
+            from kokoro import KPipeline  # type: ignore
+            import soundfile as sf  # type: ignore
+            import numpy as np  # type: ignore
+
+            print("[audio-sync] Generating voiceover with Kokoro-82M...")
+            pipeline = KPipeline(lang_code="a")
+            kokoro_voice = voice if voice.startswith(("af_", "am_")) else "am_adam"
+            scene_wavs: list[Path] = []
+            for idx, sc in enumerate(scenes):
+                chunks = []
+                for _, _, audio in pipeline(sc["spokenText"], voice=kokoro_voice, speed=1.08):
+                    chunks.append(audio)
+                combined = np.concatenate(chunks) if chunks else np.zeros(24000, dtype="float32")
+                raw_path = tmp_dir / f"scene_{idx:02d}_raw.wav"
+                norm_path = tmp_dir / f"scene_{idx:02d}.wav"
+                sf.write(str(raw_path), combined, 24000)
+                normalize_to_wav(raw_path, norm_path)
+                scene_wavs.append(norm_path)
+            return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir)
+        except Exception as exc:
+            if tts_engine == "kokoro":
+                raise RuntimeError(f"Kokoro TTS failed: {exc}") from exc
+            print(f"[audio-sync] Kokoro unavailable ({exc}); trying edge-tts...")
+
+    if tts_engine in ("auto", "edge"):
+        try:
+            import edge_tts  # type: ignore
+
+            edge_voice = voice if "Neural" in voice else "en-US-AndrewMultilingualNeural"
+            print(f"[audio-sync] Generating voiceover with edge-tts ({edge_voice})...")
+
+            async def _gen_all() -> list[Path]:
+                paths: list[Path] = []
+                for idx, sc in enumerate(scenes):
+                    mp3_path = tmp_dir / f"scene_{idx:02d}.mp3"
+                    wav_path = tmp_dir / f"scene_{idx:02d}.wav"
+                    comm = edge_tts.Communicate(sc["spokenText"], edge_voice, rate="+8%")
+                    await comm.save(str(mp3_path))
+                    normalize_to_wav(mp3_path, wav_path)
+                    paths.append(wav_path)
+                return paths
+
+            scene_wavs = asyncio.run(_gen_all())
+            return concat_scene_wavs(scene_wavs, pause_sec, tmp_dir)
+        except Exception as exc:
+            if tts_engine == "edge":
+                raise RuntimeError(f"edge-tts failed: {exc}") from exc
+            print(f"[audio-sync] edge-tts unavailable ({exc}); keeping default baseline timings.")
+
+    return None
+
+
+def concat_scene_wavs(
+    scene_wavs: list[Path],
+    pause_sec: float,
+    tmp_dir: Path,
+) -> tuple[Path, list[tuple[float, float]]]:
+    silence_path = tmp_dir / "silence.wav"
+    run_ffmpeg(
+        [
+            "-f",
+            "lavfi",
+            "-i",
+            "anullsrc=r=44100:cl=mono",
+            "-t",
+            f"{pause_sec:.3f}",
+            str(silence_path),
+        ]
+    )
+
+    concat_list = tmp_dir / "concat.txt"
+    lines: list[str] = []
+    windows: list[tuple[float, float]] = []
+    cursor = 0.0
+
+    for idx, wav_path in enumerate(scene_wavs):
+        dur = get_wav_duration(wav_path)
+        slot_dur = dur + (pause_sec if idx < len(scene_wavs) - 1 else 0.25)
+        windows.append((round(cursor, 3), round(slot_dur, 3)))
+        cursor += slot_dur
+        lines.append(f"file '{wav_path.as_posix()}'")
+        if idx < len(scene_wavs) - 1:
+            lines.append(f"file '{silence_path.as_posix()}'")
+
+    concat_list.write_text("\n".join(lines), encoding="utf-8")
+    out_vo = PUBLIC_AUDIO / "voiceover.wav"
+    run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(out_vo)])
+    return out_vo, windows
+
+
+def extract_whisper_words(vo_path: Path, model_name: str) -> list[dict]:
+    try:
+        from faster_whisper import WhisperModel  # type: ignore
+    except ImportError:
+        print("[audio-sync] faster-whisper not installed; skipping word-level alignment.")
+        return []
+
+    device = "cuda"
+    compute_type = "float16"
+    try:
+        import torch  # type: ignore
+
+        if not torch.cuda.is_available():
+            device = "cpu"
+            compute_type = "int8"
+    except ImportError:
+        device = "cpu"
+        compute_type = "int8"
+
+    print(f"[audio-sync] Running faster-whisper ({model_name} on {device})...")
+    model = WhisperModel(model_name, device=device, compute_type=compute_type)
+    segments, _ = model.transcribe(str(vo_path), word_timestamps=True)
+
+    words: list[dict] = []
+    for seg in segments:
+        if not seg.words:
+            continue
+        for w in seg.words:
+            clean = w.word.strip()
+            if clean:
+                words.append(
+                    {
+                        "word": clean,
+                        "startSec": round(float(w.start), 3),
+                        "endSec": round(float(w.end), 3),
+                    }
+                )
+    return words
+
+
+def clean_tokens(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9']+", text.lower())
+
+
+def align_words_to_scenes(
+    scenes: list[dict],
+    whisper_words: list[dict],
+    explicit_windows: list[tuple[float, float]] | None,
+    total_audio_dur: float,
+) -> dict[str, dict]:
+    """Map Whisper words onto scenes (using explicit TTS windows or monotonic sequence alignment)."""
+    result: dict[str, dict] = {}
+
+    if explicit_windows:
+        for sc, (start_s, dur_s) in zip(scenes, explicit_windows):
+            end_s = start_s + dur_s
+            sc_words = [
+                {
+                    "word": w["word"],
+                    "startSec": round(max(0.0, w["startSec"] - start_s), 3),
+                    "endSec": round(max(0.0, w["endSec"] - start_s), 3),
+                }
+                for w in whisper_words
+                if w["startSec"] >= start_s - 0.08 and w["startSec"] < end_s
+            ]
+            result[sc["id"]] = {
+                "startSec": round(start_s, 3),
+                "durationSec": round(max(2.2, dur_s), 3),
+                "words": sc_words,
+            }
+        return result
+
+    # Single-file Wan2GP VO: align Whisper word stream to concatenated script tokens
+    expected_tokens: list[tuple[int, str]] = []
+    for s_idx, sc in enumerate(scenes):
+        for tok in clean_tokens(sc["spokenText"]):
+            expected_tokens.append((s_idx, tok))
+
+    spoken_tokens = [re.sub(r"[^a-z0-9']", "", w["word"].lower()) for w in whisper_words]
+    matcher = difflib.SequenceMatcher(
+        None, [t[1] for t in expected_tokens], spoken_tokens, autojunk=False
+    )
+
+    scene_word_indices: dict[int, list[int]] = {i: [] for i in range(len(scenes))}
+    for block in matcher.get_matching_blocks():
+        for k in range(block.size):
+            s_idx = expected_tokens[block.a + k][0]
+            scene_word_indices[s_idx].append(block.b + k)
+
+    cursor = 0.0
+    total_default = sum(sc["defaultDurationSec"] for sc in scenes)
+    for i, sc in enumerate(scenes):
+        idxs = scene_word_indices[i]
+        if idxs:
+            start_s = max(cursor, whisper_words[min(idxs)]["startSec"] - 0.08)
+            if i == 0:
+                start_s = 0.0
+            if i < len(scenes) - 1 and scene_word_indices[i + 1]:
+                next_start = whisper_words[min(scene_word_indices[i + 1])]["startSec"] - 0.08
+                end_s = max(start_s + 1.8, next_start)
+            elif i == len(scenes) - 1:
+                end_s = max(start_s + 2.2, total_audio_dur)
+            else:
+                end_s = max(start_s + 1.8, whisper_words[max(idxs)]["endSec"] + 0.15)
+        else:
+            prop_dur = (sc["defaultDurationSec"] / total_default) * total_audio_dur
+            start_s = cursor
+            end_s = start_s + prop_dur
+
+        dur_s = round(max(1.8, end_s - start_s), 3)
+        sc_words = [
+            {
+                "word": w["word"],
+                "startSec": round(max(0.0, w["startSec"] - start_s), 3),
+                "endSec": round(max(0.0, w["endSec"] - start_s), 3),
+            }
+            for w in whisper_words
+            if w["startSec"] >= start_s - 0.05 and w["startSec"] < start_s + dur_s
+        ]
+        result[sc["id"]] = {
+            "startSec": round(start_s, 3),
+            "durationSec": dur_s,
+            "words": sc_words,
+        }
+        cursor = start_s + dur_s
+
+    return result
+
+
+def build_baseline_timing(scenes: list[dict], bgm_file: str, custom_assets: list[str]) -> dict:
+    cursor = 0.0
+    scene_map: dict[str, dict] = {}
+    for sc in scenes:
+        dur = float(sc["defaultDurationSec"])
+        words = sc["spokenText"].split()
+        step = max(0.14, (dur - 0.45) / max(1, len(words)))
+        word_timings = [
+            {
+                "word": w,
+                "startSec": round(0.18 + idx * step, 3),
+                "endSec": round(0.18 + (idx + 0.85) * step, 3),
+            }
+            for idx, w in enumerate(words)
+        ]
+        scene_map[sc["id"]] = {
+            "startSec": round(cursor, 3),
+            "durationSec": dur,
+            "words": word_timings,
+        }
+        cursor += dur
+
+    return {
+        "hasVoiceover": False,
+        "voiceoverFile": "audio/voiceover.wav",
+        "bgmFile": bgm_file,
+        "customAssets": custom_assets,
+        "totalDurationSec": round(cursor, 3),
+        "scenes": scene_map,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--drive-dir", type=str, default="", help="Optional Google Drive assets directory")
+    parser.add_argument(
+        "--tts-engine",
+        choices=("auto", "kokoro", "edge", "skip"),
+        default="auto",
+        help="Fallback TTS generator when no Drive voiceover exists",
+    )
+    parser.add_argument("--voice", type=str, default="am_adam", help="Voice ID for Kokoro or edge-tts")
+    parser.add_argument("--force-tts", action="store_true", help="Ignore existing voiceover and synthesize TTS")
+    parser.add_argument("--whisper-model", type=str, default="base.en")
+    parser.add_argument("--skip-whisper", action="store_true")
+    args = parser.parse_args()
+
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    scenes: list[dict] = manifest["scenes"]
+
+    drive_path = Path(args.drive_dir) if args.drive_dir else None
+    vo_path, bgm_file, custom_assets = copy_drive_overrides(drive_path)
+
+    explicit_windows: list[tuple[float, float]] | None = None
+    tmp_dir = ROOT / ".remotion" / "audio_tmp"
+
+    if (vo_path is None or args.force_tts) and args.tts_engine != "skip":
+        tts_res = synthesize_tts_scenes(scenes, args.tts_engine, args.voice, tmp_dir)
+        if tts_res is not None:
+            vo_path, explicit_windows = tts_res
+
+    if vo_path is not None and vo_path.exists():
+        total_dur = get_wav_duration(vo_path)
+        whisper_words = [] if args.skip_whisper else extract_whisper_words(vo_path, args.whisper_model)
+        scene_map = align_words_to_scenes(scenes, whisper_words, explicit_windows, total_dur)
+        total_out = round(sum(v["durationSec"] for v in scene_map.values()), 3)
+        payload = {
+            "hasVoiceover": True,
+            "voiceoverFile": "audio/voiceover.wav",
+            "bgmFile": bgm_file,
+            "customAssets": custom_assets,
+            "totalDurationSec": total_out,
+            "scenes": scene_map,
+        }
+    else:
+        payload = build_baseline_timing(scenes, bgm_file, custom_assets)
+
+    TIMING_OUT.parent.mkdir(parents=True, exist_ok=True)
+    TIMING_OUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"[audio-sync] Wrote {TIMING_OUT} (total={payload['totalDurationSec']}s, vo={payload['hasVoiceover']})")
+
+
+if __name__ == "__main__":
+    main()

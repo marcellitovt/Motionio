@@ -1,0 +1,228 @@
+{
+  "title": "Revisi Dikit Aja (Klien Rp1,5 Juta vs Global)",
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "ttsEngine": "edge",
+  "pauseSec": 0.12,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Bima pernah dimaki sok mahal gara-gara menolak proyek satu setengah juta yang katanya cuma revisi dikit.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.04 },
+        { "type": "pop", "atProgress": 0.45 }
+      ]
+    },
+    {
+      "id": "02-meetup",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Semua berawal siang itu, saat kenalan sepupunya bernama Pak Doni mengajak ketemuan di kafe.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "03-doni-pitch",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+4Hz",
+      "rate": "+8%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Bim, bikinin aplikasi persis Shopee buat toko Pak Doni dong, gampang kan tinggal pasang template.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "04-doni-budget",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+4Hz",
+      "rate": "+8%",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Budgetnya satu setengah juta dulu ya, nanti kalau ramai kita revisi dikit-dikit sambil jalan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.4 }
+      ]
+    },
+    {
+      "id": "05-bima-explains",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-6Hz",
+      "rate": "+4%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Maaf Pak, sistem pembayaran dan servernya saja butuh berminggu-minggu, biayanya jauh di atas itu.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "06-doni-angry",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+9Hz",
+      "rate": "+11%",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Halah! Tinggal pencet-pencet laptop doang sok jual mahal, mending saya cari anak magang dua ratus ribu!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "stamp", "atProgress": 0.08 }
+      ]
+    },
+    {
+      "id": "07-street-leave",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Bima tidak membalas. Dia cuma tersenyum tipis, merapikan tas laptop tuanya, lalu pulang naik motor.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.05 }
+      ]
+    },
+    {
+      "id": "08-doni-text",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Sore harinya, Pak Doni masih sempat pamer di chat kalau dia sudah dapat developer super murah.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.28 }
+      ]
+    },
+    {
+      "id": "09-midnight-ping",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Jam sebelas malam, ponsel Bima berbunyi. Kali ini bukan tagihan servis gratis, melainkan pesan startup Singapura.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.28 }
+      ]
+    },
+    {
+      "id": "10-global-offer",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Mereka butuh bantuan darurat perbaiki bug pembayaran dengan bayaran seratus lima puluh dolar per jam.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "11-bima-fixes",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Cuma butuh tiga puluh menit santai sambil makan mi rebus, bug krusial itu langsung sembuh total.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.45 }
+      ]
+    },
+    {
+      "id": "12-usd-payout",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Pagi belum tiba, transferan lebih dari tujuh juta rupiah langsung mendarat mulus ke rekeningnya.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "13-three-days-later",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Tiga hari kemudian, ponsel Bima bergetar nonstop. Kali ini dari nomor Pak Doni sendiri.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.05 },
+        { "type": "click", "atProgress": 0.35 }
+      ]
+    },
+    {
+      "id": "14-doni-panics",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+7Hz",
+      "rate": "+11%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Bim! Programmer murah kemarin ngilang, tombol bayarnya error pas hari promo, tolongin dong!",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "15-doni-asks-cheap",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+5Hz",
+      "rate": "+9%",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Gampang kan cuma revisi dikit doang? Nanti saya tambahin dua ratus ribu lagi deh!",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "16-bima-declines",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-6Hz",
+      "rate": "+4%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Waduh maaf Pak Doni, jadwal bulan ini penuh bantu klien luar. Coba hubungi yang kemarin lagi aja.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.35 }
+      ]
+    },
+    {
+      "id": "17-punchline",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Harga diri dan ketenangan tidur memang tak ternilai. Bima mengunci ponsel, lalu tidur nyenyak.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.2 },
+        { "type": "chime", "atProgress": 0.72 }
+      ]
+    }
+  ]
+}

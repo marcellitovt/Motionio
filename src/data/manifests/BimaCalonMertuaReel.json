@@ -1,0 +1,238 @@
+{
+  "title": "Dikira Pengangguran Sama Calon Mertua",
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "ttsEngine": "edge",
+  "pauseSec": 0.12,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Gara-gara selalu pakai kaus oblong dan kerja di kamar, Bima sempat dikira pengangguran sama calon mertuanya.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.04 },
+        { "type": "pop", "atProgress": 0.45 }
+      ]
+    },
+    {
+      "id": "02-visit-house",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Siang itu, Bima naik motor bebeknya menemani Salsa berkunjung pertama kali ke rumah orang tuanya.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "03-parlor-sit",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Begitu duduk di ruang tamu, tatapan serius ayah Salsa, Om Budi, langsung menilai penampilan sederhananya.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "04-mertua-grills",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-12Hz",
+      "rate": "+2%",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Bim, kata Salsa kamu nggak ngantor ya? Tiap hari di kosan cuma pegang laptop sambil kausan?",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "05-mertua-compares",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-12Hz",
+      "rate": "+2%",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Anak kenalan Papa kemarin baru jadi manajer bank, jas rapi tiap pagi. Kalau di kamar terus, masa depan gimana?",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.5 }
+      ]
+    },
+    {
+      "id": "06-salsa-defends",
+      "theme": "dark",
+      "voice": "id-ID-GadisNeural",
+      "pitch": "+6Hz",
+      "rate": "+5%",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Pa, Bima itu kerja sama perusahaan luar negeri kok, penghasilannya jelas dan halal...",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "07-bima-humble",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-6Hz",
+      "rate": "+4%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Nggak apa-apa Salsa. Memang kerjaan saya di belakang layar Om, masih terus belajar pelan-pelan.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "08-mertua-scoffs",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Om Budi cuma tersenyum tipis kurang percaya. Baginya, kerja mapan tetap harus berseragam rapi.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "09-phone-rings",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Suasana hening mendadak pecah saat ponsel Om Budi berbunyi. Supplier gudangnya mendadak butuh pelunasan hari ini.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.25 },
+        { "type": "stamp", "atProgress": 0.65 }
+      ]
+    },
+    {
+      "id": "10-bank-limit",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Kas toko lagi tertahan di giro bank, dan kenalan manajer yang dibanggakan tadi malah nggak bisa dihubungi.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "11-bima-transfers",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-6Hz",
+      "rate": "+4%",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Om, rekening suppliernya biar saya bantu talangi transfer sekarang aja biar barangnya langsung jalan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.5 }
+      ]
+    },
+    {
+      "id": "12-instant-proof",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Dalam hitungan detik, Bima menunjukkan bukti transfer tiga puluh lima juta plus saldo tabungan DP rumah tunainya.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 },
+        { "type": "chime", "atProgress": 0.35 }
+      ]
+    },
+    {
+      "id": "13-mertua-shock",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Seketika kacamata Om Budi hampir melorot. Pemuda berkaus oblong itu melunasi tagihan tanpa berkedip sama sekali.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "stamp", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "14-mertua-turns-sweet",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-12Hz",
+      "rate": "+4%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Waduh Mas Bima! Ternyata kerja di kamar luar biasa ya, ayo teh hangatnya ditambah lagi Mas!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "15-salsa-laughs",
+      "theme": "dark",
+      "voice": "id-ID-GadisNeural",
+      "pitch": "+6Hz",
+      "rate": "+5%",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Tuh kan Pa, makanya jangan pernah menilai orang dari kaos polos sama sandal jepitnya.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "16-om-hendra-cameo",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Malam harinya, sementara Om Hendra masih nanya Wi-Fi di grup keluarga, Om Budi sibuk membanggakan Bima.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "click", "atProgress": 0.28 }
+      ]
+    },
+    {
+      "id": "17-cozy-desk",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Bagi Bima, tampil sederhana justru menjaga hidupnya damai dari orang yang cuma menilai sampul luar.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "18-punchline",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Dengan senyum tenang, Bima menyeruput kopinya, bersyukur kali ini kesederhanaan kaos oblongnya menang telak.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.2 },
+        { "type": "chime", "atProgress": 0.72 }
+      ]
+    }
+  ]
+}

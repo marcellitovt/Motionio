@@ -18,6 +18,9 @@ import {
 } from './data/templateDefaults';
 import { VideoCompositionProps, VideoCompositionPropsSchema } from './data/types';
 import {
+  BimaCalonMertuaVideo,
+  BimaKaosOblongVideo,
+  BimaRevisiDikitVideo,
   LocalAgentVideo,
   MitosIncognitoVideo,
   MitosKurangTidurVideo,
@@ -59,6 +62,9 @@ const REELS: ReelEntry[] = [
   { id: 'TipsAturGaji503020Reel', component: TipsAturGaji503020Video },
   { id: 'TipsSsdPenuhReel', component: TipsSsdPenuhVideo },
   { id: 'NgakunyaMagangReel', component: NgakunyaMagangVideo },
+  { id: 'BimaRevisiDikitReel', component: BimaRevisiDikitVideo },
+  { id: 'BimaKaosOblongReel', component: BimaKaosOblongVideo },
+  { id: 'BimaCalonMertuaReel', component: BimaCalonMertuaVideo },
 ];
 
 interface TemplateEntry {

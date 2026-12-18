@@ -1,0 +1,1381 @@
+{
+  "hasVoiceover": false,
+  "voiceoverFile": "audio/BimaKaosOblongReel/voiceover.wav",
+  "bgmFile": "audio/bgm_default.wav",
+  "customAssets": [],
+  "totalDurationSec": 81.6,
+  "scenes": {
+    "01-hook": {
+      "startSec": 0.0,
+      "durationSec": 5.0,
+      "words": [
+        {
+          "word": "Datang",
+          "startSec": 0.18,
+          "endSec": 0.395
+        },
+        {
+          "word": "ke",
+          "startSec": 0.433,
+          "endSec": 0.648
+        },
+        {
+          "word": "acara",
+          "startSec": 0.686,
+          "endSec": 0.9
+        },
+        {
+          "word": "resepsi",
+          "startSec": 0.938,
+          "endSec": 1.153
+        },
+        {
+          "word": "mewah",
+          "startSec": 1.191,
+          "endSec": 1.406
+        },
+        {
+          "word": "pakai",
+          "startSec": 1.444,
+          "endSec": 1.659
+        },
+        {
+          "word": "kaos",
+          "startSec": 1.697,
+          "endSec": 1.912
+        },
+        {
+          "word": "oblong",
+          "startSec": 1.949,
+          "endSec": 2.164
+        },
+        {
+          "word": "dan",
+          "startSec": 2.202,
+          "endSec": 2.417
+        },
+        {
+          "word": "motor",
+          "startSec": 2.455,
+          "endSec": 2.67
+        },
+        {
+          "word": "tua,",
+          "startSec": 2.708,
+          "endSec": 2.923
+        },
+        {
+          "word": "Bima",
+          "startSec": 2.961,
+          "endSec": 3.175
+        },
+        {
+          "word": "sempat",
+          "startSec": 3.213,
+          "endSec": 3.428
+        },
+        {
+          "word": "dikira",
+          "startSec": 3.466,
+          "endSec": 3.681
+        },
+        {
+          "word": "nyasar",
+          "startSec": 3.719,
+          "endSec": 3.934
+        },
+        {
+          "word": "sama",
+          "startSec": 3.972,
+          "endSec": 4.187
+        },
+        {
+          "word": "teman",
+          "startSec": 4.224,
+          "endSec": 4.439
+        },
+        {
+          "word": "lamanya.",
+          "startSec": 4.477,
+          "endSec": 4.692
+        }
+      ]
+    },
+    "02-scooter-arrival": {
+      "startSec": 5.0,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Sementara",
+          "startSec": 0.18,
+          "endSec": 0.426
+        },
+        {
+          "word": "tamu",
+          "startSec": 0.47,
+          "endSec": 0.716
+        },
+        {
+          "word": "lain",
+          "startSec": 0.76,
+          "endSec": 1.006
+        },
+        {
+          "word": "turun",
+          "startSec": 1.05,
+          "endSec": 1.296
+        },
+        {
+          "word": "dari",
+          "startSec": 1.34,
+          "endSec": 1.586
+        },
+        {
+          "word": "mobil",
+          "startSec": 1.63,
+          "endSec": 1.876
+        },
+        {
+          "word": "mengilap,",
+          "startSec": 1.92,
+          "endSec": 2.166
+        },
+        {
+          "word": "Bima",
+          "startSec": 2.21,
+          "endSec": 2.456
+        },
+        {
+          "word": "santai",
+          "startSec": 2.5,
+          "endSec": 2.746
+        },
+        {
+          "word": "memarkir",
+          "startSec": 2.79,
+          "endSec": 3.036
+        },
+        {
+          "word": "motor",
+          "startSec": 3.08,
+          "endSec": 3.326
+        },
+        {
+          "word": "tuanya",
+          "startSec": 3.37,
+          "endSec": 3.616
+        },
+        {
+          "word": "di",
+          "startSec": 3.66,
+          "endSec": 3.906
+        },
+        {
+          "word": "pojok",
+          "startSec": 3.95,
+          "endSec": 4.196
+        },
+        {
+          "word": "parkiran.",
+          "startSec": 4.24,
+          "endSec": 4.486
+        }
+      ]
+    },
+    "03-walk-in": {
+      "startSec": 9.8,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Masuk",
+          "startSec": 0.18,
+          "endSec": 0.444
+        },
+        {
+          "word": "gedung",
+          "startSec": 0.491,
+          "endSec": 0.755
+        },
+        {
+          "word": "dengan",
+          "startSec": 0.801,
+          "endSec": 1.066
+        },
+        {
+          "word": "kaos",
+          "startSec": 1.112,
+          "endSec": 1.376
+        },
+        {
+          "word": "polos",
+          "startSec": 1.423,
+          "endSec": 1.687
+        },
+        {
+          "word": "lima",
+          "startSec": 1.734,
+          "endSec": 1.998
+        },
+        {
+          "word": "puluh",
+          "startSec": 2.044,
+          "endSec": 2.308
+        },
+        {
+          "word": "ribuan,",
+          "startSec": 2.355,
+          "endSec": 2.619
+        },
+        {
+          "word": "bisik-bisik",
+          "startSec": 2.666,
+          "endSec": 2.93
+        },
+        {
+          "word": "langsung",
+          "startSec": 2.976,
+          "endSec": 3.241
+        },
+        {
+          "word": "terdengar",
+          "startSec": 3.287,
+          "endSec": 3.551
+        },
+        {
+          "word": "dari",
+          "startSec": 3.598,
+          "endSec": 3.862
+        },
+        {
+          "word": "meja",
+          "startSec": 3.909,
+          "endSec": 4.173
+        },
+        {
+          "word": "depan.",
+          "startSec": 4.219,
+          "endSec": 4.483
+        }
+      ]
+    },
+    "04-raka-mocks": {
+      "startSec": 14.6,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Bim,",
+          "startSec": 0.18,
+          "endSec": 0.415
+        },
+        {
+          "word": "masih",
+          "startSec": 0.457,
+          "endSec": 0.692
+        },
+        {
+          "word": "betah",
+          "startSec": 0.733,
+          "endSec": 0.968
+        },
+        {
+          "word": "pakai",
+          "startSec": 1.01,
+          "endSec": 1.245
+        },
+        {
+          "word": "kaos",
+          "startSec": 1.287,
+          "endSec": 1.522
+        },
+        {
+          "word": "oblong?",
+          "startSec": 1.563,
+          "endSec": 1.798
+        },
+        {
+          "word": "Ini",
+          "startSec": 1.84,
+          "endSec": 2.075
+        },
+        {
+          "word": "acara",
+          "startSec": 2.117,
+          "endSec": 2.352
+        },
+        {
+          "word": "bos",
+          "startSec": 2.393,
+          "endSec": 2.628
+        },
+        {
+          "word": "besar,",
+          "startSec": 2.67,
+          "endSec": 2.905
+        },
+        {
+          "word": "jangan",
+          "startSec": 2.947,
+          "endSec": 3.182
+        },
+        {
+          "word": "bikin",
+          "startSec": 3.223,
+          "endSec": 3.458
+        },
+        {
+          "word": "malu",
+          "startSec": 3.5,
+          "endSec": 3.735
+        },
+        {
+          "word": "keluarga",
+          "startSec": 3.777,
+          "endSec": 4.012
+        },
+        {
+          "word": "dong.",
+          "startSec": 4.053,
+          "endSec": 4.288
+        }
+      ]
+    },
+    "05-reno-teases": {
+      "startSec": 19.2,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Wih",
+          "startSec": 0.18,
+          "endSec": 0.444
+        },
+        {
+          "word": "Bima,",
+          "startSec": 0.491,
+          "endSec": 0.755
+        },
+        {
+          "word": "kesini",
+          "startSec": 0.801,
+          "endSec": 1.066
+        },
+        {
+          "word": "bawa",
+          "startSec": 1.112,
+          "endSec": 1.376
+        },
+        {
+          "word": "kabel",
+          "startSec": 1.423,
+          "endSec": 1.687
+        },
+        {
+          "word": "Wi-Fi",
+          "startSec": 1.734,
+          "endSec": 1.998
+        },
+        {
+          "word": "juga",
+          "startSec": 2.044,
+          "endSec": 2.308
+        },
+        {
+          "word": "nggak?",
+          "startSec": 2.355,
+          "endSec": 2.619
+        },
+        {
+          "word": "Siapa",
+          "startSec": 2.666,
+          "endSec": 2.93
+        },
+        {
+          "word": "tahu",
+          "startSec": 2.976,
+          "endSec": 3.241
+        },
+        {
+          "word": "panggungnya",
+          "startSec": 3.287,
+          "endSec": 3.551
+        },
+        {
+          "word": "minta",
+          "startSec": 3.598,
+          "endSec": 3.862
+        },
+        {
+          "word": "disettingin",
+          "startSec": 3.909,
+          "endSec": 4.173
+        },
+        {
+          "word": "lagi!",
+          "startSec": 4.219,
+          "endSec": 4.483
+        }
+      ]
+    },
+    "06-bima-humble": {
+      "startSec": 24.0,
+      "durationSec": 4.4,
+      "words": [
+        {
+          "word": "Haha",
+          "startSec": 0.18,
+          "endSec": 0.42
+        },
+        {
+          "word": "aman",
+          "startSec": 0.462,
+          "endSec": 0.702
+        },
+        {
+          "word": "kok,",
+          "startSec": 0.744,
+          "endSec": 0.984
+        },
+        {
+          "word": "aku",
+          "startSec": 1.026,
+          "endSec": 1.266
+        },
+        {
+          "word": "cuma",
+          "startSec": 1.309,
+          "endSec": 1.548
+        },
+        {
+          "word": "mampir",
+          "startSec": 1.591,
+          "endSec": 1.831
+        },
+        {
+          "word": "sebentar",
+          "startSec": 1.873,
+          "endSec": 2.113
+        },
+        {
+          "word": "kasih",
+          "startSec": 2.155,
+          "endSec": 2.395
+        },
+        {
+          "word": "selamat,",
+          "startSec": 2.437,
+          "endSec": 2.677
+        },
+        {
+          "word": "nggak",
+          "startSec": 2.719,
+          "endSec": 2.959
+        },
+        {
+          "word": "mau",
+          "startSec": 3.001,
+          "endSec": 3.241
+        },
+        {
+          "word": "ganggu",
+          "startSec": 3.284,
+          "endSec": 3.523
+        },
+        {
+          "word": "yang",
+          "startSec": 3.566,
+          "endSec": 3.806
+        },
+        {
+          "word": "sibuk.",
+          "startSec": 3.848,
+          "endSec": 4.088
+        }
+      ]
+    },
+    "07-system-truth": {
+      "startSec": 28.4,
+      "durationSec": 5.0,
+      "words": [
+        {
+          "word": "Tanpa",
+          "startSec": 0.18,
+          "endSec": 0.422
+        },
+        {
+          "word": "mereka",
+          "startSec": 0.464,
+          "endSec": 0.706
+        },
+        {
+          "word": "ketahui,",
+          "startSec": 0.749,
+          "endSec": 0.99
+        },
+        {
+          "word": "seluruh",
+          "startSec": 1.033,
+          "endSec": 1.275
+        },
+        {
+          "word": "sistem",
+          "startSec": 1.317,
+          "endSec": 1.559
+        },
+        {
+          "word": "tiket",
+          "startSec": 1.602,
+          "endSec": 1.844
+        },
+        {
+          "word": "digital",
+          "startSec": 1.886,
+          "endSec": 2.128
+        },
+        {
+          "word": "dan",
+          "startSec": 2.171,
+          "endSec": 2.412
+        },
+        {
+          "word": "transaksi",
+          "startSec": 2.455,
+          "endSec": 2.697
+        },
+        {
+          "word": "sponsor",
+          "startSec": 2.739,
+          "endSec": 2.981
+        },
+        {
+          "word": "utama",
+          "startSec": 3.024,
+          "endSec": 3.265
+        },
+        {
+          "word": "acara",
+          "startSec": 3.308,
+          "endSec": 3.55
+        },
+        {
+          "word": "itu",
+          "startSec": 3.592,
+          "endSec": 3.834
+        },
+        {
+          "word": "dibuat",
+          "startSec": 3.877,
+          "endSec": 4.119
+        },
+        {
+          "word": "oleh",
+          "startSec": 4.161,
+          "endSec": 4.403
+        },
+        {
+          "word": "Bima.",
+          "startSec": 4.446,
+          "endSec": 4.687
+        }
+      ]
+    },
+    "08-ceo-enters": {
+      "startSec": 33.4,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Ruangan",
+          "startSec": 0.18,
+          "endSec": 0.464
+        },
+        {
+          "word": "mendadak",
+          "startSec": 0.515,
+          "endSec": 0.799
+        },
+        {
+          "word": "hening",
+          "startSec": 0.849,
+          "endSec": 1.134
+        },
+        {
+          "word": "saat",
+          "startSec": 1.184,
+          "endSec": 1.468
+        },
+        {
+          "word": "Pak",
+          "startSec": 1.518,
+          "endSec": 1.803
+        },
+        {
+          "word": "Arya,",
+          "startSec": 1.853,
+          "endSec": 2.137
+        },
+        {
+          "word": "direktur",
+          "startSec": 2.188,
+          "endSec": 2.472
+        },
+        {
+          "word": "perusahaan",
+          "startSec": 2.522,
+          "endSec": 2.807
+        },
+        {
+          "word": "teknologi",
+          "startSec": 2.857,
+          "endSec": 3.141
+        },
+        {
+          "word": "terkenal,",
+          "startSec": 3.192,
+          "endSec": 3.476
+        },
+        {
+          "word": "melangkah",
+          "startSec": 3.526,
+          "endSec": 3.811
+        },
+        {
+          "word": "masuk",
+          "startSec": 3.861,
+          "endSec": 4.145
+        },
+        {
+          "word": "mendekat.",
+          "startSec": 4.195,
+          "endSec": 4.48
+        }
+      ]
+    },
+    "09-snobs-fix-tie": {
+      "startSec": 38.2,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Raka",
+          "startSec": 0.18,
+          "endSec": 0.451
+        },
+        {
+          "word": "dan",
+          "startSec": 0.499,
+          "endSec": 0.771
+        },
+        {
+          "word": "teman-temannya",
+          "startSec": 0.818,
+          "endSec": 1.09
+        },
+        {
+          "word": "buru-buru",
+          "startSec": 1.138,
+          "endSec": 1.409
+        },
+        {
+          "word": "berdiri",
+          "startSec": 1.457,
+          "endSec": 1.728
+        },
+        {
+          "word": "tegak,",
+          "startSec": 1.776,
+          "endSec": 2.047
+        },
+        {
+          "word": "berharap",
+          "startSec": 2.095,
+          "endSec": 2.367
+        },
+        {
+          "word": "bisa",
+          "startSec": 2.415,
+          "endSec": 2.686
+        },
+        {
+          "word": "menyapa",
+          "startSec": 2.734,
+          "endSec": 3.005
+        },
+        {
+          "word": "dan",
+          "startSec": 3.053,
+          "endSec": 3.324
+        },
+        {
+          "word": "minta",
+          "startSec": 3.372,
+          "endSec": 3.644
+        },
+        {
+          "word": "kartu",
+          "startSec": 3.692,
+          "endSec": 3.963
+        },
+        {
+          "word": "nama.",
+          "startSec": 4.011,
+          "endSec": 4.282
+        }
+      ]
+    },
+    "10-ceo-passes": {
+      "startSec": 42.8,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Tapi",
+          "startSec": 0.18,
+          "endSec": 0.411
+        },
+        {
+          "word": "Pak",
+          "startSec": 0.452,
+          "endSec": 0.683
+        },
+        {
+          "word": "Arya",
+          "startSec": 0.724,
+          "endSec": 0.955
+        },
+        {
+          "word": "justru",
+          "startSec": 0.996,
+          "endSec": 1.227
+        },
+        {
+          "word": "melewati",
+          "startSec": 1.267,
+          "endSec": 1.499
+        },
+        {
+          "word": "mereka",
+          "startSec": 1.539,
+          "endSec": 1.77
+        },
+        {
+          "word": "semua,",
+          "startSec": 1.811,
+          "endSec": 2.042
+        },
+        {
+          "word": "dan",
+          "startSec": 2.083,
+          "endSec": 2.314
+        },
+        {
+          "word": "langsung",
+          "startSec": 2.355,
+          "endSec": 2.586
+        },
+        {
+          "word": "berhenti",
+          "startSec": 2.627,
+          "endSec": 2.858
+        },
+        {
+          "word": "di",
+          "startSec": 2.899,
+          "endSec": 3.13
+        },
+        {
+          "word": "depan",
+          "startSec": 3.171,
+          "endSec": 3.402
+        },
+        {
+          "word": "Bima",
+          "startSec": 3.442,
+          "endSec": 3.674
+        },
+        {
+          "word": "yang",
+          "startSec": 3.714,
+          "endSec": 3.945
+        },
+        {
+          "word": "berkaus",
+          "startSec": 3.986,
+          "endSec": 4.217
+        },
+        {
+          "word": "oblong.",
+          "startSec": 4.258,
+          "endSec": 4.489
+        }
+      ]
+    },
+    "11-ceo-greets": {
+      "startSec": 47.6,
+      "durationSec": 5.0,
+      "words": [
+        {
+          "word": "Mas",
+          "startSec": 0.18,
+          "endSec": 0.456
+        },
+        {
+          "word": "Bima!",
+          "startSec": 0.505,
+          "endSec": 0.781
+        },
+        {
+          "word": "Akhirnya",
+          "startSec": 0.83,
+          "endSec": 1.106
+        },
+        {
+          "word": "ketemu",
+          "startSec": 1.155,
+          "endSec": 1.431
+        },
+        {
+          "word": "langsung,",
+          "startSec": 1.48,
+          "endSec": 1.756
+        },
+        {
+          "word": "terima",
+          "startSec": 1.805,
+          "endSec": 2.081
+        },
+        {
+          "word": "kasih",
+          "startSec": 2.13,
+          "endSec": 2.406
+        },
+        {
+          "word": "kemarin",
+          "startSec": 2.455,
+          "endSec": 2.731
+        },
+        {
+          "word": "server",
+          "startSec": 2.78,
+          "endSec": 3.056
+        },
+        {
+          "word": "kami",
+          "startSec": 3.105,
+          "endSec": 3.381
+        },
+        {
+          "word": "selamat",
+          "startSec": 3.43,
+          "endSec": 3.706
+        },
+        {
+          "word": "berkat",
+          "startSec": 3.755,
+          "endSec": 4.031
+        },
+        {
+          "word": "arsitektur",
+          "startSec": 4.08,
+          "endSec": 4.356
+        },
+        {
+          "word": "Mas!",
+          "startSec": 4.405,
+          "endSec": 4.681
+        }
+      ]
+    },
+    "12-ceo-offer": {
+      "startSec": 52.6,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Minggu",
+          "startSec": 0.18,
+          "endSec": 0.397
+        },
+        {
+          "word": "depan",
+          "startSec": 0.436,
+          "endSec": 0.653
+        },
+        {
+          "word": "kita",
+          "startSec": 0.692,
+          "endSec": 0.909
+        },
+        {
+          "word": "tanda",
+          "startSec": 0.948,
+          "endSec": 1.165
+        },
+        {
+          "word": "tangan",
+          "startSec": 1.204,
+          "endSec": 1.421
+        },
+        {
+          "word": "kontrak",
+          "startSec": 1.459,
+          "endSec": 1.677
+        },
+        {
+          "word": "konsultan",
+          "startSec": 1.715,
+          "endSec": 1.933
+        },
+        {
+          "word": "tahunan",
+          "startSec": 1.971,
+          "endSec": 2.189
+        },
+        {
+          "word": "ya",
+          "startSec": 2.227,
+          "endSec": 2.445
+        },
+        {
+          "word": "Mas,",
+          "startSec": 2.483,
+          "endSec": 2.7
+        },
+        {
+          "word": "tim",
+          "startSec": 2.739,
+          "endSec": 2.956
+        },
+        {
+          "word": "kami",
+          "startSec": 2.995,
+          "endSec": 3.212
+        },
+        {
+          "word": "siap",
+          "startSec": 3.251,
+          "endSec": 3.468
+        },
+        {
+          "word": "ikut",
+          "startSec": 3.506,
+          "endSec": 3.724
+        },
+        {
+          "word": "jadwal",
+          "startSec": 3.762,
+          "endSec": 3.98
+        },
+        {
+          "word": "Mas",
+          "startSec": 4.018,
+          "endSec": 4.236
+        },
+        {
+          "word": "Bima.",
+          "startSec": 4.274,
+          "endSec": 4.492
+        }
+      ]
+    },
+    "13-raka-frozen": {
+      "startSec": 57.4,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Seketika",
+          "startSec": 0.18,
+          "endSec": 0.444
+        },
+        {
+          "word": "senyum",
+          "startSec": 0.491,
+          "endSec": 0.755
+        },
+        {
+          "word": "sombong",
+          "startSec": 0.801,
+          "endSec": 1.066
+        },
+        {
+          "word": "di",
+          "startSec": 1.112,
+          "endSec": 1.376
+        },
+        {
+          "word": "meja",
+          "startSec": 1.423,
+          "endSec": 1.687
+        },
+        {
+          "word": "depan",
+          "startSec": 1.734,
+          "endSec": 1.998
+        },
+        {
+          "word": "membeku.",
+          "startSec": 2.044,
+          "endSec": 2.308
+        },
+        {
+          "word": "Semua",
+          "startSec": 2.355,
+          "endSec": 2.619
+        },
+        {
+          "word": "saling",
+          "startSec": 2.666,
+          "endSec": 2.93
+        },
+        {
+          "word": "menatap",
+          "startSec": 2.976,
+          "endSec": 3.241
+        },
+        {
+          "word": "sambil",
+          "startSec": 3.287,
+          "endSec": 3.551
+        },
+        {
+          "word": "menelan",
+          "startSec": 3.598,
+          "endSec": 3.862
+        },
+        {
+          "word": "ludah",
+          "startSec": 3.909,
+          "endSec": 4.173
+        },
+        {
+          "word": "pelan.",
+          "startSec": 4.219,
+          "endSec": 4.483
+        }
+      ]
+    },
+    "14-bima-replies": {
+      "startSec": 62.2,
+      "durationSec": 4.6,
+      "words": [
+        {
+          "word": "Siap",
+          "startSec": 0.18,
+          "endSec": 0.451
+        },
+        {
+          "word": "Pak",
+          "startSec": 0.499,
+          "endSec": 0.771
+        },
+        {
+          "word": "Arya,",
+          "startSec": 0.818,
+          "endSec": 1.09
+        },
+        {
+          "word": "nanti",
+          "startSec": 1.138,
+          "endSec": 1.409
+        },
+        {
+          "word": "saya",
+          "startSec": 1.457,
+          "endSec": 1.728
+        },
+        {
+          "word": "kirim",
+          "startSec": 1.776,
+          "endSec": 2.047
+        },
+        {
+          "word": "jadwalnya",
+          "startSec": 2.095,
+          "endSec": 2.367
+        },
+        {
+          "word": "lewat",
+          "startSec": 2.415,
+          "endSec": 2.686
+        },
+        {
+          "word": "email",
+          "startSec": 2.734,
+          "endSec": 3.005
+        },
+        {
+          "word": "besok",
+          "startSec": 3.053,
+          "endSec": 3.324
+        },
+        {
+          "word": "pagi",
+          "startSec": 3.372,
+          "endSec": 3.644
+        },
+        {
+          "word": "ya",
+          "startSec": 3.692,
+          "endSec": 3.963
+        },
+        {
+          "word": "Pak.",
+          "startSec": 4.011,
+          "endSec": 4.282
+        }
+      ]
+    },
+    "15-home-later": {
+      "startSec": 66.8,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Malam",
+          "startSec": 0.18,
+          "endSec": 0.411
+        },
+        {
+          "word": "harinya",
+          "startSec": 0.452,
+          "endSec": 0.683
+        },
+        {
+          "word": "di",
+          "startSec": 0.724,
+          "endSec": 0.955
+        },
+        {
+          "word": "kamar",
+          "startSec": 0.996,
+          "endSec": 1.227
+        },
+        {
+          "word": "kos,",
+          "startSec": 1.267,
+          "endSec": 1.499
+        },
+        {
+          "word": "kontrak",
+          "startSec": 1.539,
+          "endSec": 1.77
+        },
+        {
+          "word": "konsultan",
+          "startSec": 1.811,
+          "endSec": 2.042
+        },
+        {
+          "word": "itu",
+          "startSec": 2.083,
+          "endSec": 2.314
+        },
+        {
+          "word": "langsung",
+          "startSec": 2.355,
+          "endSec": 2.586
+        },
+        {
+          "word": "resmi",
+          "startSec": 2.627,
+          "endSec": 2.858
+        },
+        {
+          "word": "tanpa",
+          "startSec": 2.899,
+          "endSec": 3.13
+        },
+        {
+          "word": "Bima",
+          "startSec": 3.171,
+          "endSec": 3.402
+        },
+        {
+          "word": "perlu",
+          "startSec": 3.442,
+          "endSec": 3.674
+        },
+        {
+          "word": "pamer",
+          "startSec": 3.714,
+          "endSec": 3.945
+        },
+        {
+          "word": "jas",
+          "startSec": 3.986,
+          "endSec": 4.217
+        },
+        {
+          "word": "mahal.",
+          "startSec": 4.258,
+          "endSec": 4.489
+        }
+      ]
+    },
+    "16-balance-update": {
+      "startSec": 71.6,
+      "durationSec": 4.8,
+      "words": [
+        {
+          "word": "Baginya,",
+          "startSec": 0.18,
+          "endSec": 0.444
+        },
+        {
+          "word": "baju",
+          "startSec": 0.491,
+          "endSec": 0.755
+        },
+        {
+          "word": "boleh",
+          "startSec": 0.801,
+          "endSec": 1.066
+        },
+        {
+          "word": "sederhana",
+          "startSec": 1.112,
+          "endSec": 1.376
+        },
+        {
+          "word": "lima",
+          "startSec": 1.423,
+          "endSec": 1.687
+        },
+        {
+          "word": "puluh",
+          "startSec": 1.734,
+          "endSec": 1.998
+        },
+        {
+          "word": "ribuan,",
+          "startSec": 2.044,
+          "endSec": 2.308
+        },
+        {
+          "word": "selama",
+          "startSec": 2.355,
+          "endSec": 2.619
+        },
+        {
+          "word": "kualitas",
+          "startSec": 2.666,
+          "endSec": 2.93
+        },
+        {
+          "word": "kerja",
+          "startSec": 2.976,
+          "endSec": 3.241
+        },
+        {
+          "word": "bicara",
+          "startSec": 3.287,
+          "endSec": 3.551
+        },
+        {
+          "word": "jauh",
+          "startSec": 3.598,
+          "endSec": 3.862
+        },
+        {
+          "word": "lebih",
+          "startSec": 3.909,
+          "endSec": 4.173
+        },
+        {
+          "word": "keras.",
+          "startSec": 4.219,
+          "endSec": 4.483
+        }
+      ]
+    },
+    "17-punchline": {
+      "startSec": 76.4,
+      "durationSec": 5.2,
+      "words": [
+        {
+          "word": "Di",
+          "startSec": 0.18,
+          "endSec": 0.404
+        },
+        {
+          "word": "grup",
+          "startSec": 0.444,
+          "endSec": 0.668
+        },
+        {
+          "word": "alumni",
+          "startSec": 0.708,
+          "endSec": 0.932
+        },
+        {
+          "word": "malam",
+          "startSec": 0.972,
+          "endSec": 1.196
+        },
+        {
+          "word": "itu",
+          "startSec": 1.236,
+          "endSec": 1.46
+        },
+        {
+          "word": "semua",
+          "startSec": 1.499,
+          "endSec": 1.724
+        },
+        {
+          "word": "mendadak",
+          "startSec": 1.763,
+          "endSec": 1.988
+        },
+        {
+          "word": "ramah,",
+          "startSec": 2.027,
+          "endSec": 2.252
+        },
+        {
+          "word": "tapi",
+          "startSec": 2.291,
+          "endSec": 2.515
+        },
+        {
+          "word": "Bima",
+          "startSec": 2.555,
+          "endSec": 2.779
+        },
+        {
+          "word": "sudah",
+          "startSec": 2.819,
+          "endSec": 3.043
+        },
+        {
+          "word": "sibuk",
+          "startSec": 3.083,
+          "endSec": 3.307
+        },
+        {
+          "word": "seduh",
+          "startSec": 3.347,
+          "endSec": 3.571
+        },
+        {
+          "word": "kopi",
+          "startSec": 3.611,
+          "endSec": 3.835
+        },
+        {
+          "word": "dan",
+          "startSec": 3.874,
+          "endSec": 4.099
+        },
+        {
+          "word": "lanjut",
+          "startSec": 4.138,
+          "endSec": 4.363
+        },
+        {
+          "word": "koding",
+          "startSec": 4.402,
+          "endSec": 4.627
+        },
+        {
+          "word": "santai.",
+          "startSec": 4.666,
+          "endSec": 4.89
+        }
+      ]
+    }
+  }
+}

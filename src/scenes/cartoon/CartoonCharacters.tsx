@@ -1,7 +1,17 @@
 import React from 'react';
 import { interpolate, useCurrentFrame } from 'remotion';
 
-export type CartoonRole = 'bima' | 'ibu' | 'om' | 'raka' | 'tante' | 'sepupu';
+export type CartoonRole =
+  | 'bima'
+  | 'ibu'
+  | 'om'
+  | 'raka'
+  | 'tante'
+  | 'sepupu'
+  | 'klien'
+  | 'ceo'
+  | 'pacar'
+  | 'mertua';
 export type CartoonExpression = 'calm' | 'happy' | 'worried' | 'sweat' | 'smug' | 'angryRed' | 'tired';
 export type CartoonPose =
   | 'idle'
@@ -14,7 +24,11 @@ export type CartoonPose =
   | 'scratchHead'
   | 'holdRouter'
   | 'eatBowl'
-  | 'thumbsUp';
+  | 'thumbsUp'
+  | 'holdLaptop'
+  | 'holdCoffee'
+  | 'crossArms'
+  | 'waveBow';
 
 export interface CartoonCharacterProps {
   role: CartoonRole;
@@ -27,6 +41,7 @@ export interface CartoonCharacterProps {
   mouthVariant?: 'closed' | 'open' | 'wide';
   isBlinking?: boolean;
   seated?: boolean;
+  hideLegs?: boolean;
   idleBobSeed?: number;
 }
 
@@ -36,8 +51,11 @@ interface RoleStyle {
   hairColor: string;
   skinColor: string;
   skinShade: string;
-  hairType: 'messy' | 'hijabMauve' | 'flattop' | 'spiky' | 'hijabOchre' | 'crop';
+  hairType: 'messy' | 'hijabMauve' | 'flattop' | 'spiky' | 'hijabOchre' | 'crop' | 'slick' | 'silverPart' | 'bob';
   hijabShade?: string;
+  glassesType?: 'shades' | 'round' | 'halfRim';
+  tieColor?: string;
+  batikVest?: boolean;
 }
 
 const ROLE_STYLES: Record<CartoonRole, RoleStyle> = {
@@ -91,6 +109,43 @@ const ROLE_STYLES: Record<CartoonRole, RoleStyle> = {
     skinShade: '#dab394',
     hairType: 'crop',
   },
+  klien: {
+    shirtColor: '#39414f',
+    shirtShade: '#252b36',
+    hairColor: '#241a15',
+    skinColor: '#eccab0',
+    skinShade: '#dab394',
+    hairType: 'slick',
+    glassesType: 'shades',
+  },
+  ceo: {
+    shirtColor: '#2b3440',
+    shirtShade: '#1d242e',
+    hairColor: '#484f5c',
+    skinColor: '#efd0b5',
+    skinShade: '#dfba9a',
+    hairType: 'silverPart',
+    glassesType: 'round',
+    tieColor: '#c24135',
+  },
+  pacar: {
+    shirtColor: '#cb6f62',
+    shirtShade: '#ab574b',
+    hairColor: '#34221b',
+    skinColor: '#f3d6bc',
+    skinShade: '#e3bf9e',
+    hairType: 'bob',
+  },
+  mertua: {
+    shirtColor: '#4e5d44',
+    shirtShade: '#3a4632',
+    hairColor: '#9aa3ad',
+    skinColor: '#e8c4a6',
+    skinShade: '#d5ad8d',
+    hairType: 'silverPart',
+    glassesType: 'halfRim',
+    batikVest: true,
+  },
 };
 
 const INK = '#241b16';
@@ -106,6 +161,7 @@ export const CartoonCharacter: React.FC<CartoonCharacterProps> = ({
   mouthVariant = 'closed',
   isBlinking = false,
   seated = false,
+  hideLegs = false,
   idleBobSeed = 0,
 }) => {
   const frame = useCurrentFrame();
@@ -123,6 +179,7 @@ export const CartoonCharacter: React.FC<CartoonCharacterProps> = ({
   const headSkin = isAngry ? '#dd514b' : cfg.skinColor;
   const headShade = isAngry ? '#c63d38' : cfg.skinShade;
   const hasHijab = cfg.hairType === 'hijabMauve' || cfg.hairType === 'hijabOchre';
+  const hasBobHair = cfg.hairType === 'bob';
 
   const renderMouth = () => {
     if (isAngry) {
@@ -279,6 +336,17 @@ export const CartoonCharacter: React.FC<CartoonCharacterProps> = ({
   };
 
   const renderHairBack = () => {
+    if (hasBobHair) {
+      return (
+        <path
+          d="M 88 178 C 88 100 124 84 180 84 C 236 84 272 100 272 178 L 266 254 C 254 268 232 272 216 266 L 144 266 C 128 272 106 268 94 254 Z"
+          fill={cfg.hairColor}
+          stroke={INK}
+          strokeWidth="6"
+          strokeLinejoin="round"
+        />
+      );
+    }
     if (!hasHijab) return null;
     return (
       <g>
@@ -336,6 +404,39 @@ export const CartoonCharacter: React.FC<CartoonCharacterProps> = ({
       return (
         <path
           d="M 96 156 C 98 104 136 86 180 86 C 224 86 262 104 264 156 C 248 130 220 122 184 126 C 154 129 118 134 96 156 Z"
+          fill={cfg.hairColor}
+          stroke={INK}
+          strokeWidth="6"
+          strokeLinejoin="round"
+        />
+      );
+    }
+    if (cfg.hairType === 'bob') {
+      return (
+        <path
+          d="M 96 164 C 98 104 134 86 180 86 C 226 86 262 104 264 164 C 244 136 216 126 192 134 L 178 148 L 166 132 C 138 128 112 140 96 164 Z"
+          fill={cfg.hairColor}
+          stroke={INK}
+          strokeWidth="6"
+          strokeLinejoin="round"
+        />
+      );
+    }
+    if (cfg.hairType === 'slick') {
+      return (
+        <path
+          d="M 96 154 C 92 98 134 74 190 78 C 238 82 266 106 264 156 C 246 130 218 122 178 124 C 142 126 112 136 96 154 Z"
+          fill={cfg.hairColor}
+          stroke={INK}
+          strokeWidth="6"
+          strokeLinejoin="round"
+        />
+      );
+    }
+    if (cfg.hairType === 'silverPart') {
+      return (
+        <path
+          d="M 96 154 C 96 100 132 84 180 84 C 228 84 264 100 264 154 C 244 132 214 124 180 124 C 146 124 116 132 96 154 Z"
           fill={cfg.hairColor}
           stroke={INK}
           strokeWidth="6"
@@ -553,6 +654,44 @@ export const CartoonCharacter: React.FC<CartoonCharacterProps> = ({
           <circle cx="286" cy="252" r="11" fill={cfg.skinColor} stroke={INK} strokeWidth="4.5" />
         </g>
       );
+    } else if (pose === 'holdLaptop') {
+      rightArm = (
+        <g>
+          <path d="M 238 282 Q 272 308 264 288" fill="none" stroke={INK} strokeWidth="9" strokeLinecap="round" />
+          <g transform="translate(274, 282) rotate(-10)">
+            <rect x="-26" y="-20" width="52" height="36" rx="6" fill="#cbd5e1" stroke={INK} strokeWidth="4.5" />
+            <circle cx="0" cy="-2" r="4.5" fill="#64748b" />
+          </g>
+          <circle cx="264" cy="288" r="10.5" fill={cfg.skinColor} stroke={INK} strokeWidth="4.5" />
+        </g>
+      );
+    } else if (pose === 'holdCoffee') {
+      rightArm = (
+        <g>
+          <path d="M 238 282 Q 276 306 270 282" fill="none" stroke={INK} strokeWidth="9" strokeLinecap="round" />
+          <g transform="translate(280, 272)">
+            <polygon points="-13,-14 13,-14 10,16 -10,16" fill="#faf4e8" stroke={INK} strokeWidth="4" />
+            <rect x="-15" y="-20" width="30" height="7" rx="3" fill="#475569" stroke={INK} strokeWidth="3.5" />
+          </g>
+          <circle cx="266" cy="282" r="10.5" fill={cfg.skinColor} stroke={INK} strokeWidth="4.5" />
+        </g>
+      );
+    } else if (pose === 'waveBow') {
+      leftArm = (
+        <g>
+          <path d={`M 122 276 Q 82 260 72 ${234 + waveLift * 0.4}`} fill="none" stroke={INK} strokeWidth="9" strokeLinecap="round" />
+          <circle cx="72" cy={230 + waveLift * 0.4} r="11" fill={cfg.skinColor} stroke={INK} strokeWidth="4.5" />
+        </g>
+      );
+      rightArm = (
+        <g>
+          <path d={`M 238 276 Q 278 260 288 ${234 - waveLift * 0.4}`} fill="none" stroke={INK} strokeWidth="9" strokeLinecap="round" />
+          <circle cx="288" cy={230 - waveLift * 0.4} r="11" fill={cfg.skinColor} stroke={INK} strokeWidth="4.5" />
+        </g>
+      );
+    } else if (pose === 'crossArms') {
+      leftArm = <path d="M 122 276 Q 112 310 132 320" fill="none" stroke={INK} strokeWidth="9" strokeLinecap="round" />;
+      rightArm = <path d="M 238 276 Q 248 310 228 320" fill="none" stroke={INK} strokeWidth="9" strokeLinecap="round" />;
     }
 
     return (
@@ -582,11 +721,11 @@ export const CartoonCharacter: React.FC<CartoonCharacterProps> = ({
     >
       <svg width="360" height="540" viewBox="0 0 360 540" overflow="visible">
         {/* Ground shadow */}
-        {!seated ? (
+        {!seated && !hideLegs ? (
           <ellipse cx="180" cy="498" rx="68" ry="12" fill="rgba(22, 16, 12, 0.25)" />
         ) : null}
 
-        {renderLegs()}
+        {!hideLegs ? renderLegs() : null}
         {renderArms()}
 
         {/* Rounded comic shirt torso */}
@@ -603,6 +742,30 @@ export const CartoonCharacter: React.FC<CartoonCharacterProps> = ({
           fill={cfg.shirtShade}
           opacity="0.72"
         />
+
+        {/* Suit tie or batik collar trim */}
+        {cfg.tieColor ? (
+          <g>
+            <polygon points="164,246 180,266 196,246" fill="#f8fafc" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+            <polygon points="174,262 186,262 190,340 180,354 170,340" fill={cfg.tieColor} stroke={INK} strokeWidth="3.5" strokeLinejoin="round" />
+          </g>
+        ) : null}
+        {cfg.batikVest ? (
+          <g>
+            <path d="M 152 246 L 166 286 L 180 264 L 194 286 L 208 246" fill="#d9a441" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+            <line x1="180" y1="264" x2="180" y2="392" stroke={INK} strokeWidth="4" />
+          </g>
+        ) : null}
+
+        {/* Foreground crossArms pose */}
+        {pose === 'crossArms' ? (
+          <g>
+            <path d="M 122 308 Q 180 330 238 308" fill="none" stroke={INK} strokeWidth="11" strokeLinecap="round" />
+            <path d="M 128 322 Q 180 302 232 322" fill="none" stroke={INK} strokeWidth="11" strokeLinecap="round" />
+            <circle cx="132" cy="316" r="10" fill={cfg.skinColor} stroke={INK} strokeWidth="4" />
+            <circle cx="228" cy="316" r="10" fill={cfg.skinColor} stroke={INK} strokeWidth="4" />
+          </g>
+        ) : null}
 
         {/* Foreground eatBowl prop + hands drawn above torso */}
         {pose === 'eatBowl' ? (
@@ -652,6 +815,31 @@ export const CartoonCharacter: React.FC<CartoonCharacterProps> = ({
         {renderHairFront()}
         {renderBrows()}
         {renderEyes()}
+
+        {/* Glasses / Sunglasses overlays */}
+        {cfg.glassesType === 'shades' && !isAngry ? (
+          <g>
+            <rect x="128" y="164" width="44" height="26" rx="7" fill="#18181b" stroke={INK} strokeWidth="4.5" />
+            <rect x="188" y="164" width="44" height="26" rx="7" fill="#18181b" stroke={INK} strokeWidth="4.5" />
+            <line x1="172" y1="174" x2="188" y2="174" stroke={INK} strokeWidth="4.5" />
+            <line x1="136" y1="171" x2="148" y2="183" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" opacity="0.65" />
+            <line x1="196" y1="171" x2="208" y2="183" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" opacity="0.65" />
+          </g>
+        ) : null}
+        {cfg.glassesType === 'round' ? (
+          <g fill="none" stroke={INK} strokeWidth="4">
+            <circle cx="152" cy="178" r="18" />
+            <circle cx="208" cy="178" r="18" />
+            <line x1="170" y1="178" x2="190" y2="178" />
+          </g>
+        ) : null}
+        {cfg.glassesType === 'halfRim' ? (
+          <g fill="none" stroke={INK} strokeWidth="4">
+            <rect x="132" y="166" width="38" height="22" rx="5" />
+            <rect x="190" y="166" width="38" height="22" rx="5" />
+            <line x1="170" y1="174" x2="190" y2="174" />
+          </g>
+        ) : null}
 
         {/* Subtle tired eye bags */}
         {expression === 'tired' ? (

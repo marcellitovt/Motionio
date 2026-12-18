@@ -212,6 +212,17 @@ def stream_sync(cmd: list[str]) -> None:
         raise RuntimeError(f"Audio sync exited with code {rc}: {' '.join(cmd)}")
 
 
+BIMA_NEW_COMPOSITIONS: list[str] = [
+    "BimaRevisiDikitReel",
+    "BimaKaosOblongReel",
+    "BimaCalonMertuaReel",
+]
+
+ALL_BIMA_COMPOSITIONS: list[str] = [
+    "NgakunyaMagangReel",
+    *BIMA_NEW_COMPOSITIONS,
+]
+
 ALL_ID_COMPOSITIONS: list[str] = [
     "MitosTutupAppReel",
     "MitosMegapixelReel",
@@ -223,7 +234,7 @@ ALL_ID_COMPOSITIONS: list[str] = [
     "TipsWifiLemotReel",
     "TipsAturGaji503020Reel",
     "TipsSsdPenuhReel",
-    "NgakunyaMagangReel",
+    *ALL_BIMA_COMPOSITIONS,
 ]
 
 ALL_CODED_COMPOSITIONS: list[str] = [
@@ -240,7 +251,11 @@ def expand_compositions_arg(raw_arg: str) -> list[str]:
         tok = token.strip()
         if not tok:
             continue
-        if tok == "all_id":
+        if tok == "bima_new":
+            expanded.extend(BIMA_NEW_COMPOSITIONS)
+        elif tok == "all_bima":
+            expanded.extend(ALL_BIMA_COMPOSITIONS)
+        elif tok == "all_id":
             expanded.extend(ALL_ID_COMPOSITIONS)
         elif tok == "all_coded":
             expanded.extend(ALL_CODED_COMPOSITIONS)

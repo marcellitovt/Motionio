@@ -6,10 +6,16 @@ export type CartoonRoomVariant =
   | 'deskNight'
   | 'bedroomNight'
   | 'streetDay'
+  | 'cafeDay'
+  | 'banquetHall'
+  | 'mertuaLiving'
   | 'closeupLiving'
   | 'closeupNight'
   | 'closeupBedroom'
-  | 'closeupStreet';
+  | 'closeupStreet'
+  | 'closeupCafe'
+  | 'closeupBanquet'
+  | 'closeupMertua';
 
 interface CartoonRoomProps {
   variant: CartoonRoomVariant;
@@ -290,6 +296,139 @@ export const CartoonRoom: React.FC<CartoonRoomProps> = ({
     );
   }
 
+  if (variant === 'cafeDay') {
+    return (
+      <AbsoluteFill>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          {/* Warm indie coffee shop interior */}
+          <rect width="1080" height="1480" fill="#dfc4a1" />
+          <rect y="1140" width="1080" height="340" fill="#9c724d" stroke={INK} strokeWidth="5" />
+          <rect y="1480" width="1080" height="440" fill="#785337" stroke={INK} strokeWidth="5" />
+
+          {/* Hanging pendant lights */}
+          {[310, 770].map((lx) => (
+            <g key={lx}>
+              <line x1={lx} y1="0" x2={lx} y2="165" stroke={INK} strokeWidth="6" />
+              <polygon points={`${lx - 48},210 ${lx + 48},210 ${lx + 24},160 ${lx - 24},160`} fill="#3b2c25" stroke={INK} strokeWidth="5" />
+              <circle cx={lx} cy="290" r="145" fill="#fef3c7" opacity="0.2" />
+            </g>
+          ))}
+
+          {/* Espresso bar chalkboard */}
+          <rect x="330" y="340" width="420" height="260" rx="12" fill="#2c3e35" stroke="#6f4c35" strokeWidth="14" />
+          <line x1="380" y1="415" x2="540" y2="415" stroke="#f5ebd6" strokeWidth="10" strokeLinecap="round" />
+          <line x1="380" y1="465" x2="620" y2="465" stroke="#cbd5e1" strokeWidth="7" strokeLinecap="round" />
+          <line x1="380" y1="510" x2="575" y2="510" stroke="#fde68a" strokeWidth="7" strokeLinecap="round" />
+
+          {/* Espresso machine counter silhouettes on right */}
+          <rect x="770" y="990" width="230" height="150" rx="12" fill="#475569" stroke={INK} strokeWidth="5" />
+          <rect x="810" y="1025" width="150" height="60" rx="8" fill="#cbd5e1" stroke={INK} strokeWidth="4" />
+
+          {/* Sunlit window left */}
+          <rect x="48" y="360" width="220" height="440" rx="8" fill="#f7eed3" stroke="#6f4c35" strokeWidth="12" />
+          <line x1="158" y1="360" x2="158" y2="800" stroke="#6f4c35" strokeWidth="8" />
+
+          {/* Foreground wooden cafe table with iced coffee cups */}
+          {showTableCups ? (
+            <g>
+              <rect x="135" y="1560" width="810" height="42" rx="10" fill="#a8764c" stroke={INK} strokeWidth="6" />
+              <rect x="520" y="1602" width="40" height="220" fill="#4f3728" stroke={INK} strokeWidth="5" />
+              <g transform="translate(340, 1525)">
+                <polygon points="-24,-30 24,-30 18,32 -18,32" fill="#c7956d" stroke={INK} strokeWidth="4.5" />
+                <ellipse cx="0" cy="-30" rx="26" ry="7" fill="#faf4e8" stroke={INK} strokeWidth="4" />
+                <line x1="6" y1="-30" x2="16" y2="-62" stroke="#16a34a" strokeWidth="6" strokeLinecap="round" />
+              </g>
+              <g transform="translate(740, 1525)">
+                <rect x="-26" y="-14" width="52" height="44" rx="10" fill="#efe6d5" stroke={INK} strokeWidth="4.5" />
+                <ellipse cx="0" cy="-14" rx="24" ry="7" fill="#6b4025" stroke={INK} strokeWidth="3.5" />
+              </g>
+            </g>
+          ) : null}
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+
+  if (variant === 'banquetHall') {
+    return (
+      <AbsoluteFill>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          {/* Warm champagne ballroom wall */}
+          <rect width="1080" height="1480" fill="#e8d9c0" />
+          <ellipse cx="540" cy="520" rx="540" ry="440" fill="#faf0dc" opacity="0.6" />
+          <rect y="1140" width="1080" height="340" fill="#ceb898" stroke={INK} strokeWidth="5" />
+          <rect y="1480" width="1080" height="440" fill="#9c7a5b" stroke={INK} strokeWidth="5" />
+          {/* Crimson carpet strip */}
+          <rect x="290" y="1480" width="500" height="440" fill="#9e3934" stroke={INK} strokeWidth="5" />
+
+          {/* Floral Wedding/Gala Arch */}
+          <path d="M 220 1140 L 220 600 C 220 390 860 390 860 600 L 860 1140" fill="#f6ecda" stroke="#c89d54" strokeWidth="22" />
+          <path d="M 220 1140 L 220 600 C 220 390 860 390 860 600 L 860 1140" fill="none" stroke={INK} strokeWidth="6" />
+          {/* Draped velvet curtains inside arch */}
+          <path d="M 245 1140 L 245 620 C 310 700 330 900 315 1140 Z" fill="#dfc49e" stroke={INK} strokeWidth="4" />
+          <path d="M 835 1140 L 835 620 C 770 700 750 900 765 1140 Z" fill="#dfc49e" stroke={INK} strokeWidth="4" />
+          {/* Floral clusters at arch top */}
+          {[320, 420, 540, 660, 760].map((cx, i) => (
+            <circle key={cx} cx={cx} cy={i % 2 === 0 ? 450 : 420} r="34" fill={i % 2 === 0 ? '#e18276' : '#f4b97c'} stroke={INK} strokeWidth="4.5" />
+          ))}
+
+          {/* Festive String Lights positioned cleanly below HUD banner */}
+          <path d="M 0 320 Q 270 375 540 335 Q 810 375 1080 320" fill="none" stroke={INK} strokeWidth="5" />
+          {[120, 270, 420, 540, 660, 810, 960].map((bx, i) => (
+            <circle key={bx} cx={bx} cy={342 + (i % 2) * 18} r="13" fill="#fef08a" stroke={INK} strokeWidth="4" />
+          ))}
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+
+  if (variant === 'mertuaLiving') {
+    return (
+      <AbsoluteFill>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          {/* Upscale traditional in-laws parlor */}
+          <rect width="1080" height="1480" fill="#d5c6ac" />
+          <ellipse cx="540" cy="480" rx="480" ry="380" fill="#f1e4cb" opacity="0.5" />
+          {/* Rich carved teak dado paneling */}
+          <rect y="1120" width="1080" height="360" fill="#7c5539" stroke={INK} strokeWidth="6" />
+          <rect y="1480" width="1080" height="440" fill="#5e3e29" stroke={INK} strokeWidth="6" />
+
+          {/* Tall mahogany Grandfather Clock left */}
+          <rect x="75" y="420" width="175" height="720" rx="14" fill="#68432b" stroke={INK} strokeWidth="6" />
+          <circle cx="162" cy="545" r="56" fill="#faf3e3" stroke={INK} strokeWidth="5" />
+          <line x1="162" y1="545" x2="162" y2="512" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+          <line x1="162" y1="545" x2="188" y2="562" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+          <rect x="115" y="640" width="95" height="290" rx="8" fill="#462b1b" stroke={INK} strokeWidth="4" />
+          <circle cx="162" cy="870" r="20" fill="#e5b84b" stroke={INK} strokeWidth="4" />
+
+          {/* Framed heirloom photo center-right */}
+          <rect x="715" y="340" width="240" height="185" rx="8" fill="#f5ecd8" stroke="#68432b" strokeWidth="16" />
+          <circle cx="795" cy="425" r="28" fill="#94a3b8" stroke={INK} strokeWidth="4" />
+          <circle cx="875" cy="425" r="28" fill="#cbd5e1" stroke={INK} strokeWidth="4" />
+
+          {/* Plush emerald velvet sofa */}
+          <rect x="300" y="1040" width="660" height="185" rx="28" fill="#3f5d47" stroke={INK} strokeWidth="6" />
+          <rect x="280" y="1165" width="700" height="145" rx="24" fill="#4b6e54" stroke={INK} strokeWidth="6" />
+
+          {/* Foreground ornate tea table */}
+          {showTableCups ? (
+            <g>
+              <rect x="120" y="1560" width="840" height="44" rx="10" fill="#7c5539" stroke={INK} strokeWidth="6" />
+              <g transform="translate(330, 1525)">
+                <rect x="-30" y="-20" width="60" height="50" rx="12" fill="#faf4e8" stroke={INK} strokeWidth="4.5" />
+                <ellipse cx="0" cy="-20" rx="28" ry="8" fill="#78350f" stroke={INK} strokeWidth="3.5" />
+              </g>
+              <g transform="translate(750, 1525)">
+                <rect x="-30" y="-20" width="60" height="50" rx="12" fill="#faf4e8" stroke={INK} strokeWidth="4.5" />
+                <ellipse cx="0" cy="-20" rx="28" ry="8" fill="#78350f" stroke={INK} strokeWidth="3.5" />
+              </g>
+            </g>
+          ) : null}
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+
   // Close-up clean softly simplified interior walls matching each room palette
   const palette =
     variant === 'closeupNight'
@@ -298,6 +437,12 @@ export const CartoonRoom: React.FC<CartoonRoomProps> = ({
       ? { wall: '#776558', trim: '#594a3f', window: '#243757', glow: '#fbbf24' }
       : variant === 'closeupStreet'
       ? { wall: '#d9cab3', trim: '#825638', window: '#7da0b5', glow: '#fffbeb' }
+      : variant === 'closeupCafe'
+      ? { wall: '#dfc4a1', trim: '#9c724d', window: '#f7eed3', glow: '#fef3c7' }
+      : variant === 'closeupBanquet'
+      ? { wall: '#e8d9c0', trim: '#ceb898', window: '#f6ecda', glow: '#fef08a' }
+      : variant === 'closeupMertua'
+      ? { wall: '#d5c6ac', trim: '#7c5539', window: '#f1e4cb', glow: '#faf2dc' }
       : { wall: '#d7c3a2', trim: '#b08b66', window: '#efe4c6', glow: '#faf2dc' };
 
   return (

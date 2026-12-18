@@ -187,7 +187,7 @@ export const CartoonStage: React.FC<CartoonStageProps> = ({
   zoomTo = 1.03,
   panX = 0,
   panY = 0,
-  handle = '@ngacapruktech',
+  handle = '@ceritabima',
   vignetteOpacity = 0.28,
   children,
 }) => {

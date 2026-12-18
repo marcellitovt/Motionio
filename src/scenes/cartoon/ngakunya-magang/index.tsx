@@ -729,6 +729,7 @@ const Scene28EndingPunchline: React.FC<SceneProps> = ({ spec, timing, durationIn
             scale={1.04}
             expression="angryRed"
             pose="phoneCall"
+            hideLegs
             mouthVariant={miniRaka.mouthVariant === 'closed' ? 'wide' : miniRaka.mouthVariant}
           />
           <div

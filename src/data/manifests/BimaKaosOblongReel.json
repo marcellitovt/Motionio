@@ -1,0 +1,226 @@
+{
+  "title": "Kaos Oblong di Acara Nikahan",
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "ttsEngine": "edge",
+  "pauseSec": 0.12,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Datang ke acara resepsi mewah pakai kaos oblong dan motor tua, Bima sempat dikira nyasar sama teman lamanya.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.04 },
+        { "type": "pop", "atProgress": 0.45 }
+      ]
+    },
+    {
+      "id": "02-scooter-arrival",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Sementara tamu lain turun dari mobil mengilap, Bima santai memarkir motor tuanya di pojok parkiran.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "03-walk-in",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Masuk gedung dengan kaos polos lima puluh ribuan, bisik-bisik langsung terdengar dari meja depan.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "04-raka-mocks",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+6Hz",
+      "rate": "+9%",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Bim, masih betah pakai kaos oblong? Ini acara bos besar, jangan bikin malu keluarga dong.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "05-reno-teases",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+3Hz",
+      "rate": "+7%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Wih Bima, kesini bawa kabel Wi-Fi juga nggak? Siapa tahu panggungnya minta disettingin lagi!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.4 }
+      ]
+    },
+    {
+      "id": "06-bima-humble",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-6Hz",
+      "rate": "+4%",
+      "defaultDurationSec": 4.4,
+      "spokenText": "Haha aman kok, aku cuma mampir sebentar kasih selamat, nggak mau ganggu yang sibuk.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "07-system-truth",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Tanpa mereka ketahui, seluruh sistem tiket digital dan transaksi sponsor utama acara itu dibuat oleh Bima.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "08-ceo-enters",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Ruangan mendadak hening saat Pak Arya, direktur perusahaan teknologi terkenal, melangkah masuk mendekat.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.06 }
+      ]
+    },
+    {
+      "id": "09-snobs-fix-tie",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Raka dan teman-temannya buru-buru berdiri tegak, berharap bisa menyapa dan minta kartu nama.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.25 }
+      ]
+    },
+    {
+      "id": "10-ceo-passes",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Tapi Pak Arya justru melewati mereka semua, dan langsung berhenti di depan Bima yang berkaus oblong.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "stamp", "atProgress": 0.52 }
+      ]
+    },
+    {
+      "id": "11-ceo-greets",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-10Hz",
+      "rate": "+2%",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Mas Bima! Akhirnya ketemu langsung, terima kasih kemarin server kami selamat berkat arsitektur Mas!",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "12-ceo-offer",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-10Hz",
+      "rate": "+2%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Minggu depan kita tanda tangan kontrak konsultan tahunan ya Mas, tim kami siap ikut jadwal Mas Bima.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "chime", "atProgress": 0.45 }
+      ]
+    },
+    {
+      "id": "13-raka-frozen",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Seketika senyum sombong di meja depan membeku. Semua saling menatap sambil menelan ludah pelan.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.2 }
+      ]
+    },
+    {
+      "id": "14-bima-replies",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "-6Hz",
+      "rate": "+4%",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Siap Pak Arya, nanti saya kirim jadwalnya lewat email besok pagi ya Pak.",
+      "captionGroups": [],
+      "sfx": []
+    },
+    {
+      "id": "15-home-later",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Malam harinya di kamar kos, kontrak konsultan itu langsung resmi tanpa Bima perlu pamer jas mahal.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.05 },
+        { "type": "chime", "atProgress": 0.35 }
+      ]
+    },
+    {
+      "id": "16-balance-update",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Baginya, baju boleh sederhana lima puluh ribuan, selama kualitas kerja bicara jauh lebih keras.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.3 }
+      ]
+    },
+    {
+      "id": "17-punchline",
+      "theme": "dark",
+      "voice": "id-ID-ArdiNeural",
+      "pitch": "+0Hz",
+      "rate": "+10%",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Di grup alumni malam itu semua mendadak ramah, tapi Bima sudah sibuk seduh kopi dan lanjut koding santai.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "pop", "atProgress": 0.2 },
+        { "type": "chime", "atProgress": 0.72 }
+      ]
+    }
+  ]
+}

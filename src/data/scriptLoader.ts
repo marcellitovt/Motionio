@@ -12,6 +12,9 @@ import tipsWifiLemotManifest from './manifests/TipsWifiLemotReel.json';
 import tipsAturGajiManifest from './manifests/TipsAturGaji503020Reel.json';
 import tipsSsdPenuhManifest from './manifests/TipsSsdPenuhReel.json';
 import ngakunyaMagangManifest from './manifests/NgakunyaMagangReel.json';
+import bimaRevisiDikitManifest from './manifests/BimaRevisiDikitReel.json';
+import bimaKaosOblongManifest from './manifests/BimaKaosOblongReel.json';
+import bimaCalonMertuaManifest from './manifests/BimaCalonMertuaReel.json';
 import localAgentTimingRaw from '../../public/audio/LocalAgentReel/timing.json';
 import workflowTimingRaw from '../../public/audio/MotionioWorkflowReel/timing.json';
 import sample2TimingRaw from '../../public/audio/Sample2AiReposReel/timing.json';
@@ -26,6 +29,9 @@ import tipsWifiLemotTimingRaw from '../../public/audio/TipsWifiLemotReel/timing.
 import tipsAturGajiTimingRaw from '../../public/audio/TipsAturGaji503020Reel/timing.json';
 import tipsSsdPenuhTimingRaw from '../../public/audio/TipsSsdPenuhReel/timing.json';
 import ngakunyaMagangTimingRaw from '../../public/audio/NgakunyaMagangReel/timing.json';
+import bimaRevisiDikitTimingRaw from '../../public/audio/BimaRevisiDikitReel/timing.json';
+import bimaKaosOblongTimingRaw from '../../public/audio/BimaKaosOblongReel/timing.json';
+import bimaCalonMertuaTimingRaw from '../../public/audio/BimaCalonMertuaReel/timing.json';
 import {
   SceneSpec,
   SceneSpecSchema,
@@ -48,7 +54,10 @@ export type CompositionId =
   | 'TipsWifiLemotReel'
   | 'TipsAturGaji503020Reel'
   | 'TipsSsdPenuhReel'
-  | 'NgakunyaMagangReel';
+  | 'NgakunyaMagangReel'
+  | 'BimaRevisiDikitReel'
+  | 'BimaKaosOblongReel'
+  | 'BimaCalonMertuaReel';
 
 interface RawManifest {
   title: string;
@@ -117,6 +126,18 @@ const PROJECT_REGISTRY: Record<
   NgakunyaMagangReel: {
     manifest: ngakunyaMagangManifest,
     timing: ngakunyaMagangTimingRaw,
+  },
+  BimaRevisiDikitReel: {
+    manifest: bimaRevisiDikitManifest,
+    timing: bimaRevisiDikitTimingRaw,
+  },
+  BimaKaosOblongReel: {
+    manifest: bimaKaosOblongManifest,
+    timing: bimaKaosOblongTimingRaw,
+  },
+  BimaCalonMertuaReel: {
+    manifest: bimaCalonMertuaManifest,
+    timing: bimaCalonMertuaTimingRaw,
   },
 };
 

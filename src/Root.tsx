@@ -35,6 +35,7 @@ import {
   Sample3TemplateVideo,
   Sample4TemplateVideo,
   Sample5TemplateVideo,
+  TestrekPromoVideo,
   TipsAturan202020Video,
   TipsAturGaji503020Video,
   TipsSsdPenuhVideo,
@@ -65,6 +66,7 @@ const REELS: ReelEntry[] = [
   { id: 'BimaRevisiDikitReel', component: BimaRevisiDikitVideo },
   { id: 'BimaKaosOblongReel', component: BimaKaosOblongVideo },
   { id: 'BimaCalonMertuaReel', component: BimaCalonMertuaVideo },
+  { id: 'TestrekPromoReel', component: TestrekPromoVideo },
 ];
 
 interface TemplateEntry {
@@ -123,7 +125,7 @@ export const RemotionRoot: React.FC = () => {
             height={HEIGHT}
             schema={VideoCompositionPropsSchema}
             defaultProps={{
-              accentColor: '#ff4f28',
+              accentColor: id === 'TestrekPromoReel' ? '#7127ba' : '#ff4f28',
               bgmVolume: 0.12,
               showWatermark: false,
             }}

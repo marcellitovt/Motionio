@@ -44,6 +44,7 @@ import { NGAKUNYA_MAGANG_SCENES } from './scenes/cartoon/ngakunya-magang';
 import { BIMA_REVISI_DIKIT_SCENES } from './scenes/cartoon/bima-revisi-dikit';
 import { BIMA_KAOS_OBLONG_SCENES } from './scenes/cartoon/bima-kaos-oblong';
 import { BIMA_CALON_MERTUA_SCENES } from './scenes/cartoon/bima-calon-mertua';
+import { TESTREK_PROMO_SCENES } from './scenes/testrek';
 import { WfScene01Hook } from './scenes/workflow/WfScene01Hook';
 import { WfScene02KeyframePain } from './scenes/workflow/WfScene02KeyframePain';
 import { WfScene03ReactReveal } from './scenes/workflow/WfScene03ReactReveal';
@@ -253,6 +254,7 @@ export const NgakunyaMagangVideo = makeReelVideo('NgakunyaMagangReel', NGAKUNYA_
 export const BimaRevisiDikitVideo = makeReelVideo('BimaRevisiDikitReel', BIMA_REVISI_DIKIT_SCENES);
 export const BimaKaosOblongVideo = makeReelVideo('BimaKaosOblongReel', BIMA_KAOS_OBLONG_SCENES);
 export const BimaCalonMertuaVideo = makeReelVideo('BimaCalonMertuaReel', BIMA_CALON_MERTUA_SCENES);
+export const TestrekPromoVideo = makeReelVideo('TestrekPromoReel', TESTREK_PROMO_SCENES);
 
 export const Sample2TemplateVideo: React.FC<TemplateRuntimeProps> = (props) => {
   const runtime = resolveRuntimeManifestAndTiming(props, 'sample2-listicle');

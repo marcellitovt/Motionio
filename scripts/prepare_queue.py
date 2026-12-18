@@ -234,6 +234,7 @@ ALL_ID_COMPOSITIONS: list[str] = [
     "TipsWifiLemotReel",
     "TipsAturGaji503020Reel",
     "TipsSsdPenuhReel",
+    "TestrekPromoReel",
     *ALL_BIMA_COMPOSITIONS,
 ]
 

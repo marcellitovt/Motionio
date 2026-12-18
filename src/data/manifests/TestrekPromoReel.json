@@ -1,0 +1,133 @@
+{
+  "title": "Testrek.id — Optimalkan Potensi, Hadirkan Inovasi",
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "ttsEngine": "edge",
+  "pauseSec": 0.14,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "01-hook",
+      "theme": "dark",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Masih rekrut kandidat cuma modal feeling saat interview? Satu kali salah rekrut saja bisa bikin biaya dan performa tim langsung boncos.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.04, "volume": 0.65 },
+        { "type": "pop", "atProgress": 0.32, "volume": 0.55 },
+        { "type": "stamp", "atProgress": 0.64, "volume": 0.8 }
+      ]
+    },
+    {
+      "id": "02-brand-reveal",
+      "theme": "dark",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Kenalin Testrek, partner strategis berbasis inovasi psikologi terstandar HIMPSI untuk bantu perusahaan ambil keputusan talenta secara akurat.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.03, "volume": 0.6 },
+        { "type": "chime", "atProgress": 0.24, "volume": 0.65 },
+        { "type": "click", "atProgress": 0.72, "volume": 0.7 }
+      ]
+    },
+    {
+      "id": "03-assessment-cbt",
+      "theme": "cream",
+      "defaultDurationSec": 5.4,
+      "spokenText": "Lewat Testrek Assessment, jalankan psikotes online skala massal dengan sistem mitigasi kendala otomatis dan laporan person-job fit akurat secara real-time.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.04, "volume": 0.55 },
+        { "type": "pop", "atProgress": 0.28, "volume": 0.5 },
+        { "type": "stamp", "atProgress": 0.74, "volume": 0.72 }
+      ]
+    },
+    {
+      "id": "04-assessment-programs",
+      "theme": "cream",
+      "defaultDurationSec": 4.6,
+      "spokenText": "Mulai dari seleksi karyawan baru, evaluasi potensi individu, hingga promosi jabatan—semua terukur objektif tanpa bias subjektif.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.04, "volume": 0.55 },
+        { "type": "click", "atProgress": 0.36, "volume": 0.65 },
+        { "type": "pop", "atProgress": 0.68, "volume": 0.55 }
+      ]
+    },
+    {
+      "id": "05-custom-assess",
+      "theme": "dark",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Butuh standar khusus? Testrek CustomAssess merancang alat ukur psikologi sesuai budaya dan kompetensi unik perusahaan, lengkap dengan hak milik eksklusif.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.04, "volume": 0.6 },
+        { "type": "type", "atProgress": 0.3, "volume": 0.5 },
+        { "type": "stamp", "atProgress": 0.7, "volume": 0.78 }
+      ]
+    },
+    {
+      "id": "06-optima-tech",
+      "theme": "cream",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Ingin transformasi digital penuh? Testrek Optima membangun sistem HRIS, aplikasi CAT kustom, dan dashboard analitik cerdas untuk efisiensi kerja tim HR.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.04, "volume": 0.55 },
+        { "type": "pop", "atProgress": 0.26, "volume": 0.5 },
+        { "type": "click", "atProgress": 0.62, "volume": 0.6 }
+      ]
+    },
+    {
+      "id": "07-catalyst-training",
+      "theme": "dark",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Tak berhenti di rekrutmen, Testrek Catalyst mengakselerasi performa SDM lewat tiga belas modul pelatihan kepemimpinan dan capacity building aplikatif.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.04, "volume": 0.6 },
+        { "type": "pop", "atProgress": 0.3, "volume": 0.5 },
+        { "type": "chime", "atProgress": 0.68, "volume": 0.6 }
+      ]
+    },
+    {
+      "id": "08-why-choose-us",
+      "theme": "cream",
+      "defaultDurationSec": 4.8,
+      "spokenText": "Seluruh layanan dirancang oleh psikolog industri dan ahli psikometri berkompeten, mengutamakan validitas ilmiah, integritas, serta kerahasiaan data klien.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.04, "volume": 0.55 },
+        { "type": "pop", "atProgress": 0.25, "volume": 0.5 },
+        { "type": "chime", "atProgress": 0.66, "volume": 0.62 }
+      ]
+    },
+    {
+      "id": "09-trusted-proof",
+      "theme": "cream",
+      "defaultDurationSec": 5.2,
+      "spokenText": "Telah dipercaya belasan institusi besar—mulai dari BRI Manajemen Investasi, PLN Icon Plus, BKD DKI Jakarta, Qiscus, hingga seleksi Kedokteran UAD.",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.04, "volume": 0.55 },
+        { "type": "pop", "atProgress": 0.24, "volume": 0.5 },
+        { "type": "pop", "atProgress": 0.5, "volume": 0.5 },
+        { "type": "stamp", "atProgress": 0.76, "volume": 0.7 }
+      ]
+    },
+    {
+      "id": "10-cta-outro",
+      "theme": "dark",
+      "defaultDurationSec": 5.0,
+      "spokenText": "Siap optimalkan potensi dan hadirkan inovasi di organisasi Anda? Kunjungi testrek.id dan jadwalkan konsultasi sekarang!",
+      "captionGroups": [],
+      "sfx": [
+        { "type": "whoosh", "atProgress": 0.04, "volume": 0.6 },
+        { "type": "click", "atProgress": 0.56, "volume": 0.75 },
+        { "type": "chime", "atProgress": 0.72, "volume": 0.75 }
+      ]
+    }
+  ]
+}

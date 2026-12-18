@@ -15,6 +15,7 @@ import ngakunyaMagangManifest from './manifests/NgakunyaMagangReel.json';
 import bimaRevisiDikitManifest from './manifests/BimaRevisiDikitReel.json';
 import bimaKaosOblongManifest from './manifests/BimaKaosOblongReel.json';
 import bimaCalonMertuaManifest from './manifests/BimaCalonMertuaReel.json';
+import testrekPromoManifest from './manifests/TestrekPromoReel.json';
 import localAgentTimingRaw from '../../public/audio/LocalAgentReel/timing.json';
 import workflowTimingRaw from '../../public/audio/MotionioWorkflowReel/timing.json';
 import sample2TimingRaw from '../../public/audio/Sample2AiReposReel/timing.json';
@@ -32,6 +33,7 @@ import ngakunyaMagangTimingRaw from '../../public/audio/NgakunyaMagangReel/timin
 import bimaRevisiDikitTimingRaw from '../../public/audio/BimaRevisiDikitReel/timing.json';
 import bimaKaosOblongTimingRaw from '../../public/audio/BimaKaosOblongReel/timing.json';
 import bimaCalonMertuaTimingRaw from '../../public/audio/BimaCalonMertuaReel/timing.json';
+import testrekPromoTimingRaw from '../../public/audio/TestrekPromoReel/timing.json';
 import {
   SceneSpec,
   SceneSpecSchema,
@@ -57,7 +59,8 @@ export type CompositionId =
   | 'NgakunyaMagangReel'
   | 'BimaRevisiDikitReel'
   | 'BimaKaosOblongReel'
-  | 'BimaCalonMertuaReel';
+  | 'BimaCalonMertuaReel'
+  | 'TestrekPromoReel';
 
 interface RawManifest {
   title: string;
@@ -138,6 +141,10 @@ const PROJECT_REGISTRY: Record<
   BimaCalonMertuaReel: {
     manifest: bimaCalonMertuaManifest,
     timing: bimaCalonMertuaTimingRaw,
+  },
+  TestrekPromoReel: {
+    manifest: testrekPromoManifest,
+    timing: testrekPromoTimingRaw,
   },
 };
 

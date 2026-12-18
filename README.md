@@ -4,7 +4,8 @@
 
 Programmatic vertical (`1080x1920 @ 30fps`) kinetic UI motion-graphics reels built with **Remotion v4** and rendered on **Google Colab** (with optional **Wan2GP** voiceover, sound effects, and media overrides synced via Google Drive).
 
-Includes **17 coded `1080x1920 @ 30fps` compositions** (3 core reels + 10 bespoke Bahasa Indonesia myth-busters & daily tips + **4 `@ceritabima` Sample5-style 2D cartoon multi-voice stories**) plus five data-driven batch templates (`Sample1Template` through `Sample5Template`):
+Includes **18 coded `1080x1920 @ 30fps` compositions** (1 B2B brand promo + 3 core reels + 10 bespoke Bahasa Indonesia myth-busters & daily tips + **4 `@ceritabima` Sample5-style 2D cartoon multi-voice stories**) plus five data-driven batch templates (`Sample1Template` through `Sample5Template`):
+- **`TestrekPromoReel`** *(B2B SaaS kinetic UI promo for `https://testrek.id/`)* — *"Optimalkan Potensi. Hadirkan Inovasi."* (10-scene Cosmic Purple `#1A0033` ↔ Crisp White `#FFFFFF` showcase of Testrek Assessment, CustomAssess, Optima, Catalyst, HIMPSI standard, and enterprise client proof)
 - **`@ceritabima` Animated Cartoon Series (`src/scenes/cartoon/`):**
   - `NgakunyaMagangReel` — *"Ngakunya Magang Servis Wi-Fi, Padahal..."* (~2m18s Episode 1)
   - `BimaRevisiDikitReel` — *"Revisi Dikit Aja (Klien Rp1,5 Juta vs Global)"* (~82s Episode 2)
@@ -17,7 +18,7 @@ Includes **17 coded `1080x1920 @ 30fps` compositions** (3 core reels + 10 bespok
 - **10 Bespoke Coded Bahasa Indonesia Reels (`src/scenes/id/`)**:
   - Myth-Busters: `MitosTutupAppReel`, `MitosMegapixelReel`, `MitosIncognitoReel`, `MitosKurangTidurReel`, `MitosSikatGigiReel`
   - Daily Tips: `TipsAturan202020Reel`, `TipsTidurCepatReel`, `TipsWifiLemotReel`, `TipsAturGaji503020Reel`, `TipsSsdPenuhReel`
-  - Tip: set `BATCH_COMPOSITIONS = "all_id"` in Colab to batch-render all 14 Indonesian coded reels (`"all_coded"` renders all 17 coded compositions; `"bima_new"` renders the 3 new `@ceritabima` episodes).
+  - Tip: set `BATCH_COMPOSITIONS = "all_id"` in Colab to batch-render all 15 Indonesian coded reels (`"all_coded"` renders all 18 coded compositions; `"bima_new"` renders the 3 new `@ceritabima` episodes).
 - **Data-Driven Queue Templates** — Drive `Sample1Template` through `Sample5Template` directly from `queue/*.json` or `MyDrive/Motionio/queue/*.json` (supporting bilingual `en` / `id` voiceover & Whisper auto-routing)
 
 ---
@@ -99,8 +100,8 @@ Cell 1 mounts Google Drive and creates two folders under `DRIVE_WORK_DIR` (`/con
 | **`GITHUB_REPO_URL`** | `https://github.com/marcellitovt/Motionio.git` | HTTPS repo URL cloned into `/content/Motionio` in Cell 2 (or fetched/reset on re-runs). Uses `GITHUB_TOKEN` from Colab Secrets if present for private repos. |
 | **`BRANCH`** | `main` | Git branch checked out and synced to `origin/<BRANCH>` in Cell 2. |
 | **`RUN_MODE`** | `compositions_batch` *(default)* · `single` · `json_queue` · `all` | Controls single vs. batch execution (`single` renders `COMPOSITION_ID` only; `compositions_batch` renders `BATCH_COMPOSITIONS`; `json_queue` runs repo + Drive `.json` jobs; `all` combines both). |
-| **`COMPOSITION_ID`** | 17 coded IDs (`NgakunyaMagangReel` · `BimaRevisiDikitReel` · `BimaKaosOblongReel` · `BimaCalonMertuaReel` · …) | Coded Remotion composition to render when `RUN_MODE = "single"`. Ignored in batch modes. |
-| **`BATCH_COMPOSITIONS`** | `bima_new` *(default)* · `all_bima` · `all_id` · `all_coded` · comma list | Coded compositions rendered when `RUN_MODE` is `"compositions_batch"` or `"all"`. `bima_new` runs the 3 new `@ceritabima` reels; `all_bima` runs all 4 cartoon episodes; `all_id` runs all 14 Bahasa Indonesia coded reels; `all_coded` runs all 17 coded reels. |
+| **`COMPOSITION_ID`** | 18 coded IDs (`TestrekPromoReel` · `NgakunyaMagangReel` · `BimaRevisiDikitReel` · `BimaKaosOblongReel` · `BimaCalonMertuaReel` · …) | Coded Remotion composition to render when `RUN_MODE = "single"`. Ignored in batch modes. |
+| **`BATCH_COMPOSITIONS`** | `bima_new` *(default)* · `all_bima` · `all_id` · `all_coded` · comma list | Coded compositions rendered when `RUN_MODE` is `"compositions_batch"` or `"all"`. `bima_new` runs the 3 new `@ceritabima` reels; `all_bima` runs all 4 cartoon episodes; `all_id` runs all 15 Bahasa Indonesia coded reels; `all_coded` runs all 18 coded reels. |
 | **`FORCE_RERENDER`** | `False` *(unchecked)* | Batch resume switch. When `False`, jobs whose `.mp4` already exists in `DRIVE_WORK_DIR/renders/` are skipped automatically; check (`True`) to re-render existing outputs. |
 | **`DRIVE_WORK_DIR`** | `/content/drive/MyDrive/Motionio` | Root Google Drive folder mounted in Cell 1; auto-creates `assets/`, `queue/`, and `renders/`. |
 | **`TTS_FALLBACK`** | `auto` · `kokoro` · `piper` · `edge` · `gtts` · `skip` | Voiceover engine when no Drive audio override exists. `auto` cascades `kokoro-onnx` ➔ `piper-tts` ➔ `edge-tts` ➔ `gTTS`; `skip` renders without voiceover using baseline scene durations. |
